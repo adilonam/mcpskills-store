@@ -10,12 +10,14 @@ import { loadMoreBrowseProductsAction } from "@/lib/collections/action";
 import type { BrowseSource } from "@/lib/collections/types";
 import type { PageInfo } from "@/lib/pagination/types";
 import type { ProductCard as ProductCardType } from "@/lib/product/types";
+import { filterProductsByType, type ProductTypeFilter } from "@/lib/product/catalog-type";
 
 interface InfiniteProductGridProps {
   children: ReactNode;
   initialPageInfo: PageInfo;
   initialProductIds: string[];
   source: BrowseSource;
+  typeFilter?: ProductTypeFilter;
 }
 
 export function InfiniteProductGrid({
@@ -23,6 +25,7 @@ export function InfiniteProductGrid({
   initialPageInfo,
   initialProductIds,
   source,
+  typeFilter = "all",
 }: InfiniteProductGridProps) {
   // The store, not a server snapshot, is the single source of truth for filters and sort mid-scroll.
   const search = useCollection(getBrowseSearch);
@@ -47,7 +50,7 @@ export function InfiniteProductGrid({
       // Live cursor pages can re-emit a boundary product if the ranking shifts mid-scroll; skip ids already shown.
       setAdditionalProducts((prev) => {
         const seen = new Set([...initialProductIds, ...prev.map((product) => product.id)]);
-        return [...prev, ...result.products.filter((product) => !seen.has(product.id))];
+        return [...prev, ...filterProductsByType(result.products, typeFilter).filter((product) => !seen.has(product.id))];
       });
       setPageInfo(result.pageInfo);
     } finally {

@@ -25,6 +25,7 @@ export default async function AllProductsPage({ searchParams }: PageProps<"/coll
       resultsPromise={statePromise.then(({ dataSearch }) =>
         dataSearch ? fetchSearchResults({ statePromise }) : getAllProductsResults(),
       )}
+      searchParams={searchParams}
       sortExclude={SEARCH_SORT_EXCLUDE}
       statePromise={statePromise}
     />

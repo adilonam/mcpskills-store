@@ -160,6 +160,8 @@ export const PRODUCT_CARD_FRAGMENT = gql(
     title
     handle
     vendor
+    productType
+    tags
     availableForSale
     isGiftCard
     featuredImage {

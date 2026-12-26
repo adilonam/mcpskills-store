@@ -23,7 +23,7 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default function HomePage() {
+export default function HomePage({ searchParams }: PageProps<"/">) {
   return (
     <Page className="pt-0">
       <Sections>
@@ -45,8 +45,9 @@ export default function HomePage() {
           <ProductsGrid
             title="Products"
             eagerCount={4}
-            limit={8}
+            limit={10}
             collectionUrl="/collections/all"
+            searchParams={searchParams}
           />
         </Container>
       </Sections>

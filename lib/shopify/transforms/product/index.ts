@@ -260,6 +260,8 @@ function transformProductCard(
     handle: product.handle,
     id: product.id,
     isGiftCard: product.isGiftCard,
+    productType: product.productType || undefined,
+    tags: product.tags ?? [],
     maxPrice: product.priceRange.maxVariantPrice,
     price: product.priceRange.minVariantPrice,
     title: product.title,

@@ -11,7 +11,7 @@ export function SiteLogo({ className, size = 36 }: { className?: string; size?: 
         alt=""
         width={size}
         height={size}
-        className="rounded-md bg-black object-contain"
+        className="object-contain"
         priority
       />
       <span className="text-xl leading-4">{shopConfig.site.name}</span>

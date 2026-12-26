@@ -1,8 +1,10 @@
 import { cn } from "cn";
 import { Suspense } from "react";
 
+import { TypeFilter } from "@/components/collections/type-filter";
 import { ProductCard, ProductCardSkeleton } from "@/components/product-card/product-card";
 import { Link } from "@/components/ui/link";
+import { filterProductsByType, parseProductTypeFilter } from "@/lib/product/catalog-type";
 import { getSearchIndexProducts } from "@/lib/product/server";
 
 interface ProductsGridSkeletonProps {
@@ -24,10 +26,17 @@ interface ProductsGridProps {
   collectionUrl?: string;
   eagerCount?: number;
   limit: number;
+  searchParams?: Promise<Record<string, string | string[] | undefined>>;
   title: string;
 }
 
-export function ProductsGrid({ collectionUrl, eagerCount = 0, limit, title }: ProductsGridProps) {
+export function ProductsGrid({
+  collectionUrl,
+  eagerCount = 0,
+  limit,
+  searchParams,
+  title,
+}: ProductsGridProps) {
   return (
     <div className="grid gap-4">
       <div className="flex items-center justify-between">
@@ -42,7 +51,12 @@ export function ProductsGrid({ collectionUrl, eagerCount = 0, limit, title }: Pr
         )}
       </div>
       <Suspense fallback={<ProductsGridSkeleton count={limit} />}>
-        <ProductsGridContent eagerCount={eagerCount} limit={limit} outOfStockText="Out of Stock" />
+        <ProductsGridContent
+          eagerCount={eagerCount}
+          limit={limit}
+          outOfStockText="Out of Stock"
+          searchParams={searchParams}
+        />
       </Suspense>
     </div>
   );
@@ -52,27 +66,42 @@ async function ProductsGridContent({
   eagerCount,
   limit,
   outOfStockText,
+  searchParams,
 }: {
   eagerCount: number;
   limit: number;
   outOfStockText: string;
+  searchParams?: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  // Use the search index (not the products connection) so these match the first items on /collections/all.
+  const params = searchParams ? await searchParams : {};
+  const typeFilter = parseProductTypeFilter(params.type);
   const { products } = await getSearchIndexProducts({
     limit,
   });
-  if (products.length === 0) return null;
+  const visible = filterProductsByType(products, typeFilter);
   return (
-    <div className="grid grid-cols-2 gap-5 lg:grid-cols-4">
-      {products.map((product, index) => (
-        <ProductCard
-          key={product.id}
-          loading={index < eagerCount ? "eager" : "lazy"}
-          product={product}
-          outOfStockText={outOfStockText}
-          quickShopText="Choose"
-        />
-      ))}
+    <div className="grid gap-4">
+      <TypeFilter
+        active={typeFilter}
+        pathname="/"
+        products={products}
+        searchParams={params}
+      />
+      {visible.length === 0 ? (
+        <p className="text-sm text-muted-foreground">No products found</p>
+      ) : (
+        <div className="grid grid-cols-2 gap-5 lg:grid-cols-4">
+          {visible.map((product, index) => (
+            <ProductCard
+              key={product.id}
+              loading={index < eagerCount ? "eager" : "lazy"}
+              product={product}
+              outOfStockText={outOfStockText}
+              quickShopText="Choose"
+            />
+          ))}
+        </div>
+      )}
     </div>
   );
 }

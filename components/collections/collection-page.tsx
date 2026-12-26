@@ -17,6 +17,7 @@ interface CollectionDetailPageProps {
   collection: Collection;
   handle: string;
   resultsPromise: Promise<BrowseResults>;
+  searchParams?: Promise<Record<string, string | string[] | undefined>>;
   sortExclude?: SortValue[];
   statePromise: Promise<BrowseState>;
 }
@@ -25,6 +26,7 @@ export function CollectionDetailPage({
   collection,
   handle,
   resultsPromise,
+  searchParams,
   sortExclude,
   statePromise,
 }: CollectionDetailPageProps) {
@@ -41,6 +43,7 @@ export function CollectionDetailPage({
               <Browse
                 path={`/collections/${handle}`}
                 results={resultsPromise}
+                searchParams={searchParams}
                 sortExclude={sortExclude}
                 state={statePromise}
                 storeKey={handle}

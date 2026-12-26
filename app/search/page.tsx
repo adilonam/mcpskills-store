@@ -106,6 +106,7 @@ async function SearchBrowse({
   return (
     <Browse
       path="/search"
+      searchParams={searchParamsPromise}
       resultCount={
         <Suspense fallback={<Skeleton className="h-4 w-20" />}>
           <SearchResultCount resultsPromise={resultsPromise} />

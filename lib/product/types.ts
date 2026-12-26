@@ -66,6 +66,8 @@ export interface ProductCard {
   handle: string;
   id: string;
   isGiftCard: boolean;
+  productType?: string;
+  tags?: string[];
   maxPrice: Money;
   price: Money;
   title: string;

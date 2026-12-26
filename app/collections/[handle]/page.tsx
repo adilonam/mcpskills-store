@@ -63,6 +63,7 @@ async function CollectionPageContent({ params, searchParams }: PageProps<"/colle
           ? fetchCollectionResults({ handle, statePromise })
           : getCollectionResults({ handle }),
       )}
+      searchParams={searchParams}
       statePromise={statePromise}
     />
   );
