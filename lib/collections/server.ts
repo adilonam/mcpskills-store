@@ -11,7 +11,7 @@ import type {
 } from "@/lib/collections/types";
 import { shopConfig } from "@/lib/config";
 import type { CommerceLocale } from "@/lib/config/types";
-import { tagProductCards } from "@/lib/product/server";
+import { getAllSearchIndexProducts, tagProductCards } from "@/lib/product/server";
 import { buildAlternates, buildOpenGraph } from "@/lib/seo";
 import { getNumericShopifyId } from "@/lib/shopify/id/server";
 import {
@@ -137,11 +137,11 @@ export async function getAllProductsResults(
   cacheLife("max");
   cacheTag(CACHE_TAGS.productsIndex);
 
+  // The unfiltered catalog view lists every product so the All / MCP / Skills tabs count and show the full catalog.
   const [{ pageInfo, products }, { facets, total }] = await Promise.all([
-    fetchSearchIndexProducts({ limit: PRODUCTS_PER_PAGE, locale: params.locale }),
+    getAllSearchIndexProducts({ locale: params.locale }),
     fetchSearchFacets({ locale: params.locale }),
   ]);
-  tagProductCards(products);
   return { dataSearch: "", facets, pageInfo, products, source: { type: "search" }, total };
 }
 

@@ -44,6 +44,10 @@ interface ProductCardImageProps {
   outOfStockText?: string;
   src?: string | null;
   title?: string;
+  /** Shopify product type / tags / handle, used to pick the MCP or Skill logo. */
+  productType?: string;
+  tags?: string[];
+  handle?: string;
   width?: number;
 }
 
@@ -57,6 +61,9 @@ function ProductCardImage({
   outOfStockText,
   src,
   title,
+  productType,
+  tags,
+  handle,
   width,
 }: ProductCardImageProps) {
   return (
@@ -74,7 +81,7 @@ function ProductCardImage({
           sizes="100vw"
         />
       ) : (
-        <ProductMonogram title={title || alt} className="size-full" />
+        <ProductMonogram title={title || alt} productType={productType} tags={tags} handle={handle} className="size-full" />
       )}
       {outOfStock && (
         <div className="absolute inset-0 bg-black/60 flex items-center justify-center">

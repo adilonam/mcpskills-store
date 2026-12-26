@@ -64,6 +64,8 @@ export interface ProductCard {
   defaultVariantSelectedOptions?: SelectedOption[];
   featuredImage: Image | null;
   handle: string;
+  /** Shopify rich description; carries the `<pre data-agent-prompt>` block when present. */
+  descriptionHtml?: string;
   id: string;
   isGiftCard: boolean;
   productType?: string;

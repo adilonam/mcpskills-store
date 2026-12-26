@@ -8,6 +8,9 @@ import { preload } from "react-dom";
 
 import { AutoPlayVideo } from "@/components/ui/auto-play-video";
 import { ProductMonogram } from "@/components/product/product-monogram";
+
+/** Shopify type fields used to choose the MCP or Skill logo when a product has no image. */
+export type LogoProduct = { productType?: string; tags?: string[]; handle?: string };
 import type { ExternalVideo, Image as ImageType, Video } from "@/lib/media/types";
 
 import { Lightbox, LightboxTrigger, LightboxVideoTrigger } from "./lightbox";
@@ -91,11 +94,13 @@ function MediaExternalVideo({
   item,
   priority,
   title,
+  logoProduct,
 }: {
   className?: string;
   item: Extract<MediaItem, { type: "externalVideo" }>;
   priority: boolean;
   title: string;
+  logoProduct?: LogoProduct;
 }) {
   const { alt, previewImage } = item.externalVideo;
   const label = alt || title;
@@ -114,7 +119,7 @@ function MediaExternalVideo({
           {...(priority ? LCP_IMAGE_PROPS : LAZY_IMAGE_PROPS)}
         />
       ) : (
-        <ProductMonogram title={title} className="size-full" />
+        <ProductMonogram title={title} productType={logoProduct?.productType} tags={logoProduct?.tags} handle={logoProduct?.handle} className="size-full" />
       )}
       <span
         aria-hidden="true"
@@ -158,11 +163,13 @@ function MediaVideo({
 function Carousel({
   mediaItems,
   title,
+  logoProduct,
   hasColorSlot,
   children,
 }: {
   mediaItems: MediaItem[];
   title: string;
+  logoProduct?: LogoProduct;
   hasColorSlot: boolean;
   children?: ReactNode;
 }) {
@@ -223,9 +230,9 @@ function Carousel({
               {item.type === "video" ? (
                 <MediaVideo item={item} priority={priority} />
               ) : item.type === "externalVideo" ? (
-                <MediaExternalVideo item={item} priority={priority} title={title} />
+                <MediaExternalVideo item={item} priority={priority} title={title} logoProduct={logoProduct} />
               ) : item.type === "placeholder" ? (
-                <ProductMonogram title={title} className="size-full" />
+                <ProductMonogram title={title} productType={logoProduct?.productType} tags={logoProduct?.tags} handle={logoProduct?.handle} className="size-full" />
               ) : (
                 <MediaImage item={item} title={title} idx={idx} priority={priority} />
               )}
@@ -258,11 +265,13 @@ function Carousel({
 function GridItem({
   item,
   title,
+  logoProduct,
   idx,
   priority,
 }: {
   item: MediaItem;
   title: string;
+  logoProduct?: LogoProduct;
   idx: number;
   priority: boolean;
 }) {
@@ -271,9 +280,9 @@ function GridItem({
       {item.type === "video" ? (
         <MediaVideo item={item} priority={priority} />
       ) : item.type === "externalVideo" ? (
-        <MediaExternalVideo item={item} priority={priority} title={title} />
+        <MediaExternalVideo item={item} priority={priority} title={title} logoProduct={logoProduct} />
       ) : item.type === "placeholder" ? (
-        <ProductMonogram title={title} className="size-full" />
+        <ProductMonogram title={title} productType={logoProduct?.productType} tags={logoProduct?.tags} handle={logoProduct?.handle} className="size-full" />
       ) : (
         <LightboxTrigger image={item.image}>
           <MediaImage item={item} title={title} idx={idx} priority={priority} />
@@ -286,11 +295,13 @@ function GridItem({
 function Grid({
   mediaItems,
   title,
+  logoProduct,
   hasColorSlot,
   children,
 }: {
   mediaItems: MediaItem[];
   title: string;
+  logoProduct?: LogoProduct;
   hasColorSlot: boolean;
   children?: ReactNode;
 }) {
@@ -319,6 +330,7 @@ function Grid({
           key={mediaKey(item)}
           item={item}
           title={title}
+          logoProduct={logoProduct}
           idx={idx}
           priority={!hasColorSlot && idx === 0}
         />
@@ -366,6 +378,7 @@ export function ProductMedia({
   mobileSlot,
   otherImages,
   title,
+  logoProduct,
   videos,
 }: {
   className?: string;
@@ -374,6 +387,7 @@ export function ProductMedia({
   mobileSlot?: ReactNode;
   otherImages: ImageType[];
   title: string;
+  logoProduct?: LogoProduct;
   videos: Video[];
 }) {
   const sharedMediaItems: MediaItem[] = [
@@ -393,13 +407,14 @@ export function ProductMedia({
           key={mediaItems.map(mediaKey).join(",")}
           mediaItems={mediaItems}
           title={title}
+          logoProduct={logoProduct}
           hasColorSlot={hasColorSlot}
         >
           {mobileSlot}
         </Carousel>
       </div>
       <div className="hidden lg:block">
-        <Grid mediaItems={mediaItems} title={title} hasColorSlot={hasColorSlot}>
+        <Grid mediaItems={mediaItems} title={title} logoProduct={logoProduct} hasColorSlot={hasColorSlot}>
           {desktopSlot}
         </Grid>
       </div>

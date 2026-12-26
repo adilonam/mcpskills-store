@@ -3,7 +3,7 @@ import { ArrowUpRightIcon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Link } from "@/components/ui/link";
 import { buildProductUrl } from "@/lib/product";
-import { getCatalogProductContent } from "@/lib/product/catalog-content";
+import { shopifyDescriptionExcerpt } from "@/lib/product/parse-shopify-description";
 import { catalogTypeOf } from "@/lib/product/catalog-type";
 import { isFreeAmount } from "@/lib/product/monogram";
 import type { ProductCard as ProductCardType } from "@/lib/product/types";
@@ -29,7 +29,7 @@ export interface ProductCardProps {
 export function ProductCard({ loading, outOfStockText, product, quickShopText }: ProductCardProps) {
   const href = buildProductUrl(product.handle, product.defaultVariantSelectedOptions ?? []);
   const catalogType = catalogTypeOf(product);
-  const richContent = getCatalogProductContent(product.handle);
+  const tagline = shopifyDescriptionExcerpt(product.descriptionHtml);
   const typeLabel = catalogType === "skills" ? "Skills" : catalogType === "mcp" ? "MCP" : null;
 
   // The link is stretched rather than wrapping the card so Quick Shop isn't a button inside an anchor.
@@ -39,6 +39,9 @@ export function ProductCard({ loading, outOfStockText, product, quickShopText }:
         <ProductCardImage
           src={product.featuredImage?.url}
           title={product.title}
+          productType={product.productType}
+          tags={product.tags}
+          handle={product.handle}
           alt={product.featuredImage?.altText || product.title}
           height={product.featuredImage?.height}
           loading={loading}
@@ -85,9 +88,9 @@ export function ProductCard({ loading, outOfStockText, product, quickShopText }:
             </Link>
           </ProductCardTitle>
 
-          {richContent ? (
+          {tagline ? (
             <p className="line-clamp-2 text-xs leading-relaxed text-muted-foreground">
-              {richContent.tagline}
+              {tagline}
             </p>
           ) : null}
         </ProductCardContent>

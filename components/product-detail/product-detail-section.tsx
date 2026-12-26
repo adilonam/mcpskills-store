@@ -68,6 +68,7 @@ export function ProductDetailSection({
           availableForSale: product.availableForSale,
           currencyCode: product.currencyCode,
           description: product.description,
+          descriptionHtml: product.descriptionHtml,
           handle: product.handle,
           images: product.images,
           offerCount:
@@ -115,6 +116,7 @@ function ProductMediaArea({
         otherImages={product.images}
         videos={product.videos}
         title={product.title}
+        logoProduct={product}
         className="lg:col-span-5"
       />
     );
@@ -126,6 +128,7 @@ function ProductMediaArea({
       otherImages={getSharedImages(product.images, product.options)}
       videos={product.videos}
       title={product.title}
+      logoProduct={product}
       className="lg:col-span-5"
       desktopSlot={
         // Color image is the LCP slot; a pulsing skeleton flashes harder than an empty image canvas.

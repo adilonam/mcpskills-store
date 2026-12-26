@@ -14,6 +14,8 @@ export const PRODUCT_FRAGMENT = gql(
     handle
     description
     descriptionHtml
+    productType
+    tags
     vendor
     updatedAt
     availableForSale
@@ -159,6 +161,7 @@ export const PRODUCT_CARD_FRAGMENT = gql(
     id
     title
     handle
+    descriptionHtml
     vendor
     productType
     tags

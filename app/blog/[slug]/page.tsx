@@ -10,7 +10,9 @@ import { Link } from "@/components/ui/link";
 import { Page } from "@/components/ui/page";
 import { getAllBlogPosts, getBlogPostBySlug } from "@/lib/blog/posts";
 import { shopConfig } from "@/lib/config";
-import { getCatalogProductContent } from "@/lib/product/catalog-content";
+import { catalogTypeOf } from "@/lib/product/catalog-type";
+import { shopifyDescriptionExcerpt } from "@/lib/product/parse-shopify-description";
+import { getAllSearchIndexProducts } from "@/lib/product/server";
 import { buildAlternates, buildOpenGraph, toAbsoluteUrl } from "@/lib/seo";
 
 export function generateStaticParams() {
@@ -54,8 +56,11 @@ export default async function BlogArticlePage({
   const post = getBlogPostBySlug(slug);
   if (!post) notFound();
 
+  const catalog = post.relatedProductHandles.length
+    ? (await getAllSearchIndexProducts()).products
+    : [];
   const relatedProducts = post.relatedProductHandles
-    .map((handle) => getCatalogProductContent(handle))
+    .map((handle) => catalog.find((product) => product.handle === handle))
     .filter((item): item is NonNullable<typeof item> => Boolean(item));
 
   const articleSchema = {
@@ -224,7 +229,7 @@ export default async function BlogArticlePage({
                         <div className="flex items-center justify-between gap-2">
                           <div className="flex items-center gap-1.5">
                             <Badge variant="secondary" className="rounded-md text-[11px] font-semibold">
-                              {item.type === "skills" ? "Skills" : "MCP"}
+                              {catalogTypeOf(item) === "skills" ? "Skills" : "MCP"}
                             </Badge>
                             <FreeBadge />
                           </div>
@@ -236,9 +241,11 @@ export default async function BlogArticlePage({
                         <h3 className="text-base font-semibold tracking-tight text-foreground">
                           {item.title}
                         </h3>
-                        <p className="line-clamp-2 text-xs leading-relaxed text-muted-foreground">
-                          {item.tagline}
-                        </p>
+                        {shopifyDescriptionExcerpt(item.descriptionHtml) ? (
+                          <p className="line-clamp-2 text-xs leading-relaxed text-muted-foreground">
+                            {shopifyDescriptionExcerpt(item.descriptionHtml)}
+                          </p>
+                        ) : null}
                       </div>
                     </Link>
                   ))}

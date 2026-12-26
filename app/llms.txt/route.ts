@@ -2,22 +2,24 @@ import { getAllBlogPosts } from "@/lib/blog/posts";
 import { shopConfig } from "@/lib/config";
 import { summarizeText } from "@/lib/content";
 import { escapeMarkdown } from "@/lib/markdown";
-import { getAllCatalogProducts } from "@/lib/product/catalog-content";
+import { catalogTypeOf } from "@/lib/product/catalog-type";
+import { shopifyDescriptionExcerpt } from "@/lib/product/parse-shopify-description";
+import { getAllSearchIndexProducts } from "@/lib/product/server";
 
 export async function GET(): Promise<Response> {
   const { description, name, url } = shopConfig.site;
-  const products = getAllCatalogProducts();
-  const mcpServers = products.filter((p) => p.type === "mcp");
-  const skills = products.filter((p) => p.type === "skills");
+  const { products } = await getAllSearchIndexProducts();
+  const mcpServers = products.filter((p) => catalogTypeOf(p) === "mcp");
+  const skills = products.filter((p) => catalogTypeOf(p) === "skills");
   const posts = getAllBlogPosts();
 
   const mcpLines = mcpServers.map(
     (p) =>
-      `- [${escapeMarkdown(p.title)}](${url}/products/${p.handle}) (Free, ${escapeMarkdown(p.license)}): ${escapeMarkdown(p.tagline)}`,
+      `- [${escapeMarkdown(p.title)}](${url}/products/${p.handle}) (Free): ${escapeMarkdown(shopifyDescriptionExcerpt(p.descriptionHtml))}`,
   );
   const skillLines = skills.map(
     (p) =>
-      `- [${escapeMarkdown(p.title)}](${url}/products/${p.handle}) (Free, ${escapeMarkdown(p.license)}): ${escapeMarkdown(p.tagline)}`,
+      `- [${escapeMarkdown(p.title)}](${url}/products/${p.handle}) (Free): ${escapeMarkdown(shopifyDescriptionExcerpt(p.descriptionHtml))}`,
   );
   const blogLines = posts.map(
     (post) =>

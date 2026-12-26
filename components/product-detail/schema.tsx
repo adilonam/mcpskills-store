@@ -1,6 +1,6 @@
 import type { Image } from "@/lib/media/types";
 import type { Money } from "@/lib/money/types";
-import { getCatalogProductContent } from "@/lib/product/catalog-content";
+import { shopifyDescriptionExcerpt } from "@/lib/product/parse-shopify-description";
 import { isFreeAmount } from "@/lib/product/monogram";
 import { toAbsoluteUrl } from "@/lib/seo";
 
@@ -9,6 +9,7 @@ interface ProductSchemaProps {
     availableForSale: boolean;
     currencyCode: string;
     description: string;
+    descriptionHtml?: string;
     handle: string;
     images: Image[];
     offerCount: number;
@@ -31,7 +32,9 @@ export function ProductSchema({ product }: ProductSchemaProps) {
   const singlePrice =
     minVariantPrice.amount === maxVariantPrice.amount &&
     minVariantPrice.currencyCode === maxVariantPrice.currencyCode;
-  const richContent = getCatalogProductContent(product.handle);
+  const summary =
+    shopifyDescriptionExcerpt(product.descriptionHtml, 300) || product.description;
+  const isFree = isFreeAmount(minVariantPrice.amount);
 
   const productSchema = {
     "@context": "https://schema.org",
@@ -42,7 +45,7 @@ export function ProductSchema({ product }: ProductSchemaProps) {
           name: product.vendor,
         }
       : undefined,
-    description: richContent?.tagline ?? product.description,
+    description: summary,
     image: product.images.map((img) => img.url),
     name: product.title,
     offers: singlePrice
@@ -65,13 +68,12 @@ export function ProductSchema({ product }: ProductSchemaProps) {
     sku: product.offerCount === 1 ? product.sku : undefined,
   };
 
-  const softwareSchema = richContent
+  const softwareSchema = isFree
     ? {
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
         applicationCategory: "DeveloperApplication",
-        description: richContent.tagline,
-        license: richContent.repoUrl,
+        description: summary,
         name: product.title,
         offers: {
           "@type": "Offer",

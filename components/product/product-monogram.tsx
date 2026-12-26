@@ -3,24 +3,33 @@ import { cn } from "cn";
 import { catalogTypeOf } from "@/lib/product/catalog-type";
 import { productMonogram } from "@/lib/product/monogram";
 
-// Titles whose catalog type cannot be inferred from the words "mcp" or "skill".
-const TITLE_TYPE_OVERRIDES: Record<string, "mcp" | "skills"> = {
-  context7: "mcp",
-};
-
-function logoTypeForTitle(title: string): "mcp" | "skills" | "other" {
-  const normalized = title.trim().toLowerCase();
-  return TITLE_TYPE_OVERRIDES[normalized] ?? catalogTypeOf({ title });
+/**
+ * Picks the logo from Shopify's productType first ("MCP" / "Skills"), then tags,
+ * then the title/handle wording, so newly added products get the right logo automatically.
+ */
+function logoTypeFor(product: {
+  title: string;
+  productType?: string;
+  tags?: string[];
+  handle?: string;
+}): "mcp" | "skills" | "other" {
+  return catalogTypeOf(product);
 }
 
 export function ProductMonogram({
-  title,
   className,
+  handle,
+  productType,
+  tags,
+  title,
 }: {
-  title: string;
   className?: string;
+  handle?: string;
+  productType?: string;
+  tags?: string[];
+  title: string;
 }) {
-  const type = logoTypeForTitle(title);
+  const type = logoTypeFor({ handle, productType, tags, title });
 
   if (type === "mcp" || type === "skills") {
     const isSkill = type === "skills";

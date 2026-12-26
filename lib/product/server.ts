@@ -100,3 +100,41 @@ export async function getProductRecommendations({
   tagProductCards(products);
   return products;
 }
+
+/** Storefront API maximum page size for product connections. */
+const STOREFRONT_MAX_PAGE_SIZE = 250;
+const MAX_CATALOG_PAGES = 20;
+
+/**
+ * Loads the whole catalog (following cursors past 250 products) so the directory and
+ * the All / MCP / Skills filter counts include every product.
+ */
+export async function getAllSearchIndexProducts(
+  params: Omit<SearchIndexProductsParams, "cursor" | "limit"> = {},
+): Promise<ProductPage> {
+  "use cache: remote";
+  cacheLife("max");
+  cacheTag(CACHE_TAGS.products, CACHE_TAGS.productsIndex);
+
+  const products: ProductCard[] = [];
+  let cursor: string | undefined;
+  let pageInfo: ProductPage["pageInfo"] = {
+    endCursor: null,
+    hasNextPage: false,
+    hasPreviousPage: false,
+    startCursor: null,
+  };
+  for (let page = 0; page < MAX_CATALOG_PAGES; page++) {
+    const result = await fetchSearchIndexProducts({
+      ...params,
+      cursor,
+      limit: STOREFRONT_MAX_PAGE_SIZE,
+    });
+    products.push(...result.products);
+    pageInfo = result.pageInfo;
+    if (!result.pageInfo.hasNextPage || !result.pageInfo.endCursor) break;
+    cursor = result.pageInfo.endCursor;
+  }
+  tagProductCards(products);
+  return { pageInfo: { ...pageInfo, hasNextPage: false }, products };
+}

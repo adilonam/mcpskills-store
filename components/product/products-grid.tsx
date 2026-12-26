@@ -5,7 +5,7 @@ import { TypeFilter } from "@/components/collections/type-filter";
 import { ProductCard, ProductCardSkeleton } from "@/components/product-card/product-card";
 import { Link } from "@/components/ui/link";
 import { filterProductsByType, parseProductTypeFilter } from "@/lib/product/catalog-type";
-import { getSearchIndexProducts } from "@/lib/product/server";
+import { getAllSearchIndexProducts } from "@/lib/product/server";
 
 interface ProductsGridSkeletonProps {
   count: number;
@@ -53,7 +53,6 @@ export function ProductsGrid({
       <Suspense fallback={<ProductsGridSkeleton count={limit} />}>
         <ProductsGridContent
           eagerCount={eagerCount}
-          limit={limit}
           outOfStockText="Out of Stock"
           searchParams={searchParams}
         />
@@ -64,20 +63,17 @@ export function ProductsGrid({
 
 async function ProductsGridContent({
   eagerCount,
-  limit,
   outOfStockText,
   searchParams,
 }: {
   eagerCount: number;
-  limit: number;
   outOfStockText: string;
   searchParams?: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const params = searchParams ? await searchParams : {};
   const typeFilter = parseProductTypeFilter(params.type);
-  const { products } = await getSearchIndexProducts({
-    limit,
-  });
+  // Load the full catalog so every MCP and Skill (and the tab counts) shows on the home directory.
+  const { products } = await getAllSearchIndexProducts();
   const visible = filterProductsByType(products, typeFilter);
   return (
     <div className="grid gap-4">

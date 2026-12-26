@@ -52,13 +52,15 @@ export function CopySnippetButton({
   );
 }
 
+const DEFAULT_COMPATIBILITY = ["Cursor", "Claude Code", "Claude Desktop", "Windsurf", "VS Code"];
+
 export function AgentPromptCard({
   prompt,
-  compatibility,
+  compatibility = DEFAULT_COMPATIBILITY,
   title,
 }: {
   prompt: string;
-  compatibility: string[];
+  compatibility?: string[];
   title: string;
 }) {
   return (

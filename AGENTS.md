@@ -11,7 +11,7 @@ This document defines the architecture invariants, shadcn/ui-inspired design sys
 Built on the Vercel Shop foundation, every feature belongs to one clear owner:
 
 - **Shopify owns commerce** (`lib/shopify/`, `lib/cart/`, `lib/auth/`): Product catalog, pricing, variants, availability, cart, and policies come from Shopify (`s0q0t9-uz.myshopify.com`). Never hardcode commerce prices or invent Shopify response shapes.
-- **Next.js owns the app & content surface** (`app/`, `components/`, `lib/product/catalog-content.ts`, `lib/blog/posts.ts`, `lib/seo/`): Routing, Server Components, shadcn/ui presentation, enriched product copy ("What to paste to your agent" + long-form descriptions), `/blog` articles, `/llms.txt`, `/sitemap.xml`, `/robots.txt`, and JSON-LD structured data.
+- **Next.js owns the app & content surface** (`app/`, `components/`, `lib/blog/posts.ts`, `lib/seo/`): Routing, Server Components, shadcn/ui presentation, presentation of product copy (which itself lives entirely in Shopify), `/blog` articles, `/llms.txt`, `/sitemap.xml`, `/robots.txt`, and JSON-LD structured data.
 - **Eve owns the optional shopping agent** (`agent/`, `lib/agent/`, `components/agent/`).
 
 ### Non-Negotiable Storefront Invariants
@@ -112,7 +112,7 @@ Every free MCP server or Agent Skill page follows a **two-section structure**:
    - Prominent shadcn card with a working 1-click **Copy prompt** button, compatibility badges (Cursor, Claude Code, Claude Desktop, Windsurf, VS Code), and the exact ready-to-paste prompt instructing the AI agent to install and verify the tool.
 2. **Second (Below) — Comprehensive Long-Form Description**:
    - Full-width structured documentation section with clear headings: Overview, Key Capabilities, Real-World Use Cases, Prerequisites & Setup Notes, Quick Config Reference, and Example Prompts to Try.
-   - Sourced from `lib/product/catalog-content.ts` (and synced to Shopify `descriptionHtml` so Shopify, UCP, and Markdown routes carry the same complete content).
+   - Sourced **only** from Shopify `descriptionHtml` (parsed by `lib/product/parse-shopify-description.ts`). Never hardcode product copy in Next.js.
 
 ### Blog (`app/blog/`, `lib/blog/posts.ts`)
 - `/blog`: Clean shadcn article index with category badges, reading time, publish dates, and excerpts.
@@ -144,3 +144,49 @@ pnpm build
 ```
 
 Verify zero TypeScript, lint, or Next.js build errors before committing to `main`.
+
+---
+
+## 7. Shopify Product Description Convention (`<pre data-agent-prompt>`)
+
+**Shopify is the single source of truth for all product data and copy.** There is no `lib/product/catalog-content.ts` and no per-product content in the Next.js code. Adding or editing a product happens only in Shopify (`My Store 5`, `s0q0t9-uz.myshopify.com`); the storefront, `/llms.txt`, product cards, blog "related products", JSON-LD, Markdown routes, and the sitemap all read from Shopify.
+
+### `descriptionHtml` format for every MCP / Skill product
+
+1. **First block — the ready-to-paste agent prompt**, stored as a `<pre>` marked with `data-agent-prompt`:
+
+```html
+<pre data-agent-prompt="true">Install and configure the official Example MCP Server for my AI client.
+
+1. Add this to my MCP configuration file (.cursor/mcp.json, claude_desktop_config.json, ...):
+{
+  "mcpServers": {
+    "example": { "command": "npx", "args": ["-y", "example-mcp"] }
+  }
+}
+
+2. Verify the connection by ...</pre>
+```
+
+   - `<pre data-agent-prompt>` (bare attribute) and `<pre data-agent-prompt="true">` are both accepted; the prompt may optionally be wrapped in `<code>`.
+   - Write the prompt as plain text. Escape HTML-significant characters (`<` → `&lt;`, `>` → `&gt;`, `&` → `&amp;`, `"` → `&quot;`); the storefront decodes entities back to plain text before display and copy.
+   - Keep real line breaks and indentation (JSON configs) inside the `<pre>`.
+2. **Everything after it — the full rich long-form description** in normal HTML: `<h2>About …</h2>`, overview `<p>` paragraphs, `<h3>Key Capabilities</h3>`, `<h3>Real-World Use Cases</h3>`, quick config `<pre><code>…</code></pre>`, `<h3>Prerequisites &amp; Setup Notes</h3>`, `<h3>Example Prompts to Try</h3>`, and a closing `<p><strong>Source &amp; License:</strong> …</p>`.
+3. Do **not** repeat the prompt in the body. A leading `<h2>What to paste to your agent</h2>` directly before the marked `<pre>` is tolerated (the parser removes it), but new products should omit it because the `AgentPromptCard` already renders that heading.
+
+### How the storefront uses it
+
+- `parseShopifyDescription(descriptionHtml)` returns `{ agentPrompt, bodyHtml }`.
+- Product page: `HowToUse` renders `AgentPromptCard` with `agentPrompt` at the top of the info column (1-click **Copy prompt**); `ProductLongDescription` renders `bodyHtml` below the hero with shadcn/prose typography.
+- Product cards, blog related products, JSON-LD, and `/llms.txt` use `shopifyDescriptionExcerpt(descriptionHtml)` (first body paragraph, prompt block excluded).
+- The HTML sanitizer (`lib/shopify/html/server.ts`) deliberately preserves `data-agent-prompt` on `<pre>`; do not remove that allowance.
+- Products without the marker simply show their Shopify description as the long-form body.
+
+### Product type (MCP vs Skills)
+
+- Set Shopify **product type** to `MCP` or `Skills` (and tag `mcp` or `skills`). `catalogTypeOf` (`lib/product/catalog-type.ts`) uses `productType` first, then tags, then title/handle wording.
+- `ProductMonogram` uses the same logic, so imageless products automatically get `/logos/mcp-logo.svg` or `/logos/skill-logo.png` with no title overrides.
+
+### Catalog size
+
+- The home directory and `/collections/all` load the full catalog through `getAllSearchIndexProducts()` (`lib/product/server.ts`), which pages through the Storefront API 250 products at a time, so 200+ MCPs and Skills all appear with correct All / MCP / Skills counts.

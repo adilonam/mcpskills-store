@@ -252,10 +252,15 @@ function sanitizeAttribute(tag: string, name: string, value: string): string | u
   if (
     !ALLOWED_ATTRIBUTES.has(name) &&
     !ARIA_ATTRIBUTE.test(name) &&
-    !(tag === "a" && name === "name")
+    !(tag === "a" && name === "name") &&
+    !(tag === "pre" && name === "data-agent-prompt")
   )
     return undefined;
-  if (value === "") return EMPTY_ATTRIBUTES.has(name) ? "" : undefined;
+  // The agent-prompt marker may be a bare boolean attribute; keep it so the product page can find the prompt.
+  if (value === "")
+    return EMPTY_ATTRIBUTES.has(name) || (tag === "pre" && name === "data-agent-prompt")
+      ? ""
+      : undefined;
   if (URL_ATTRIBUTES.has(name) && !hasAllowedScheme(tag, value)) return undefined;
   if (tag === "iframe" && name === "src" && !/^(https:|[/\\]{2})/i.test(normalizeUrl(value)))
     return undefined;
