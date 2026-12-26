@@ -43,6 +43,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         {shopConfig.botid.isEnabled && <BotIdClient protect={botIdProtectedRoutes} />}
         <CartStandardActionsScript />
+        <link rel="alternate" type="application/rss+xml" title="MCP Skills Store Blog" href="/rss.xml" />
         <GoogleTags />
       </head>
       <body
