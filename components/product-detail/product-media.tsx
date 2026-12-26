@@ -7,7 +7,7 @@ import { type ReactNode, useEffect, useState } from "react";
 import { preload } from "react-dom";
 
 import { AutoPlayVideo } from "@/components/ui/auto-play-video";
-import { ImagePlaceholder } from "@/components/ui/image-placeholder";
+import { ProductMonogram } from "@/components/product/product-monogram";
 import type { ExternalVideo, Image as ImageType, Video } from "@/lib/media/types";
 
 import { Lightbox, LightboxTrigger, LightboxVideoTrigger } from "./lightbox";
@@ -114,7 +114,7 @@ function MediaExternalVideo({
           {...(priority ? LCP_IMAGE_PROPS : LAZY_IMAGE_PROPS)}
         />
       ) : (
-        <ImagePlaceholder className="size-full" />
+        <ProductMonogram title={title} className="size-full" />
       )}
       <span
         aria-hidden="true"
@@ -225,7 +225,7 @@ function Carousel({
               ) : item.type === "externalVideo" ? (
                 <MediaExternalVideo item={item} priority={priority} title={title} />
               ) : item.type === "placeholder" ? (
-                <ImagePlaceholder className="size-full" />
+                <ProductMonogram title={title} className="size-full" />
               ) : (
                 <MediaImage item={item} title={title} idx={idx} priority={priority} />
               )}
@@ -273,7 +273,7 @@ function GridItem({
       ) : item.type === "externalVideo" ? (
         <MediaExternalVideo item={item} priority={priority} title={title} />
       ) : item.type === "placeholder" ? (
-        <ImagePlaceholder className="size-full" />
+        <ProductMonogram title={title} className="size-full" />
       ) : (
         <LightboxTrigger image={item.image}>
           <MediaImage item={item} title={title} idx={idx} priority={priority} />

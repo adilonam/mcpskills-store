@@ -10,7 +10,7 @@ import { BuyButtons } from "@/components/product-detail/buy-buttons";
 import { ProductFormOptions, ProductFormPrice } from "@/components/product-detail/product-form";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { ImagePlaceholder } from "@/components/ui/image-placeholder";
+import { ProductMonogram } from "@/components/product/product-monogram";
 import { Link } from "@/components/ui/link";
 import { Skeleton } from "@/components/ui/skeleton";
 import { shopConfig } from "@/lib/config";
@@ -317,7 +317,7 @@ function QuickShopLayout({ children, image, title }: QuickShopLayoutProps) {
         {image ? (
           <Image alt={title} className="object-cover" fill sizes="100vw" src={image} />
         ) : (
-          <ImagePlaceholder className="size-full" />
+          <ProductMonogram title={title} className="size-full" />
         )}
       </div>
       {children}

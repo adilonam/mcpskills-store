@@ -5,6 +5,8 @@ import { DiscountBadge } from "@/components/product/discount-badge";
 import { Price, UnitPrice } from "@/components/product/price";
 import type { UnitPrice as UnitPriceValue } from "@/lib/money/types";
 import { getDiscountPercent, isMarkedDown } from "@/lib/product";
+import { isFreeAmount } from "@/lib/product/monogram";
+import { FreeBadge } from "@/components/product/free-badge";
 
 interface ProductPriceProps extends ComponentProps<"div"> {
   amount: string;
@@ -23,6 +25,13 @@ export function ProductPrice({
 }: ProductPriceProps) {
   const markedDown = isMarkedDown(amount, compareAtAmount);
   const discountPercent = getDiscountPercent(amount, compareAtAmount);
+  if (isFreeAmount(amount)) {
+    return (
+      <div className={cn("grid gap-0.5", className)} {...props}>
+        <FreeBadge className="w-fit text-sm" />
+      </div>
+    );
+  }
   return (
     <div className={cn("grid gap-0.5", className)} {...props}>
       <div className="flex flex-wrap items-center gap-2.5">

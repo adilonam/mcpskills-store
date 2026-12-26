@@ -1,5 +1,6 @@
 import { Link } from "@/components/ui/link";
 import { buildProductUrl } from "@/lib/product";
+import { isFreeAmount } from "@/lib/product/monogram";
 import type { ProductCard as ProductCardType } from "@/lib/product/types";
 
 import {
@@ -28,6 +29,7 @@ export function ProductCard({ loading, outOfStockText, product, quickShopText }:
       <ProductCardImageContainer>
         <ProductCardImage
           src={product.featuredImage?.url}
+          title={product.title}
           alt={product.featuredImage?.altText || product.title}
           height={product.featuredImage?.height}
           loading={loading}
@@ -35,7 +37,7 @@ export function ProductCard({ loading, outOfStockText, product, quickShopText }:
           outOfStockText={outOfStockText}
           width={product.featuredImage?.width}
         >
-          {quickShopText && product.availableForSale && !product.isGiftCard ? (
+          {quickShopText && product.availableForSale && !product.isGiftCard && !isFreeAmount(product.price.amount) ? (
             <QuickShop
               handle={product.handle}
               href={href}

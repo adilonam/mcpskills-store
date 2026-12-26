@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-import { ImagePlaceholder } from "@/components/ui/image-placeholder";
+import { ProductMonogram } from "@/components/product/product-monogram";
 import { Link } from "@/components/ui/link";
 import { getBundleRelationships } from "@/lib/product/server";
 import type { ProductVariantComponent, ProductVariantReference } from "@/lib/product/types";
@@ -93,7 +93,7 @@ function BundleProductList({ items, title }: BundleProductListProps) {
                   className="size-12 rounded-md object-cover"
                 />
               ) : (
-                <ImagePlaceholder className="size-12 shrink-0 rounded-md" />
+                <ProductMonogram title={item.title} className="size-12 shrink-0 overflow-hidden rounded-md" />
               )}
               <span className="min-w-0 flex-1 truncate font-medium text-sm">{item.title}</span>
               {item.quantity && item.quantity > 1 ? (

@@ -1,6 +1,7 @@
 import { PredictiveSearchProvider } from "@shopify/hydrogen/react";
 import { Suspense } from "react";
 
+import { SiteLogo } from "@/components/brand/site-logo";
 import { Container } from "@/components/ui/container";
 import { Link } from "@/components/ui/link";
 import { shopConfig } from "@/lib/config";
@@ -24,8 +25,8 @@ export function Nav() {
       <Container className="flex h-16 items-center gap-2.5 md:gap-5">
         <MobileMenu items={items} />
 
-        <Link className="flex items-center shrink-0" href="/">
-          <span className="text-xl leading-4">{shopConfig.site.name}</span>
+        <Link className="flex items-center shrink-0" href="/" aria-label={shopConfig.site.name}>
+          <SiteLogo />
         </Link>
 
         <QuickLinks items={items} />

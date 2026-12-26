@@ -5,7 +5,7 @@ import { MinusIcon, PlusIcon, Trash2Icon } from "lucide-react";
 import Image from "next/image";
 
 import { UnitPrice } from "@/components/product/price";
-import { ImagePlaceholder } from "@/components/ui/image-placeholder";
+import { ProductMonogram } from "@/components/product/product-monogram";
 import { Link } from "@/components/ui/link";
 import { useCart } from "@/lib/cart/client";
 import type { CartLine } from "@/lib/cart/types";
@@ -91,7 +91,7 @@ function CartLineItem({ item }: CartLineItemProps) {
       sizes="100vw"
     />
   ) : (
-    <ImagePlaceholder className="size-full" />
+    <ProductMonogram title={title} className="size-full" />
   );
   const price = (amount: number) => formatPrice({ amount: String(amount), currencyCode });
   const unitPrice = getCartLineUnitPrice(merchandise);

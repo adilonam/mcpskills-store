@@ -17,7 +17,7 @@ import {
 } from "@/components/product-card/components";
 import { ProductInfoOptions } from "@/components/product-detail/product-info";
 import { Button } from "@/components/ui/button";
-import { ImagePlaceholder } from "@/components/ui/image-placeholder";
+import { ProductMonogram } from "@/components/product/product-monogram";
 import { Link } from "@/components/ui/link";
 import { Slider, SliderContent, SliderHeader, SliderItem, SliderNav } from "@/components/ui/slider";
 import { isCartMutation } from "@/lib/agent/cart";
@@ -323,7 +323,7 @@ function AgentVariantPicker({ isLatest, product }: AgentVariantPickerProps) {
                 src={product.image}
               />
             ) : (
-              <ImagePlaceholder className="size-full" />
+              <ProductMonogram title={product.title} className="size-full" />
             )}
           </Link>
           <div className="grid min-w-0 content-start gap-1">

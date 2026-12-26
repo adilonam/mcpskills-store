@@ -5,6 +5,9 @@ import type { ComponentProps, ReactNode } from "react";
 import { DiscountBadge } from "@/components/product/discount-badge";
 import { Price } from "@/components/product/price";
 import { ImagePlaceholder } from "@/components/ui/image-placeholder";
+import { ProductMonogram } from "@/components/product/product-monogram";
+import { FreeBadge } from "@/components/product/free-badge";
+import { isFreeAmount } from "@/lib/product/monogram";
 import { getDiscountPercent } from "@/lib/product";
 
 function ProductCard({ className, children, ...props }: ComponentProps<"article">) {
@@ -40,6 +43,7 @@ interface ProductCardImageProps {
   outOfStock?: boolean;
   outOfStockText?: string;
   src?: string | null;
+  title?: string;
   width?: number;
 }
 
@@ -52,6 +56,7 @@ function ProductCardImage({
   outOfStock = false,
   outOfStockText,
   src,
+  title,
   width,
 }: ProductCardImageProps) {
   return (
@@ -69,7 +74,7 @@ function ProductCardImage({
           sizes="100vw"
         />
       ) : (
-        <ImagePlaceholder className="size-full" />
+        <ProductMonogram title={title || alt} className="size-full" />
       )}
       {outOfStock && (
         <div className="absolute inset-0 bg-black/60 flex items-center justify-center">
@@ -127,6 +132,13 @@ function ProductCardPrice({
   const isRange = maxAmount != null && maxAmount !== amount;
   // A range's per-variant discounts differ, so a single compare-at would be misleading.
   const discountPercent = isRange ? null : getDiscountPercent(amount, compareAtAmount);
+  if (isFreeAmount(amount) && !isRange) {
+    return (
+      <div data-slot="product-card-price" className={cn(className)}>
+        <FreeBadge />
+      </div>
+    );
+  }
   return (
     <div data-slot="product-card-price" className={cn(className)}>
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1">

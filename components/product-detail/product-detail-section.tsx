@@ -27,7 +27,9 @@ import {
   ColorImageGrid,
   ProductMedia,
 } from "@/components/product-detail/product-media";
+import { HowToUse } from "@/components/product-detail/how-to-use";
 import { ProductPrice } from "@/components/product-detail/product-price";
+import { isFreeAmount } from "@/lib/product/monogram";
 import { ProductSchema } from "@/components/product-detail/schema";
 import { BreadcrumbSchema } from "@/components/schema/breadcrumb-schema";
 import { Input } from "@/components/ui/input";
@@ -246,7 +248,9 @@ function ProductInfoArea({
         />
       ) : null}
 
-      <ProductInfoDescription descriptionHtml={descriptionHtml} />
+      {isFreeAmount(product.priceRange.minVariantPrice.amount) ? null : (
+        <ProductInfoDescription descriptionHtml={descriptionHtml} />
+      )}
     </div>
   );
 }
@@ -307,7 +311,9 @@ function ProductInfoContent({
           <ProductFormUnitPrice fallbackVariant={fallbackVariant} />
         ) : null}
         {hasOptions ? <ProductFormOptions handle={product.handle} /> : null}
-        {product.isGiftCard ? (
+        {isFreeAmount(product.priceRange.minVariantPrice.amount) ? (
+          <HowToUse descriptionHtml={product.descriptionHtml} />
+        ) : product.isGiftCard ? (
           <GiftCardPurchaseForm />
         ) : (
           <BuyButtons
@@ -343,7 +349,9 @@ function ProductInfoFallback({
       {hasOptions ? (
         <ProductInfoOptions options={toStaticOptionGroups(product)} hideImages />
       ) : null}
-      {product.isGiftCard ? (
+      {isFreeAmount(product.priceRange.minVariantPrice.amount) ? (
+        <HowToUse descriptionHtml={product.descriptionHtml} />
+      ) : product.isGiftCard ? (
         <GiftCardPurchaseFormFallback />
       ) : (
         <BuyButtonsFallback

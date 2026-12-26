@@ -1,5 +1,9 @@
 "use client";
 
+import { FreeBadge } from "@/components/product/free-badge";
+import { isFreeAmount } from "@/lib/product/monogram";
+
+import { ProductMonogram } from "@/components/product/product-monogram";
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
 import { getSearchResultUrl } from "@shopify/hydrogen";
 import { cn } from "cn";
@@ -384,15 +388,19 @@ function ProductResult({
           className="size-14 object-cover bg-muted shrink-0"
         />
       ) : (
-        <div className="size-14 bg-muted shrink-0" />
+        <ProductMonogram title={product.title} className="size-14 shrink-0 overflow-hidden rounded-md" />
       )}
       <div className="flex-1 min-w-0">
         <div className="text-sm text-foreground truncate">{product.title}</div>
-        <Price
-          amount={product.price.amount}
-          currencyCode={product.price.currencyCode}
-          className="text-sm text-foreground/70"
-        />
+        {isFreeAmount(product.price.amount) ? (
+          <FreeBadge />
+        ) : (
+          <Price
+            amount={product.price.amount}
+            currencyCode={product.price.currencyCode}
+            className="text-sm text-foreground/70"
+          />
+        )}
       </div>
     </button>
   );

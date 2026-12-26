@@ -1,5 +1,6 @@
 import { cn } from "cn";
 
+import { SiteLogo } from "@/components/brand/site-logo";
 import { MenuLink } from "@/components/nav/menu-link";
 import { Container } from "@/components/ui/container";
 import { Link } from "@/components/ui/link";
@@ -22,6 +23,9 @@ export async function Footer() {
         <Sections className="gap-10">
           {items.length > 0 && <FooterMenu items={items} />}
           <div className="flex flex-col sm:flex-row items-center justify-between gap-5">
+            <Link href="/" className="shrink-0" aria-label={shopConfig.site.name}>
+              <SiteLogo size={40} />
+            </Link>
             <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 sm:justify-start">
               {policies.map((policy) => (
                 <Link

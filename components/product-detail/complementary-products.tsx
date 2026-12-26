@@ -1,7 +1,7 @@
 import Image from "next/image";
 
 import { Price } from "@/components/product/price";
-import { ImagePlaceholder } from "@/components/ui/image-placeholder";
+import { ProductMonogram } from "@/components/product/product-monogram";
 import { Link } from "@/components/ui/link";
 import { getProductRecommendations } from "@/lib/product/server";
 import type { ProductCard } from "@/lib/product/types";
@@ -43,7 +43,7 @@ export async function ComplementaryProducts({
                   className="size-12 rounded-md object-cover"
                 />
               ) : (
-                <ImagePlaceholder className="size-12 shrink-0 rounded-md" />
+                <ProductMonogram title={product.title} className="size-12 shrink-0 overflow-hidden rounded-md" />
               )}
               <span className="min-w-0 flex-1 truncate font-medium text-sm">{product.title}</span>
               <Price
