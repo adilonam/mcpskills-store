@@ -388,7 +388,9 @@ function ProductResult({
           className="size-14 object-cover bg-muted shrink-0"
         />
       ) : (
-        <ProductMonogram title={product.title} className="size-14 shrink-0 overflow-hidden rounded-md" />
+        <div className="size-14 shrink-0 overflow-hidden rounded-md">
+          <ProductMonogram title={product.title} handle={product.handle} />
+        </div>
       )}
       <div className="flex-1 min-w-0">
         <div className="text-sm text-foreground truncate">{product.title}</div>
