@@ -18,7 +18,7 @@ Built on the Vercel Shop foundation, every feature belongs to one clear owner:
 1. **Preserve Google Tag Manager**: Keep `GTM-KG7NMQ85` in `app/layout.tsx` untouched.
 2. **Preserve Brand Assets**: Keep the transparent star logo (`public/logo.png`, `components/brand/site-logo.tsx`) and favicon (`app/favicon.ico`, `app/apple-icon.png`).
 3. **Preserve Free Product Behavior**: Products priced at `0` must display the **Free** badge and **How to use / What to paste to your agent** experience—never a Buy, Quick Shop, or Add to Cart button.
-4. **Preserve 2-Letter Monogram Fallback**: Imageless products must render `ProductMonogram` (`components/product/product-monogram.tsx`) with their 2-letter monogram on dark ink (`#0b0d12`) with navy (`#192949`) and ember-orange (`#FF5A26`) framing.
+4. **Imageless Product Logos**: Products without a Shopify image must render the transparent type logo via `ProductMonogram` (`components/product/product-monogram.tsx`) with **no background** (`bg-transparent`, no colored box or card fill behind the logo): MCP products use `/logos/mcp-logo.svg`, Skill products use `/logos/skill-logo.png`, both with `dark:invert` for dark mode. The 2-letter monogram on dark ink (`#0b0d12`) is kept only as a fallback for products that are neither MCP nor Skills.
 
 ---
 
@@ -102,7 +102,7 @@ The visual language is **shadcn/ui-inspired**: crisp neutral Zinc surfaces, hair
 
 ### Product Cards (`components/product-card/`)
 - Crisp `rounded-xl border border-border bg-card` container with subtle hover border transition.
-- Square top media area: Shopify image when present, otherwise `ProductMonogram`.
+- Square top media area: Shopify image when present, otherwise the transparent MCP logo (`/logos/mcp-logo.svg`) or Skill logo (`/logos/skill-logo.png`) with no background.
 - Card footer: type badge (`MCP` or `Skills`) + `Free` badge, product title, and concise 2-line tagline.
 
 ### Product Detail Page (`components/product-detail/`)

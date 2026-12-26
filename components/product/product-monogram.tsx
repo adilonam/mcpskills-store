@@ -1,6 +1,17 @@
 import { cn } from "cn";
 
+import { catalogTypeOf } from "@/lib/product/catalog-type";
 import { productMonogram } from "@/lib/product/monogram";
+
+// Titles whose catalog type cannot be inferred from the words "mcp" or "skill".
+const TITLE_TYPE_OVERRIDES: Record<string, "mcp" | "skills"> = {
+  context7: "mcp",
+};
+
+function logoTypeForTitle(title: string): "mcp" | "skills" | "other" {
+  const normalized = title.trim().toLowerCase();
+  return TITLE_TYPE_OVERRIDES[normalized] ?? catalogTypeOf({ title });
+}
 
 export function ProductMonogram({
   title,
@@ -9,6 +20,36 @@ export function ProductMonogram({
   title: string;
   className?: string;
 }) {
+  const type = logoTypeForTitle(title);
+
+  if (type === "mcp" || type === "skills") {
+    const isSkill = type === "skills";
+    return (
+      <div
+        data-slot="product-type-logo"
+        data-logo-type={type}
+        role="img"
+        aria-label={title}
+        className={cn(
+          "flex size-full items-center justify-center bg-transparent p-[12%]",
+          className,
+        )}
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={isSkill ? "/logos/skill-logo.png" : "/logos/mcp-logo.svg"}
+          alt=""
+          aria-hidden="true"
+          decoding="async"
+          className={cn(
+            "h-auto max-h-full w-auto max-w-full object-contain dark:invert",
+            isSkill ? "w-[82%]" : "h-[76%]",
+          )}
+        />
+      </div>
+    );
+  }
+
   const letters = productMonogram(title);
   return (
     <div
