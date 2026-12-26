@@ -1,122 +1,146 @@
-# Vercel Shop
+# MCP Skills Store — AGENTS.md
 
-Vercel Shop is a Next.js storefront for Shopify, deployed to Vercel, with agent skills in `.agents/skills/`.
+MCP Skills Store (`https://mcpskills.store`) is a Next.js + Shopify storefront deployed on Vercel, showcasing free, open-source Model Context Protocol (MCP) servers and AI Agent Skills for coding agents (Cursor, Claude Code, Claude Desktop, Windsurf, VS Code, and other MCP-compatible clients).
 
-## Three owners
+This document defines the architecture invariants, shadcn/ui-inspired design system, exact color palette tokens, typography and spacing rules, component patterns, and SEO/GEO content standards. Every agent working in this repository must follow these principles.
 
-Every feature belongs to exactly one owner; place new work by owner, then by domain. If a change cannot name its owner, or reaches into another owner's territory, redesign it.
+---
 
-- **Shopify owns commerce** through the framework-agnostic Hydrogen preview SDK, not the Hydrogen React Router framework: API clients, catalog, cart, checkout, search, customer accounts, policies, and Shopify analytics, in `lib/shopify/`, `lib/cart/`, `lib/auth/`, and the handlers `proxy.ts` registers. Prices, availability, currency, cart totals, and customer identity always come from Shopify responses.
-- **Next.js owns the app**: routing, Server Components, caching, metadata and SEO, Suspense, the request boundary around Hydrogen's handlers, and the answer-engine surface (Markdown representations, `/llms.txt`, structured data, sitemap, robots), in `app/`, `components/`, and `lib/<domain>/`.
-- **Eve owns the agent**: sessions, channels, tools, instructions, model selection, and `/eve/v1/*`, in `agent/`, `lib/agent/`, and `components/agent/`. It extends Eve's channels and tool registry instead of adding chat routes or dispatchers.
+## 1. Architecture & Three Owners
 
-## Invariants
+Built on the Vercel Shop foundation, every feature belongs to one clear owner:
 
-1. **Commerce facts come from Shopify.** Never map locale to currency, hand-write Shopify response types, or guess schema fields. Presentation uses domain models, never raw responses.
-2. **Cart writes go through Hydrogen's handlers.** `proxy.ts` serves `/api/cart`, components use `useProductForm` and `useCartForm`, and Eve cart tools call the handlers. Carts never use Server Actions, public caches, or cache-tag invalidation. The one direct write, `createEmptyCart`, gives a new agent session a cart cookie before its first line.
-3. **Shopify fetches, Next.js caches.** `lib/shopify/operations/**/server.ts` exports uncached `fetch*` operations; `lib/<domain>/server.ts` wraps them in cached `get*` functions. Pages call `get*`; Eve tools, Load more pages, filtered or sorted views, and search call `fetch*`. Account pages call the per-customer reads in `lib/shopify/operations/customer/server.ts` directly.
-4. **Server Components read auth; they never refresh it.** Use `isCustomerLoggedIn()` for UI state, `requireCustomerSession()` for route gates, and `requireCustomerAccessToken()` right before Customer Account API calls.
-5. **Server Actions are public endpoints.** Each `action.ts` export parses every argument with a module-private `zod` schema, `z.strictObject` for objects, before any other work.
-6. **Shopify HTML is sanitized when fetched.** Render `body`, `contentHtml`, or `descriptionHtml` only after its `fetch*` operation passes it through `sanitizeShopifyHtml` from `lib/shopify/html/server.ts`.
-7. **`components/ui/` takes primitive props only.** Wrappers in `components/<domain>/` supply labels and data.
-8. **Copy is inline and server-first.** Labels live beside their component, shared content helpers in `lib/content/index.ts`, and client leaves receive primitive labels. The default storefront has no `t()` runtime or next-intl; a localized installation keeps its aligned catalogs and narrowly scoped `NextIntlClientProvider` boundaries.
-9. **Locale stays explicit.** `shopConfig.localization` sets the default Shopify context (`country`, `language`) and formatting (`locale`). Keep locale arguments on operations and in cache inputs even with one locale.
-10. **Each side keeps its own agent surface.** Next.js describes the storefront for answer engines from the same domain types as the HTML pages. Shopify's `/api/mcp`, `/api/ucp/mcp`, and `/.well-known/ucp` are Shopify's; `proxy.ts` only forwards them.
-11. **Every environment variable is declared.** Each user-configurable `process.env.X` read has a commented row in `.env.example` with a realistic placeholder, and every read is listed in `turbo.json` `globalEnv`; Turborepo's strict mode hides undeclared variables.
+- **Shopify owns commerce** (`lib/shopify/`, `lib/cart/`, `lib/auth/`): Product catalog, pricing, variants, availability, cart, and policies come from Shopify (`s0q0t9-uz.myshopify.com`). Never hardcode commerce prices or invent Shopify response shapes.
+- **Next.js owns the app & content surface** (`app/`, `components/`, `lib/product/catalog-content.ts`, `lib/blog/posts.ts`, `lib/seo/`): Routing, Server Components, shadcn/ui presentation, enriched product copy ("What to paste to your agent" + long-form descriptions), `/blog` articles, `/llms.txt`, `/sitemap.xml`, `/robots.txt`, and JSON-LD structured data.
+- **Eve owns the optional shopping agent** (`agent/`, `lib/agent/`, `components/agent/`).
 
-## Next.js
+### Non-Negotiable Storefront Invariants
+1. **Preserve Google Tag Manager**: Keep `GTM-KG7NMQ85` in `app/layout.tsx` untouched.
+2. **Preserve Brand Assets**: Keep the transparent star logo (`public/logo.png`, `components/brand/site-logo.tsx`) and favicon (`app/favicon.ico`, `app/apple-icon.png`).
+3. **Preserve Free Product Behavior**: Products priced at `0` must display the **Free** badge and **How to use / What to paste to your agent** experience—never a Buy, Quick Shop, or Add to Cart button.
+4. **Preserve 2-Letter Monogram Fallback**: Imageless products must render `ProductMonogram` (`components/product/product-monogram.tsx`) with their 2-letter monogram on dark ink (`#0b0d12`) with navy (`#192949`) and ember-orange (`#FF5A26`) framing.
 
-- Keep stable headings, primary media, and likely LCP content in the static shell. Push request-time reads into the smallest Suspense boundary, with a fallback that matches the resolved geometry, and do not opt out with `export const instant = false`.
-- Routes with runtime params render a synchronous page that wraps their async content in `Suspense` with an `aria-busy="true"` skeleton exported beside the component it mirrors, not `loading.tsx`.
-- Link internally with `Link` from `@/components/ui/link`, never `next/link`; it prefetches on intent.
-- Images use `next/image` with reserved dimensions and the shared `sizes="100vw"`; do not tune `sizes` or add widths.
-- Read `shopConfig` from `lib/config/index.ts` directly in server and client code.
+---
 
-Use the `build-shop` skill for route work and audits; it documents the rendering, caching, and prefetch architecture.
+## 2. Design System & Color Palette Tokens
 
-<!-- BEGIN:nextjs-agent-rules -->
+The visual language is **shadcn/ui-inspired**: crisp neutral Zinc surfaces, hairline `1px` borders, high-contrast typography, generous whitespace, and restrained use of the brand's ember-orange accent. Avoid heavy drop shadows, cluttered gradients, or noisy marketing banners.
 
-## This is NOT the Next.js you know
+### Light Mode Tokens (`:root` in `app/globals.css`)
 
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+| Token | Hex / Value | Tailwind Equivalent | Usage |
+| :--- | :--- | :--- | :--- |
+| `--background` | `#ffffff` | `white` | Primary page canvas |
+| `--foreground` | `#09090b` | `zinc-950` | Primary headings & body text |
+| `--card` | `#ffffff` | `white` | Elevated cards, product cards, prompt cards |
+| `--card-foreground` | `#09090b` | `zinc-950` | Text inside cards |
+| `--popover` | `#ffffff` | `white` | Menus, dialogs, dropdowns |
+| `--popover-foreground` | `#09090b` | `zinc-950` | Popover text |
+| `--primary` | `#18181b` | `zinc-900` | Primary buttons, active badges, high-contrast controls |
+| `--primary-foreground` | `#fafafa` | `zinc-50` | Text on primary controls |
+| `--secondary` | `#f4f4f5` | `zinc-100` | Secondary buttons, subtle pills, tag chips |
+| `--secondary-foreground` | `#18181b` | `zinc-900` | Text on secondary surfaces |
+| `--muted` | `#f4f4f5` | `zinc-100` | Subtle section fills, filter tab track, code headers |
+| `--muted-foreground` | `#71717a` | `zinc-500` | Captions, metadata, helper copy, inactive tabs |
+| `--accent` | `#f4f4f5` | `zinc-100` | Hover surface for ghost buttons & nav items |
+| `--accent-foreground` | `#18181b` | `zinc-900` | Text on accent hover |
+| `--border` | `#e4e4e7` | `zinc-200` | Hairline `1px` borders for cards, nav, footer, dividers |
+| `--input` | `#e4e4e7` | `zinc-200` | Form inputs and search triggers |
+| `--ring` | `#a1a1aa` | `zinc-400` | Focus-visible outlines |
+| `--destructive` | `#dc2626` | `red-600` | Error & out-of-stock states |
+| `--positive` | `#16a34a` | `green-600` | Copy success, verified states |
 
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+### Dark Mode Tokens (`.dark` in `app/globals.css`)
 
-<!-- END:nextjs-agent-rules -->
+| Token | Hex / Value | Tailwind Equivalent | Usage |
+| :--- | :--- | :--- | :--- |
+| `--background` | `#09090b` | `zinc-950` | Dark page canvas |
+| `--foreground` | `#fafafa` | `zinc-50` | Primary text on dark |
+| `--card` | `#09090b` | `zinc-950` | Dark cards |
+| `--primary` | `#fafafa` | `zinc-50` | Primary buttons on dark |
+| `--primary-foreground` | `#18181b` | `zinc-900` | Text on primary controls |
+| `--secondary` / `--muted` | `#27272a` | `zinc-800` | Subtle dark surfaces |
+| `--muted-foreground` | `#a1a1aa` | `zinc-400` | Secondary text on dark |
+| `--border` / `--input` | `#27272a` | `zinc-800` | Hairline dark borders |
 
-## Shopify
+### Brand Accent Tokens
 
-- Read the installed Hydrogen README and bundled skills before changing an SDK integration; React Router loaders, actions, and Oxygen setup do not apply.
-- Build Hydrogen request contexts with `getShopifyI18n(locale)` from `lib/shopify/i18n/index.ts`, keeping one single-locale definition per commerce context.
-- Write GraphQL with `gql()` from `@shopify/hydrogen` or `@shopify/hydrogen/customer-account`, and type responses with `ResultOf<typeof DOC>` from `lib/shopify/types.ts`. Validate documents with the `shopify-ai-toolkit` skill or official Shopify documentation, never by guessing; `shopify-graphql-reference` covers placement.
-- `lib/cart/types.ts` derives cart types from Hydrogen's handlers, the one exception to domain types; `components/ui/` still never sees them.
-- Customer accounts are opt-in through `shopConfig.auth.isEnabled`. `CUSTOMER_ACCOUNT_SESSION_SECRET` is app-generated, not the Shopify client secret.
+| Token | Hex | Usage |
+| :--- | :--- | :--- |
+| `--brand-accent` | `#FF5A26` | Ember orange: `Free` badge highlight, monogram border, subtle status dot |
+| `--brand-navy` | `#192949` | Deep navy: monogram inner badge fill |
+| `--brand-ink` | `#0b0d12` | Rich dark ink: monogram canvas, code-block surface |
 
-## Eve
+---
 
-- Shop Agent serves public traffic, and every message can incur model charges. Control spend at the edge with BotID (`shopConfig.botid`), deployment rate limits, and AI Gateway spending controls, not by cutting conversations short.
-- Product search and store questions go through Shopify's `/api/ucp/mcp` with `callShopifyMcpTool`; do not add a parallel search tool or MCP connection.
-- Cart tools take the cart from the browser cookie through channel auth, never from model arguments or restored messages. Cart writes are not deduplicated: never retry an uncertain mutation or claim exactly-once behavior.
-- Read `node_modules/eve/docs/README.md` before changing framework behavior, and check `pnpm exec eve registry search <query> --json` before adding an integration.
-- Verify conversation changes in a browser against real Shopify data; a build or a tool result is not proof.
+## 3. Typography, Spacing & Radius Rules
 
-## Skills and releases
+- **Fonts**: `Geist` (`--font-geist-sans`) for UI and prose; `Geist Mono` (`--font-geist-mono`) for code blocks, agent prompts, CLI commands, and JSON configs.
+- **Heading Scale**: Tight negative tracking (`-0.02em` to `-0.035em`), semibold (`font-semibold`) for page titles and section headings, regular/medium for body.
+  - Hero `h1`: `text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight`
+  - Page `h1`: `text-3xl sm:text-4xl font-semibold tracking-tight`
+  - Section `h2`: `text-xl sm:text-2xl font-semibold tracking-tight`
+  - Card `h3`: `text-sm sm:text-base font-medium`
+  - Body: `text-sm sm:text-base leading-relaxed text-muted-foreground` (prose uses `text-zinc-700`)
+- **Border Radius**: Base `--radius: 0.625rem` (`10px`).
+  - Cards & prompt panels: `rounded-xl`
+  - Buttons, inputs, segmented tab tracks: `rounded-lg`
+  - Badges & pills: `rounded-full` or `rounded-md`
+- **Borders & Elevation**: Prefer `border border-border` with subtle `hover:border-zinc-400` and `hover:shadow-sm` over heavy shadows.
 
-Edit skills only in `.agents/skills/` (`.claude/skills` links to it), and refer to them by plain name, such as `enable-shopify-markets`.
+---
 
-`.vercel-shop/template.json` names the Vercel Shop release this storefront is based on. Once per session, before substantial work, check whether `vercel/shop` on GitHub has a newer `template@*` release. If it does, or `template.json` is missing, tell the user and suggest the `update-shop` skill. Upgrade only when the user asks, and keep template updates out of unrelated changes.
+## 4. Component Patterns
 
-## Testing
+### Header & Footer
+- **Header (`components/nav/index.tsx`)**: Sticky `h-16` bar with `border-b border-border/80 bg-background/95 backdrop-blur`. Left: `SiteLogo`. Center/left: **Store** (`/collections/all`) and **Blog** (`/blog`). Right: Search modal and Cart icon.
+- **Footer (`components/footer/index.tsx`)**: Top-bordered (`border-t border-border`) clean grid with brand logo, Store / MCP / Skills / Blog / `llms.txt` links, and Shopify policies.
 
-Run `pnpm check` after every change; it lints, checks formatting, and typechecks in seconds without Shopify credentials. Lint enforces key order, file names, export style, and the import boundaries between owners. Do not add tests, test runners, or test dependencies unless the user asks. Verify further with builds and runtime or browser checks, and report what stayed unverified.
+### Filter Tabs (`components/collections/type-filter.tsx`)
+- Segmented shadcn tab bar (`All`, `MCP`, `Skills`) wired to `?type=mcp` and `?type=skills` via `lib/product/catalog-type.ts`.
+- Always show item counts next to each tab label.
 
-## Writing
+### Product Cards (`components/product-card/`)
+- Crisp `rounded-xl border border-border bg-card` container with subtle hover border transition.
+- Square top media area: Shopify image when present, otherwise `ProductMonogram`.
+- Card footer: type badge (`MCP` or `Skills`) + `Free` badge, product title, and concise 2-line tagline.
 
-- Code, comments, docs, skills, commits, and pull requests describe current behavior, not the work that produced it.
-- Pull requests say what a shopper, merchant, or agent can now do and how it was verified.
-- Names and file placement carry the architecture. If a reader needs prose to find a module's owner, fix the name or location.
+### Product Detail Page (`components/product-detail/`)
+Every free MCP server or Agent Skill page follows a **two-section structure**:
+1. **First (Top, above the fold) — "What to paste to your agent"**:
+   - Rendered via `AgentPromptCard` (`components/product-detail/agent-prompt-card.tsx`).
+   - Prominent shadcn card with a working 1-click **Copy prompt** button, compatibility badges (Cursor, Claude Code, Claude Desktop, Windsurf, VS Code), and the exact ready-to-paste prompt instructing the AI agent to install and verify the tool.
+2. **Second (Below) — Comprehensive Long-Form Description**:
+   - Full-width structured documentation section with clear headings: Overview, Key Capabilities, Real-World Use Cases, Prerequisites & Setup Notes, Quick Config Reference, and Example Prompts to Try.
+   - Sourced from `lib/product/catalog-content.ts` (and synced to Shopify `descriptionHtml` so Shopify, UCP, and Markdown routes carry the same complete content).
 
-<!-- BEGIN:vercel-shop-style -->
+### Blog (`app/blog/`, `lib/blog/posts.ts`)
+- `/blog`: Clean shadcn article index with category badges, reading time, publish dates, and excerpts.
+- `/blog/[slug]`: Readable editorial layout (`max-w-3xl`), GEO-friendly "Key Takeaways" summary box at the top, structured sections with code blocks, and a "Related MCP Servers & Skills" cross-link grid at the bottom.
 
-## Code Style
+---
 
-### Ordering and exports
+## 5. SEO & GEO (Generative Engine Optimization) Principles
 
-- Alphabetize export specifiers, destructuring patterns, type properties, JSON keys, and string union members.
-- No barrel files: never an `index.ts` that only re-exports.
+1. **Answer-First Structure**: Every product page and blog post leads with a clear, self-contained summary and copyable instructions so both human developers and AI search engines can cite it accurately.
+2. **Structured Data (JSON-LD)**:
+   - Site-wide: `Organization` and `WebSite` (`components/schema/site-schema.tsx`).
+   - Product pages: `Product` + `SoftwareApplication` (`components/product-detail/schema.tsx`) + `BreadcrumbList`.
+   - Blog posts: `Article` + `BreadcrumbList`.
+3. **Crawl & AI Discovery**:
+   - `app/robots.ts`: Allows `/`, `/products/`, `/blog/`, `/llms.txt`; blocks transactional paths (`/cart`, `/checkout`, `/account`, `/api/`).
+   - `app/sitemap.xml/route.ts` & `app/sitemap/[shard]/route.ts`: Includes home, `/collections/all`, `/blog`, all blog slugs, all product pages, collections, and policies.
+   - `app/llms.txt/route.ts`: Concise, citable AI-search index of `mcpskills.store`, all 10 MCPs & skills with direct links, and all blog guides.
+4. **Metadata**: Every route sets unique `title`, `description`, canonical `alternates`, OpenGraph, and Twitter card metadata.
 
-### Files
+---
 
-- Push `"use client"` to the leaves. Split a different directive into `foo-client.tsx` or `foo-server.tsx` beside `foo.tsx`.
-- `lib/` is organized by domain, then execution context, using only the files a domain needs: `index.ts` (universal), `server.ts`, `request.ts` (takes `Request` or `Headers` explicitly for `proxy.ts` and Route Handlers), `client.ts` (a React client boundary), `action.ts` (`"use server"`, verb + `Action` exports), and `types.ts`. Subdivide with the same filenames, such as `lib/agent/cart/client.ts`, never descriptive siblings like `cart-client.ts`.
-- Shared models live in their domain's `types.ts`, with cross-domain primitives in `lib/money/`, `lib/media/`, and `lib/pagination/`. Never import shared types from `server.ts` or `action.ts`.
+## 6. Verification Checklist Before Pushing
 
-### Naming
+```bash
+pnpm typecheck
+pnpm lint
+pnpm build
+```
 
-- Components `PascalCase`, constants `SCREAMING_SNAKE_CASE`, props `interface {ComponentName}Props`.
-- One React import per file with inline `type` modifiers; never `React.*`.
-
-### Spacing
-
-- `Container` sets horizontal padding and max width only, `Page` owns top padding, and `Sections` spaces sibling sections.
-- Parents space their children with `grid gap-*`; children carry no outer margins, so a component keeps its layout wherever it is placed. Reuse nearby spacing values and leave spacing outside the task alone.
-
-### Tailwind
-
-- Style with utilities. `app/globals.css` holds only `@theme` tokens, resets, keyframes, and shared utilities; `@theme inline` emits no `:root` variables.
-- Prefer scale utilities to arbitrary values, and `data-[attr=value]` selectors to conditional classes; use `cn()`, `data-slot`, and `cva` when needed.
-- Interactive elements use `cursor-pointer`; disabled ones use `cursor-not-allowed`.
-
-### Comments
-
-Default to none. A comment is one line stating a hidden constraint, upstream workaround, or non-obvious invariant that an agent would otherwise break. Never narrate code, reference current work, add banners, or leave a `TODO` without `TODO(handle): reason`. Keep tooling directives and generated or license headers.
-
-<!-- END:vercel-shop-style -->
-
-<!-- BEGIN:nextjs-agent-upgrade -->
-
-## Next.js upgrade reminders
-
-Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
-
-<!-- END:nextjs-agent-upgrade -->
+Verify zero TypeScript, lint, or Next.js build errors before committing to `main`.

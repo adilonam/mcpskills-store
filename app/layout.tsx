@@ -77,8 +77,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 
 export const generateMetadata = async (): Promise<Metadata> => {
   return {
-    description: `Shop premium products, curated collections, and latest offers from ${shopConfig.site.name}.`,
+    description: shopConfig.site.description,
     generator: shopConfig.site.name,
+    alternates: {
+      types: {
+        "application/rss+xml": "/rss.xml",
+      },
+    },
     metadataBase: new URL(shopConfig.site.url),
     openGraph: {
       images: [{ height: 628, url: "/og-default.png", width: 1200 }],

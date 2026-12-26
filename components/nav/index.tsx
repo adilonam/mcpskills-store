@@ -15,14 +15,15 @@ import { SearchModal } from "./search-modal";
 
 export function Nav() {
   const items: MenuItem[] = [
-    { id: "default-nav-shop", items: [], title: "Shop", url: "/collections/all" },
+    { id: "default-nav-store", items: [], title: "Store", url: "/collections/all" },
+    { id: "default-nav-blog", items: [], title: "Blog", url: "/blog" },
   ];
   return (
     <nav
-      className="sticky top-0 z-30 w-full bg-background pt-[env(safe-area-inset-top,0px)] transition-shadow duration-250"
+      className="sticky top-0 z-30 w-full border-b border-border/80 bg-background/95 pt-[env(safe-area-inset-top,0px)] backdrop-blur-md supports-[backdrop-filter]:bg-background/80 transition-shadow duration-200"
       id="nav-outer"
     >
-      <Container className="flex h-16 items-center gap-2.5 md:gap-5">
+      <Container className="flex h-16 items-center gap-3 md:gap-6">
         <MobileMenu items={items} />
 
         <Link className="flex items-center shrink-0" href="/" aria-label={shopConfig.site.name}>
@@ -31,7 +32,7 @@ export function Nav() {
 
         <QuickLinks items={items} />
 
-        <div className="flex items-center gap-5 ml-auto">
+        <div className="flex items-center gap-4 ml-auto">
           {shopConfig.search.isEnabled && (
             <PredictiveSearchProvider
               debounceInMs={300}

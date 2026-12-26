@@ -1,38 +1,39 @@
-import { shopConfig } from "@/lib/config";
 import type { Image } from "@/lib/media/types";
 import type { Money } from "@/lib/money/types";
-
-interface ProductSchemaData {
-  availableForSale: boolean;
-  currencyCode: string;
-  description: string;
-  handle: string;
-  images: Image[];
-  offerCount: number;
-  priceRange: {
-    maxVariantPrice: Money;
-    minVariantPrice: Money;
-  };
-  sku?: string;
-  title: string;
-  vendor?: string;
-}
+import { getCatalogProductContent } from "@/lib/product/catalog-content";
+import { isFreeAmount } from "@/lib/product/monogram";
+import { toAbsoluteUrl } from "@/lib/seo";
 
 interface ProductSchemaProps {
-  product: ProductSchemaData;
+  product: {
+    availableForSale: boolean;
+    currencyCode: string;
+    description: string;
+    handle: string;
+    images: Image[];
+    offerCount: number;
+    priceRange: {
+      maxVariantPrice: Money;
+      minVariantPrice: Money;
+    };
+    sku?: string;
+    title: string;
+    vendor?: string;
+  };
 }
 
 export function ProductSchema({ product }: ProductSchemaProps) {
-  const url = `${shopConfig.site.url}/products/${product.handle}`;
+  const { minVariantPrice, maxVariantPrice } = product.priceRange;
   const availability = product.availableForSale
     ? "https://schema.org/InStock"
     : "https://schema.org/OutOfStock";
-  const { maxVariantPrice, minVariantPrice } = product.priceRange;
-  // Google merchant listings require an Offer; an AggregateOffer only qualifies for product snippets.
+  const url = toAbsoluteUrl(`/products/${product.handle}`);
   const singlePrice =
     minVariantPrice.amount === maxVariantPrice.amount &&
     minVariantPrice.currencyCode === maxVariantPrice.currencyCode;
-  const schema = {
+  const richContent = getCatalogProductContent(product.handle);
+
+  const productSchema = {
     "@context": "https://schema.org",
     "@type": "Product",
     brand: product.vendor
@@ -41,7 +42,7 @@ export function ProductSchema({ product }: ProductSchemaProps) {
           name: product.vendor,
         }
       : undefined,
-    description: product.description,
+    description: richContent?.tagline ?? product.description,
     image: product.images.map((img) => img.url),
     name: product.title,
     offers: singlePrice
@@ -64,5 +65,31 @@ export function ProductSchema({ product }: ProductSchemaProps) {
     sku: product.offerCount === 1 ? product.sku : undefined,
   };
 
-  return <script type="application/ld+json">{JSON.stringify(schema)}</script>;
+  const softwareSchema = richContent
+    ? {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        applicationCategory: "DeveloperApplication",
+        description: richContent.tagline,
+        license: richContent.repoUrl,
+        name: product.title,
+        offers: {
+          "@type": "Offer",
+          price: isFreeAmount(minVariantPrice.amount) ? "0" : minVariantPrice.amount,
+          priceCurrency: "USD",
+        },
+        operatingSystem: "Cross-platform",
+        softwareHelp: url,
+        url,
+      }
+    : null;
+
+  return (
+    <>
+      <script type="application/ld+json">{JSON.stringify(productSchema)}</script>
+      {softwareSchema ? (
+        <script type="application/ld+json">{JSON.stringify(softwareSchema)}</script>
+      ) : null}
+    </>
+  );
 }

@@ -27,7 +27,9 @@ import {
   ColorImageGrid,
   ProductMedia,
 } from "@/components/product-detail/product-media";
-import { HowToUse } from "@/components/product-detail/how-to-use";
+import { HowToUse, ProductLongDescription } from "@/components/product-detail/how-to-use";
+import { Badge } from "@/components/ui/badge";
+import { catalogTypeOf } from "@/lib/product/catalog-type";
 import { ProductPrice } from "@/components/product-detail/product-price";
 import { isFreeAmount } from "@/lib/product/monogram";
 import { ProductSchema } from "@/components/product-detail/schema";
@@ -88,10 +90,13 @@ export function ProductDetailSection({
           { name: product.title, path: `/products/${product.handle}` },
         ]}
       />
-      <div className="grid gap-10 lg:grid-cols-10 lg:items-start lg:gap-5">
+      <div className="grid gap-8 lg:grid-cols-12 lg:items-start lg:gap-10">
         <ProductMediaArea product={product} selectedOptionsPromise={selectedOptionsPromise} />
         <ProductInfoArea product={product} variantPromise={variantPromise} />
       </div>
+      {isFreeAmount(product.priceRange.minVariantPrice.amount) ? (
+        <ProductLongDescription handle={product.handle} descriptionHtml={product.descriptionHtml ?? ""} />
+      ) : null}
     </>
   );
 }
@@ -110,7 +115,7 @@ function ProductMediaArea({
         otherImages={product.images}
         videos={product.videos}
         title={product.title}
-        className="lg:col-span-6"
+        className="lg:col-span-5"
       />
     );
   }
@@ -121,7 +126,7 @@ function ProductMediaArea({
       otherImages={getSharedImages(product.images, product.options)}
       videos={product.videos}
       title={product.title}
-      className="lg:col-span-6"
+      className="lg:col-span-5"
       desktopSlot={
         // Color image is the LCP slot; a pulsing skeleton flashes harder than an empty image canvas.
         <Suspense fallback={<div className="aspect-square w-full" />}>
@@ -186,24 +191,29 @@ function ProductInfoArea({
   const hasOptions = options.some((option) => option.values.length > 1);
   const hasStaticHeaderPrice = product.hasUniformPricing && product.hasUniformUnitPricing;
   return (
-    <div className="grid gap-10 lg:sticky lg:top-20 lg:col-span-4">
+    <div className="grid gap-6 lg:col-span-7">
       <div
         className="grid data-[uniform-price=true]:gap-10"
         data-uniform-price={hasStaticHeaderPrice}
       >
-        <div data-slot="product-info-header">
-          <h1 className="text-foreground text-3xl">{product.title}</h1>
-          {product.hasUniformPricing ? (
-            <ProductPrice
-              amount={product.priceRange.minVariantPrice.amount}
-              currencyCode={product.priceRange.minVariantPrice.currencyCode}
-              compareAtAmount={product.compareAtPriceRange?.minVariantPrice.amount}
-              unitPrice={
-                product.hasUniformUnitPricing ? product.defaultVariant?.unitPrice : undefined
-              }
-            />
-          ) : null}
-        </div>
+        <div data-slot="product-info-header" className="space-y-2.5">
+          <div className="flex flex-wrap items-center gap-2">
+            <Badge variant="secondary" className="rounded-md px-2.5 py-0.5 text-xs font-semibold">
+              {catalogTypeOf(product) === "skills" ? "Agent Skills" : "MCP Server"}
+            </Badge>
+            {product.hasUniformPricing ? (
+              <ProductPrice
+                amount={product.priceRange.minVariantPrice.amount}
+                currencyCode={product.priceRange.minVariantPrice.currencyCode}
+                compareAtAmount={product.compareAtPriceRange?.minVariantPrice.amount}
+                unitPrice={
+                  product.hasUniformUnitPricing ? product.defaultVariant?.unitPrice : undefined
+                }
+              />
+            ) : null}
+          </div>
+          <h1 className="text-foreground text-3xl font-semibold tracking-tight sm:text-4xl">{product.title}</h1>
+          </div>
 
         {singleVariant ? (
           <ProductInfoContent
@@ -312,7 +322,7 @@ function ProductInfoContent({
         ) : null}
         {hasOptions ? <ProductFormOptions handle={product.handle} /> : null}
         {isFreeAmount(product.priceRange.minVariantPrice.amount) ? (
-          <HowToUse descriptionHtml={product.descriptionHtml} />
+          <HowToUse descriptionHtml={product.descriptionHtml} handle={product.handle} title={product.title} />
         ) : product.isGiftCard ? (
           <GiftCardPurchaseForm />
         ) : (
@@ -350,7 +360,7 @@ function ProductInfoFallback({
         <ProductInfoOptions options={toStaticOptionGroups(product)} hideImages />
       ) : null}
       {isFreeAmount(product.priceRange.minVariantPrice.amount) ? (
-        <HowToUse descriptionHtml={product.descriptionHtml} />
+        <HowToUse descriptionHtml={product.descriptionHtml} handle={product.handle} title={product.title} />
       ) : product.isGiftCard ? (
         <GiftCardPurchaseFormFallback />
       ) : (
@@ -470,7 +480,7 @@ function BuyButtonsFallback({
 export function ProductDetailSkeleton() {
   return (
     <div aria-busy="true" className="grid gap-10 lg:grid-cols-10 lg:items-start lg:gap-5">
-      <div className="lg:col-span-6">
+      <div className="lg:col-span-5">
         {/* Media blocks stay static; a pulsing skeleton in the LCP slot flashes harder than an empty image canvas. */}
         <div className="grid gap-5 lg:hidden">
           <div className="-mx-5 aspect-square w-[calc(100%+2.5rem)] bg-accent" />

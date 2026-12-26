@@ -40,7 +40,7 @@ export function ProductsGrid({
   return (
     <div className="grid gap-4">
       <div className="flex items-center justify-between">
-        <h2 className="text-2xl sm:text-3xl">{title}</h2>
+        <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">{title}</h2>
         {collectionUrl && (
           <Link
             href={collectionUrl}
@@ -90,7 +90,7 @@ async function ProductsGridContent({
       {visible.length === 0 ? (
         <p className="text-sm text-muted-foreground">No products found</p>
       ) : (
-        <div className="grid grid-cols-2 gap-5 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {visible.map((product, index) => (
             <ProductCard
               key={product.id}

@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 
+import { getAllBlogPosts } from "@/lib/blog/posts";
 import { getShopPolicies } from "@/lib/policies/server";
 import { escapeXml, toAbsoluteUrl } from "@/lib/seo";
 import { getShopifySitemapPage, getShopifySitemapPagesCount } from "@/lib/seo/server";
@@ -21,10 +22,25 @@ function xmlResponse(body: string): Response {
 
 async function renderStatic(): Promise<Response> {
   const policies = await getShopPolicies().catch(() => []);
-  const entries = ["/", ...policies.map(({ handle }) => `/policies/${handle}`)]
-    .map((pathname) => `  <url><loc>${escapeXml(toAbsoluteUrl(pathname))}</loc></url>`)
-    .join("\n");
-  return xmlResponse(urlsetWrap(entries));
+  const posts = getAllBlogPosts();
+
+  const staticPaths = [
+    "/",
+    "/collections/all",
+    "/blog",
+    ...policies.map(({ handle }) => `/policies/${handle}`),
+  ];
+
+  const staticEntries = staticPaths.map(
+    (pathname) => `  <url><loc>${escapeXml(toAbsoluteUrl(pathname))}</loc></url>`,
+  );
+
+  const blogEntries = posts.map(
+    (post) =>
+      `  <url>\n    <loc>${escapeXml(toAbsoluteUrl(`/blog/${post.slug}`))}</loc>\n    <lastmod>${escapeXml(post.updatedAt)}</lastmod>\n  </url>`,
+  );
+
+  return xmlResponse(urlsetWrap([...staticEntries, ...blogEntries].join("\n")));
 }
 
 async function renderShard(

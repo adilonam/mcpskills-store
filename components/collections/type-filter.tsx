@@ -29,8 +29,10 @@ export function TypeFilter({
 }) {
   const counts = countProductsByType(products);
   return (
-    <nav aria-label="Filter by type" className="flex flex-wrap items-center gap-2">
-      <span className="mr-1 text-sm font-medium text-foreground">Type</span>
+    <nav
+      aria-label="Filter by type"
+      className="inline-flex w-fit items-center gap-1 rounded-lg border border-border bg-muted p-1"
+    >
       {OPTIONS.map((option) => {
         const selected = active === option.id;
         const count = counts[option.id];
@@ -41,12 +43,20 @@ export function TypeFilter({
             aria-current={selected ? "page" : undefined}
             className={
               selected
-                ? "inline-flex h-9 items-center rounded-full border border-[#FF5A26] bg-[#0b0d12] px-3.5 text-sm font-medium text-[#FF5A26] no-underline"
-                : "inline-flex h-9 items-center rounded-full border border-border bg-background px-3.5 text-sm font-medium text-foreground no-underline transition-colors hover:border-[#FF5A26]/70"
+                ? "inline-flex h-8 items-center gap-1.5 rounded-md bg-background px-3 text-sm font-medium text-foreground shadow-xs no-underline transition-all"
+                : "inline-flex h-8 items-center gap-1.5 rounded-md px-3 text-sm font-medium text-muted-foreground no-underline transition-colors hover:text-foreground"
             }
           >
-            {option.label}
-            <span className="ml-1.5 text-xs opacity-70">{count}</span>
+            <span>{option.label}</span>
+            <span
+              className={
+                selected
+                  ? "inline-flex min-w-5 items-center justify-center rounded-full bg-zinc-900 px-1.5 py-0.5 text-[11px] font-semibold leading-none text-zinc-50"
+                  : "inline-flex min-w-5 items-center justify-center rounded-full bg-background/80 px-1.5 py-0.5 text-[11px] font-medium leading-none text-muted-foreground"
+              }
+            >
+              {count}
+            </span>
           </Link>
         );
       })}

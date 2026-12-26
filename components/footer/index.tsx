@@ -1,83 +1,87 @@
 import { cn } from "cn";
 
 import { SiteLogo } from "@/components/brand/site-logo";
-import { MenuLink } from "@/components/nav/menu-link";
 import { Container } from "@/components/ui/container";
 import { Link } from "@/components/ui/link";
-import { Sections } from "@/components/ui/sections";
 import { shopConfig } from "@/lib/config";
-import type { MenuItem } from "@/lib/menu/types";
 import { getShopPolicies } from "@/lib/policies/server";
 
-import { SocialLinks } from "./social-links";
-import type { SocialLink } from "./social-links";
-
 export async function Footer() {
-  const socialLinks: SocialLink[] = [];
-  const items: MenuItem[] = [];
   const policies = await getShopPolicies({}).catch(() => []);
+  const navLinks = [
+    { href: "/collections/all", label: "Store" },
+    { href: "/?type=mcp", label: "MCP Servers" },
+    { href: "/?type=skills", label: "Agent Skills" },
+    { href: "/blog", label: "Blog" },
+    { href: "/llms.txt", label: "llms.txt" },
+    { href: "/rss.xml", label: "RSS Feed" },
+  ];
+
   return (
-    <footer>
+    <footer className="mt-16 border-t border-border bg-muted/30">
       {/* pb-22 clears the fixed agent ActionBar pill when it renders */}
-      <Container className={cn("pt-20 pb-10", shopConfig.agent.isEnabled && "pb-22")}>
-        <Sections className="gap-10">
-          {items.length > 0 && <FooterMenu items={items} />}
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-5">
-            <Link href="/" className="shrink-0" aria-label={shopConfig.site.name}>
-              <SiteLogo size={40} />
+      <Container className={cn("py-12", shopConfig.agent.isEnabled && "pb-22")}>
+        <div className="grid gap-10 md:grid-cols-12">
+          <div className="space-y-3 md:col-span-5">
+            <Link href="/" className="inline-flex shrink-0" aria-label={shopConfig.site.name}>
+              <SiteLogo size={32} />
             </Link>
-            <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 sm:justify-start">
-              {policies.map((policy) => (
-                <Link
-                  key={policy.handle}
-                  href={`/policies/${policy.handle}`}
-                  className="cursor-pointer text-sm text-muted-foreground transition-colors hover:text-foreground"
-                >
-                  {policy.title}
-                </Link>
-              ))}
-            </div>
-            {socialLinks.length > 0 && <SocialLinks links={socialLinks} />}
+            <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
+              Free, open-source Model Context Protocol (MCP) servers and AI Agent Skills with
+              copy-paste setup prompts for Cursor, Claude, and Windsurf.
+            </p>
           </div>
-        </Sections>
-      </Container>
-    </footer>
-  );
-}
 
-function FooterMenu({ items }: { items: MenuItem[] }) {
-  const columns = items.slice(0, 5);
-
-  return (
-    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-10">
-      {columns.map((column) => (
-        <div key={column.id} className="space-y-3">
-          {column.url ? (
-            <MenuLink
-              url={column.url}
-              className="block text-sm font-semibold hover:opacity-70 transition-opacity"
-            >
-              {column.title}
-            </MenuLink>
-          ) : (
-            <h3 className="text-sm font-semibold">{column.title}</h3>
-          )}
-          {column.items.length > 0 && (
+          <div className="space-y-3 md:col-span-3">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              Directory
+            </h3>
             <ul className="space-y-2">
-              {column.items.map((leaf) => (
-                <li key={leaf.id}>
-                  <MenuLink
-                    url={leaf.url}
-                    className="block text-sm text-muted-foreground hover:text-foreground transition-colors"
+              {navLinks.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="text-sm text-muted-foreground transition-colors hover:text-foreground"
                   >
-                    {leaf.title}
-                  </MenuLink>
+                    {link.label}
+                  </Link>
                 </li>
               ))}
             </ul>
-          )}
+          </div>
+
+          <div className="space-y-3 md:col-span-4">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              Resources &amp; Policies
+            </h3>
+            <ul className="space-y-2">
+              <li>
+                <Link
+                  href="/sitemap.xml"
+                  className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  Sitemap
+                </Link>
+              </li>
+              {policies.map((policy) => (
+                <li key={policy.handle}>
+                  <Link
+                    href={`/policies/${policy.handle}`}
+                    className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                  >
+                    {policy.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
-      ))}
-    </div>
+
+        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row">
+          <p>© 2026 {shopConfig.site.name}. Open-source MCP &amp; Skills directory.</p>
+          <p>Built for coding agents · Free forever</p>
+        </div>
+      </Container>
+    </footer>
   );
 }

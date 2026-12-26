@@ -1,5 +1,10 @@
+import { ArrowUpRightIcon } from "lucide-react";
+
+import { Badge } from "@/components/ui/badge";
 import { Link } from "@/components/ui/link";
 import { buildProductUrl } from "@/lib/product";
+import { getCatalogProductContent } from "@/lib/product/catalog-content";
+import { catalogTypeOf } from "@/lib/product/catalog-type";
 import { isFreeAmount } from "@/lib/product/monogram";
 import type { ProductCard as ProductCardType } from "@/lib/product/types";
 
@@ -23,10 +28,14 @@ export interface ProductCardProps {
 
 export function ProductCard({ loading, outOfStockText, product, quickShopText }: ProductCardProps) {
   const href = buildProductUrl(product.handle, product.defaultVariantSelectedOptions ?? []);
+  const catalogType = catalogTypeOf(product);
+  const richContent = getCatalogProductContent(product.handle);
+  const typeLabel = catalogType === "skills" ? "Skills" : catalogType === "mcp" ? "MCP" : null;
+
   // The link is stretched rather than wrapping the card so Quick Shop isn't a button inside an anchor.
   return (
-    <ProductCardRoot>
-      <ProductCardImageContainer>
+    <ProductCardRoot className="group rounded-xl border border-border bg-card transition-all duration-200 hover:border-zinc-400 hover:shadow-sm">
+      <ProductCardImageContainer className="flex-1">
         <ProductCardImage
           src={product.featuredImage?.url}
           title={product.title}
@@ -36,6 +45,7 @@ export function ProductCard({ loading, outOfStockText, product, quickShopText }:
           outOfStock={!product.availableForSale}
           outOfStockText={outOfStockText}
           width={product.featuredImage?.width}
+          className="border-b border-border/70"
         >
           {quickShopText && product.availableForSale && !product.isGiftCard && !isFreeAmount(product.price.amount) ? (
             <QuickShop
@@ -47,19 +57,39 @@ export function ProductCard({ loading, outOfStockText, product, quickShopText }:
             />
           ) : null}
         </ProductCardImage>
-        <ProductCardContent>
-          <ProductCardTitle>
+        <ProductCardContent className="gap-2.5 p-4">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-1.5">
+              {typeLabel ? (
+                <Badge variant="secondary" className="rounded-md px-2 py-0.5 text-[11px] font-semibold">
+                  {typeLabel}
+                </Badge>
+              ) : null}
+              <ProductCardPrice
+                amount={product.price.amount}
+                currencyCode={product.price.currencyCode}
+                maxAmount={product.maxPrice.amount}
+                compareAtAmount={product.compareAtPrice?.amount}
+                compareAtCurrencyCode={product.compareAtPrice?.currencyCode}
+              />
+            </div>
+            <ArrowUpRightIcon
+              className="size-4 shrink-0 text-muted-foreground transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground"
+              aria-hidden="true"
+            />
+          </div>
+
+          <ProductCardTitle className="text-base font-semibold tracking-tight text-foreground">
             <Link href={href} className="after:absolute after:inset-0">
               {product.title}
             </Link>
           </ProductCardTitle>
-          <ProductCardPrice
-            amount={product.price.amount}
-            currencyCode={product.price.currencyCode}
-            maxAmount={product.maxPrice.amount}
-            compareAtAmount={product.compareAtPrice?.amount}
-            compareAtCurrencyCode={product.compareAtPrice?.currencyCode}
-          />
+
+          {richContent ? (
+            <p className="line-clamp-2 text-xs leading-relaxed text-muted-foreground">
+              {richContent.tagline}
+            </p>
+          ) : null}
         </ProductCardContent>
       </ProductCardImageContainer>
     </ProductCardRoot>
