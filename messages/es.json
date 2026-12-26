@@ -1,0 +1,98 @@
+{
+  "nav": {
+    "skipToContent": "Ir al contenido",
+    "store": "Tienda",
+    "blog": "Blog",
+    "menu": "Menú",
+    "chooseLanguage": "Elegir idioma",
+    "showAll": "Ver todo {title}"
+  },
+  "search": {
+    "triggerLabel": "Buscar",
+    "dialogTitle": "Buscar",
+    "placeholder": "Buscar servidores MCP, skills o colecciones...",
+    "clearLabel": "Borrar búsqueda",
+    "closeLabel": "Cerrar búsqueda",
+    "collections": "Colecciones",
+    "products": "Productos",
+    "recentlyViewed": "Visto recientemente",
+    "viewAllResults": "Ver todos los resultados",
+    "noResults": "No se encontraron resultados",
+    "noResultsFor": "No hay resultados para \"{query}\"",
+    "searchFor": "Buscar \"{query}\""
+  },
+  "home": {
+    "badge": "Directorio Open-Source · 100% Gratis para Agentes de Código",
+    "title": "Servidores MCP y Agent Skills, listos para pegar en tu IDE con IA.",
+    "subtitleBeforeCode": "Servidores Model Context Protocol (MCP) de código abierto y guías",
+    "subtitleAfterCode": "seleccionadas. Cada ficha incluye un prompt de 1 clic listo para pegar directamente en Cursor, Claude Code, Claude Desktop o Windsurf.",
+    "browseCatalog": "Explorar Catálogo",
+    "readGuides": "Leer Guías de MCP y Skills",
+    "feature1Title": "Prompts de 1 Clic",
+    "feature1Body": "Pega un solo prompt y deja que tu agente configure y verifique el servidor por ti.",
+    "feature2Title": "Código Abierto Verificado",
+    "feature2Body": "Servidores oficiales de GitHub, Microsoft, Upstash, Supabase y Anthropic.",
+    "feature3Title": "Funciona en Todas Partes",
+    "feature3Body": "Compatible con Cursor, Claude Code, Claude Desktop, Windsurf y VS Code.",
+    "directoryTitle": "Directorio de MCP y Skills",
+    "blogEyebrow": "Guías y Tutoriales",
+    "blogHeading": "Del Blog de {siteName}",
+    "viewAllArticles": "Ver todos los artículos",
+    "readArticle": "Leer artículo"
+  },
+  "catalog": {
+    "viewAll": "Ver Todo",
+    "all": "Todos",
+    "mcp": "MCP",
+    "skills": "Skills",
+    "free": "Gratis",
+    "outOfStock": "Agotado",
+    "choose": "Elegir",
+    "filterByType": "Filtrar por tipo",
+    "noProducts": "No se encontraron productos",
+    "noSearchResults": "Sin resultados para \"{query}\". Prueba con otro término o limpia los filtros.",
+    "noCategoryProducts": "Prueba ajustando los filtros o explora todas las herramientas.",
+    "clearFilters": "Limpiar filtros",
+    "paginationLabel": "Paginación del catálogo",
+    "showingItems": "Mostrando {from}–{to} de {total} elementos",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "goToPrevious": "Ir a la página anterior",
+    "goToNext": "Ir a la página siguiente",
+    "goToPage": "Ir a la página {page}"
+  },
+  "product": {
+    "pasteHeading": "Qué pegar a tu agente",
+    "pasteSubtitle": "Copia y pega directamente en Cursor, Claude o Windsurf para instalar {title}.",
+    "copyPrompt": "Copiar prompt",
+    "copied": "¡Copiado!",
+    "copy": "Copiar",
+    "worksWith": "Funciona con:",
+    "thisTool": "esta herramienta"
+  },
+  "blog": {
+    "eyebrow": "Guías y Playbooks de Ingeniería",
+    "heading": "Blog de MCP y Agent Skills",
+    "subtitle": "Guías prácticas de arquitectura, tutoriales de configuración y recopilaciones de herramientas para desarrolladores que trabajan con MCP y Agent Skills.",
+    "readArticle": "Leer artículo",
+    "backToBlog": "Volver al Blog",
+    "keyTakeaways": "Puntos Clave",
+    "relatedHeading": "Servidores MCP y Skills Relacionados",
+    "browseAll": "Ver todos"
+  },
+  "footer": {
+    "tagline": "Servidores Model Context Protocol (MCP) gratuitos y de código abierto, y AI Agent Skills con prompts listos para pegar en Cursor, Claude y Windsurf.",
+    "directoryHeading": "Directorio",
+    "resourcesHeading": "Recursos y Políticas",
+    "sitemap": "Mapa del sitio",
+    "copyright": "© 2026 {siteName}. Directorio open-source de MCP y Skills.",
+    "builtFor": "Creado para agentes de código · Gratis para siempre"
+  },
+  "cart": {
+    "title": "Carrito",
+    "emptyTitle": "Tu carrito está vacío",
+    "continueShopping": "Seguir explorando",
+    "subtotal": "Subtotal",
+    "checkout": "Finalizar"
+  }
+}

@@ -2,6 +2,7 @@ import { ArrowLeftIcon, ArrowUpRightIcon, CheckCircle2Icon } from "lucide-react"
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
+import { T } from "@/components/i18n/dictionary-provider";
 import { FreeBadge } from "@/components/product/free-badge";
 import { BreadcrumbSchema } from "@/components/schema/breadcrumb-schema";
 import { Badge } from "@/components/ui/badge";
@@ -107,8 +108,8 @@ export default async function BlogArticlePage({
                 href="/blog"
                 className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
               >
-                <ArrowLeftIcon className="size-4" aria-hidden="true" />
-                <span>Back to Blog</span>
+                <ArrowLeftIcon className="size-4 rtl:rotate-180" aria-hidden="true" />
+                <span><T section="blog" k="backToBlog" /></span>
               </Link>
 
               <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
@@ -138,7 +139,7 @@ export default async function BlogArticlePage({
             {/* Key Takeaways (GEO-friendly summary) */}
             <aside className="rounded-xl border border-border bg-muted/40 p-5 sm:p-6">
               <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                Key Takeaways
+                <T section="blog" k="keyTakeaways" />
               </h2>
               <ul className="mt-3 space-y-2.5">
                 {post.keyTakeaways.map((point) => (
@@ -229,7 +230,7 @@ export default async function BlogArticlePage({
                         <div className="flex items-center justify-between gap-2">
                           <div className="flex items-center gap-1.5">
                             <Badge variant="secondary" className="rounded-md text-[11px] font-semibold">
-                              {catalogTypeOf(item) === "skills" ? "Skills" : "MCP"}
+                              <T section="catalog" k={catalogTypeOf(item) === "skills" ? "skills" : "mcp"} />
                             </Badge>
                             <FreeBadge />
                           </div>

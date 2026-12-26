@@ -1,0 +1,98 @@
+{
+  "nav": {
+    "skipToContent": "Skip to content",
+    "store": "Store",
+    "blog": "Blog",
+    "menu": "Menu",
+    "chooseLanguage": "Choose language",
+    "showAll": "Show all {title}"
+  },
+  "search": {
+    "triggerLabel": "Search",
+    "dialogTitle": "Search",
+    "placeholder": "Search MCP servers, skills, or collections...",
+    "clearLabel": "Clear search",
+    "closeLabel": "Close search",
+    "collections": "Collections",
+    "products": "Products",
+    "recentlyViewed": "Recently Viewed",
+    "viewAllResults": "View all results",
+    "noResults": "No results found",
+    "noResultsFor": "No results found for \"{query}\"",
+    "searchFor": "Search for \"{query}\""
+  },
+  "home": {
+    "badge": "Open-Source Directory · 100% Free for Coding Agents",
+    "title": "MCP Servers & Agent Skills, ready to paste into your AI IDE.",
+    "subtitleBeforeCode": "Curated, open-source Model Context Protocol (MCP) servers and",
+    "subtitleAfterCode": "playbooks. Every listing opens with a 1-click prompt you can paste directly into Cursor, Claude Code, Claude Desktop, or Windsurf.",
+    "browseCatalog": "Browse Catalog",
+    "readGuides": "Read MCP & Skills Guides",
+    "feature1Title": "1-Click Agent Prompts",
+    "feature1Body": "Paste one prompt and let your agent configure and verify the server for you.",
+    "feature2Title": "Verified Open Source",
+    "feature2Body": "Official servers from GitHub, Microsoft, Upstash, Supabase, and Anthropic.",
+    "feature3Title": "Works Everywhere",
+    "feature3Body": "Compatible with Cursor, Claude Code, Claude Desktop, Windsurf, and VS Code.",
+    "directoryTitle": "MCP & Skills Directory",
+    "blogEyebrow": "Guides & Tutorials",
+    "blogHeading": "From the {siteName} Blog",
+    "viewAllArticles": "View all articles",
+    "readArticle": "Read article"
+  },
+  "catalog": {
+    "viewAll": "View All",
+    "all": "All",
+    "mcp": "MCP",
+    "skills": "Skills",
+    "free": "Free",
+    "outOfStock": "Out of Stock",
+    "choose": "Choose",
+    "filterByType": "Filter by type",
+    "noProducts": "No products found",
+    "noSearchResults": "No results for \"{query}\". Try a different search term or clear filters.",
+    "noCategoryProducts": "Try adjusting your filters or browse all tools.",
+    "clearFilters": "Clear filters",
+    "paginationLabel": "Catalog pagination",
+    "showingItems": "Showing {from}–{to} of {total} items",
+    "previous": "Previous",
+    "next": "Next",
+    "goToPrevious": "Go to previous page",
+    "goToNext": "Go to next page",
+    "goToPage": "Go to page {page}"
+  },
+  "product": {
+    "pasteHeading": "What to paste to your agent",
+    "pasteSubtitle": "Copy and paste directly into Cursor, Claude, or Windsurf to install {title}.",
+    "copyPrompt": "Copy prompt",
+    "copied": "Copied!",
+    "copy": "Copy",
+    "worksWith": "Works with:",
+    "thisTool": "this tool"
+  },
+  "blog": {
+    "eyebrow": "Guides & Engineering Playbooks",
+    "heading": "MCP & Agent Skills Blog",
+    "subtitle": "Practical architecture guides, setup tutorials, and tool roundups for developers building with Model Context Protocol (MCP) and Agent Skills.",
+    "readArticle": "Read article",
+    "backToBlog": "Back to Blog",
+    "keyTakeaways": "Key Takeaways",
+    "relatedHeading": "Related MCP Servers & Skills",
+    "browseAll": "Browse all"
+  },
+  "footer": {
+    "tagline": "Free, open-source Model Context Protocol (MCP) servers and AI Agent Skills with ready-to-paste setup prompts for Cursor, Claude, and Windsurf.",
+    "directoryHeading": "Directory",
+    "resourcesHeading": "Resources & Policies",
+    "sitemap": "Sitemap",
+    "copyright": "© 2026 {siteName}. Open-source MCP & Skills directory.",
+    "builtFor": "Built for coding agents · Free forever"
+  },
+  "cart": {
+    "title": "Cart",
+    "emptyTitle": "Your cart is empty",
+    "continueShopping": "Continue browsing",
+    "subtotal": "Subtotal",
+    "checkout": "Checkout"
+  }
+}

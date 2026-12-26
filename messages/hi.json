@@ -1,0 +1,98 @@
+{
+  "nav": {
+    "skipToContent": "सामग्री पर जाएं",
+    "store": "स्टोर",
+    "blog": "ब्लॉग",
+    "menu": "मेनू",
+    "chooseLanguage": "भाषा चुनें",
+    "showAll": "सभी {title} देखें"
+  },
+  "search": {
+    "triggerLabel": "खोजें",
+    "dialogTitle": "खोजें",
+    "placeholder": "MCP सर्वर, स्किल्स या कलेक्शन खोजें...",
+    "clearLabel": "खोज साफ़ करें",
+    "closeLabel": "खोज बंद करें",
+    "collections": "कलेक्शन",
+    "products": "टूल",
+    "recentlyViewed": "हाल ही में देखे गए",
+    "viewAllResults": "सभी परिणाम देखें",
+    "noResults": "कोई परिणाम नहीं मिला",
+    "noResultsFor": "\"{query}\" के लिए कोई परिणाम नहीं मिला",
+    "searchFor": "\"{query}\" खोजें"
+  },
+  "home": {
+    "badge": "ओपन-सोर्स डायरेक्टरी · कोडिंग एजेंट्स के लिए 100% मुफ़्त",
+    "title": "MCP सर्वर और Agent Skills, आपके AI IDE में पेस्ट करने के लिए तैयार।",
+    "subtitleBeforeCode": "चुनिंदा ओपन-सोर्स Model Context Protocol (MCP) सर्वर और",
+    "subtitleAfterCode": "प्लेबुक्स। हर लिस्टिंग 1-क्लिक प्रॉम्प्ट के साथ आती है जिसे आप सीधे Cursor, Claude Code, Claude Desktop या Windsurf में पेस्ट कर सकते हैं।",
+    "browseCatalog": "कैटलॉग देखें",
+    "readGuides": "MCP और स्किल्स गाइड पढ़ें",
+    "feature1Title": "1-क्लिक एजेंट प्रॉम्प्ट",
+    "feature1Body": "एक प्रॉम्प्ट पेस्ट करें और आपका एजेंट सर्वर को खुद कॉन्फ़िगर व सत्यापित कर लेगा।",
+    "feature2Title": "सत्यापित ओपन सोर्स",
+    "feature2Body": "GitHub, Microsoft, Upstash, Supabase और Anthropic के आधिकारिक सर्वर।",
+    "feature3Title": "हर जगह चलता है",
+    "feature3Body": "Cursor, Claude Code, Claude Desktop, Windsurf और VS Code के साथ संगत।",
+    "directoryTitle": "MCP और स्किल्स डायरेक्टरी",
+    "blogEyebrow": "गाइड और ट्यूटोरियल",
+    "blogHeading": "{siteName} ब्लॉग से",
+    "viewAllArticles": "सभी लेख देखें",
+    "readArticle": "लेख पढ़ें"
+  },
+  "catalog": {
+    "viewAll": "सभी देखें",
+    "all": "सभी",
+    "mcp": "MCP",
+    "skills": "स्किल्स",
+    "free": "मुफ़्त",
+    "outOfStock": "उपलब्ध नहीं",
+    "choose": "चुनें",
+    "filterByType": "प्रकार के अनुसार फ़िल्टर करें",
+    "noProducts": "कोई टूल नहीं मिला",
+    "noSearchResults": "\"{query}\" के लिए कोई परिणाम नहीं। कोई अन्य शब्द आज़माएं या फ़िल्टर हटाएं।",
+    "noCategoryProducts": "फ़िल्टर बदलें या सभी टूल देखें।",
+    "clearFilters": "फ़िल्टर हटाएं",
+    "paginationLabel": "कैटलॉग पृष्ठ नेविगेशन",
+    "showingItems": "{total} में से {from}–{to} आइटम दिखाए जा रहे हैं",
+    "previous": "पिछला",
+    "next": "अगला",
+    "goToPrevious": "पिछले पृष्ठ पर जाएं",
+    "goToNext": "अगले पृष्ठ पर जाएं",
+    "goToPage": "पृष्ठ {page} पर जाएं"
+  },
+  "product": {
+    "pasteHeading": "अपने एजेंट को क्या पेस्ट करें",
+    "pasteSubtitle": "{title} इंस्टॉल करने के लिए सीधे Cursor, Claude या Windsurf में कॉपी और पेस्ट करें।",
+    "copyPrompt": "प्रॉम्प्ट कॉपी करें",
+    "copied": "कॉपी हो गया!",
+    "copy": "कॉपी करें",
+    "worksWith": "इनके साथ काम करता है:",
+    "thisTool": "यह टूल"
+  },
+  "blog": {
+    "eyebrow": "गाइड और इंजीनियरिंग प्लेबुक्स",
+    "heading": "MCP और Agent Skills ब्लॉग",
+    "subtitle": "Model Context Protocol (MCP) और Agent Skills के साथ काम करने वाले डेवलपर्स के लिए व्यावहारिक गाइड, सेटअप ट्यूटोरियल और टूल संग्रह।",
+    "readArticle": "लेख पढ़ें",
+    "backToBlog": "ब्लॉग पर वापस जाएं",
+    "keyTakeaways": "मुख्य बिंदु",
+    "relatedHeading": "संबंधित MCP सर्वर और स्किल्स",
+    "browseAll": "सभी देखें"
+  },
+  "footer": {
+    "tagline": "Cursor, Claude और Windsurf के लिए तैयार सेटअप प्रॉम्प्ट के साथ मुफ़्त, ओपन-सोर्स MCP सर्वर और AI Agent Skills।",
+    "directoryHeading": "डायरेक्टरी",
+    "resourcesHeading": "संसाधन और नीतियां",
+    "sitemap": "साइटमैप",
+    "copyright": "© 2026 {siteName}. ओपन-सोर्स MCP और स्किल्स डायरेक्टरी।",
+    "builtFor": "कोडिंग एजेंट्स के लिए निर्मित · हमेशा मुफ़्त"
+  },
+  "cart": {
+    "title": "कार्ट",
+    "emptyTitle": "आपका कार्ट खाली है",
+    "continueShopping": "ब्राउज़ करना जारी रखें",
+    "subtotal": "उप-योग",
+    "checkout": "चेकआउट"
+  }
+}

@@ -1,3 +1,6 @@
+"use client";
+
+import { useDictionary } from "@/components/i18n/dictionary-provider";
 import { Link } from "@/components/ui/link";
 import {
   countProductsByType,
@@ -5,11 +8,7 @@ import {
   typeFilterHref,
 } from "@/lib/product/catalog-type";
 
-const OPTIONS: { id: ProductTypeFilter; label: string }[] = [
-  { id: "all", label: "All" },
-  { id: "mcp", label: "MCP" },
-  { id: "skills", label: "Skills" },
-];
+const OPTION_IDS: ProductTypeFilter[] = ["all", "mcp", "skills"];
 
 export function TypeFilter({
   active,
@@ -27,19 +26,26 @@ export function TypeFilter({
   }[];
   searchParams: Record<string, string | string[] | undefined>;
 }) {
+  const { dictionary } = useDictionary();
   const counts = countProductsByType(products);
+  const labels: Record<ProductTypeFilter, string> = {
+    all: dictionary.catalog.all,
+    mcp: dictionary.catalog.mcp,
+    skills: dictionary.catalog.skills,
+  };
+
   return (
     <nav
-      aria-label="Filter by type"
+      aria-label={dictionary.catalog.filterByType}
       className="inline-flex w-fit items-center gap-1 rounded-lg border border-border bg-muted p-1"
     >
-      {OPTIONS.map((option) => {
-        const selected = active === option.id;
-        const count = counts[option.id];
+      {OPTION_IDS.map((id) => {
+        const selected = active === id;
+        const count = counts[id];
         return (
           <Link
-            key={option.id}
-            href={typeFilterHref(pathname, searchParams, option.id)}
+            key={id}
+            href={typeFilterHref(pathname, searchParams, id)}
             aria-current={selected ? "page" : undefined}
             className={
               selected
@@ -47,7 +53,7 @@ export function TypeFilter({
                 : "inline-flex h-8 items-center gap-1.5 rounded-md px-3 text-sm font-medium text-muted-foreground no-underline transition-colors hover:text-foreground"
             }
           >
-            <span>{option.label}</span>
+            <span>{labels[id]}</span>
             <span
               className={
                 selected

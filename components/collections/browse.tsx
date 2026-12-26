@@ -6,6 +6,7 @@ import { PRODUCTS_PER_PAGE } from "@/lib/collections";
 import type { BrowseResults, BrowseState, SortValue } from "@/lib/collections/types";
 
 import { CatalogPagination } from "./catalog-pagination";
+import { T } from "@/components/i18n/dictionary-provider";
 import { TypeFilter } from "./type-filter";
 import {
   filterProductsByType,
@@ -86,7 +87,7 @@ function BrowseResultsGrid({
       <div>
         <div className="pb-5">{typeFilter}</div>
       <div className="py-10 text-center">
-        <h2 className="mb-2 text-2xl">No products found</h2>
+        <h2 className="mb-2 text-2xl"><T section="catalog" k="noProducts" /></h2>
         <p className="text-muted-foreground">
           {query ? `We couldn't find any products matching "${query}"` : "No products available"}
         </p>

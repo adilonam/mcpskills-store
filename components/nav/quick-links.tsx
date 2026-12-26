@@ -1,11 +1,20 @@
+"use client";
+
 import { cn } from "cn";
 import { ChevronDown } from "lucide-react";
 
+import { useDictionary } from "@/components/i18n/dictionary-provider";
 import type { MenuItem } from "@/lib/menu/types";
 
 import { MenuLink } from "./menu-link";
 
 const MAX_COLUMNS = 5;
+
+function navLabel(item: MenuItem, labels: { store: string; blog: string }) {
+  if (item.id === "default-nav-store") return labels.store;
+  if (item.id === "default-nav-blog") return labels.blog;
+  return item.title;
+}
 
 export function QuickLinks({ items }: { items: MenuItem[] }) {
   return (
@@ -20,11 +29,14 @@ export function QuickLinks({ items }: { items: MenuItem[] }) {
 const TRIGGER_CLASS = "flex items-center gap-1 text-sm hover:opacity-70 transition-opacity";
 
 function NavItem({ item }: { item: MenuItem }) {
+  const { dictionary } = useDictionary();
+  const label = navLabel(item, dictionary.nav);
+
   if (item.items.length === 0) {
     return (
       <li className="flex items-center h-16">
         <MenuLink url={item.url} className={TRIGGER_CLASS}>
-          {item.title}
+          {label}
         </MenuLink>
       </li>
     );
@@ -35,7 +47,7 @@ function NavItem({ item }: { item: MenuItem }) {
   return (
     <li className="group flex items-center h-16">
       <MenuLink url={item.url} className={TRIGGER_CLASS}>
-        {item.title}
+        {label}
         <ChevronDown className="size-3" aria-hidden="true" />
       </MenuLink>
       <div

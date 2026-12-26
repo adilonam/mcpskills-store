@@ -3,6 +3,7 @@
 import { Menu } from "lucide-react";
 import { useState } from "react";
 
+import { useDictionary } from "@/components/i18n/dictionary-provider";
 import {
   Accordion,
   AccordionContent,
@@ -10,25 +11,33 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { interpolate } from "@/lib/i18n/dictionaries";
 import type { MenuItem } from "@/lib/menu/types";
 
 import { MenuLink } from "./menu-link";
 
+function navLabel(item: MenuItem, labels: { store: string; blog: string }) {
+  if (item.id === "default-nav-store") return labels.store;
+  if (item.id === "default-nav-blog") return labels.blog;
+  return item.title;
+}
+
 export function MobileMenu({ items }: { items: MenuItem[] }) {
   const [open, setOpen] = useState(false);
+  const { dictionary, dir } = useDictionary();
   const close = () => setOpen(false);
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger
         render={
-          <button type="button" className="md:hidden -ml-2 p-2" aria-label="Menu">
+          <button type="button" className="md:hidden -ms-2 p-2" aria-label={dictionary.nav.menu}>
             <Menu className="size-5" />
           </button>
         }
       />
-      <SheetContent side="left" className="gap-0">
+      <SheetContent side={dir === "rtl" ? "right" : "left"} className="gap-0">
         <div className="flex h-16 items-center px-5">
-          <SheetTitle className="text-lg font-semibold">Menu</SheetTitle>
+          <SheetTitle className="text-lg font-semibold">{dictionary.nav.menu}</SheetTitle>
         </div>
         <nav className="min-h-0 flex-1 overflow-y-auto px-5 pb-5">
           <MobileMenuList items={items} onLinkClick={close} />
@@ -39,6 +48,7 @@ export function MobileMenu({ items }: { items: MenuItem[] }) {
 }
 
 function MobileMenuList({ items, onLinkClick }: { items: MenuItem[]; onLinkClick: () => void }) {
+  const { dictionary } = useDictionary();
   const hasAnyChildren = items.some((item) => item.items.length > 0);
 
   if (!hasAnyChildren) {
@@ -51,7 +61,7 @@ function MobileMenuList({ items, onLinkClick }: { items: MenuItem[]; onLinkClick
               onClick={onLinkClick}
               className="text-base transition-colors hover:text-muted-foreground"
             >
-              {item.title}
+              {navLabel(item, dictionary.nav)}
             </MenuLink>
           </li>
         ))}
@@ -61,10 +71,11 @@ function MobileMenuList({ items, onLinkClick }: { items: MenuItem[]; onLinkClick
 
   return (
     <Accordion multiple className="w-full">
-      {items.map((item) =>
-        item.items.length > 0 ? (
+      {items.map((item) => {
+        const label = navLabel(item, dictionary.nav);
+        return item.items.length > 0 ? (
           <AccordionItem key={item.id} value={item.id}>
-            <AccordionTrigger className="py-3 text-base">{item.title}</AccordionTrigger>
+            <AccordionTrigger className="py-3 text-base">{label}</AccordionTrigger>
             <AccordionContent>
               <NestedItems items={item.items} onLinkClick={onLinkClick} />
               {item.url ? (
@@ -73,7 +84,7 @@ function MobileMenuList({ items, onLinkClick }: { items: MenuItem[]; onLinkClick
                   onClick={onLinkClick}
                   className="mt-3 block text-xs font-medium uppercase tracking-wide text-muted-foreground hover:text-foreground transition-colors"
                 >
-                  {`Show all ${item.title}`}
+                  {interpolate(dictionary.nav.showAll, { title: label })}
                 </MenuLink>
               ) : null}
             </AccordionContent>
@@ -85,18 +96,18 @@ function MobileMenuList({ items, onLinkClick }: { items: MenuItem[]; onLinkClick
               onClick={onLinkClick}
               className="flex py-3 text-base transition-colors hover:text-muted-foreground"
             >
-              {item.title}
+              {label}
             </MenuLink>
           </div>
-        ),
-      )}
+        );
+      })}
     </Accordion>
   );
 }
 
 function NestedItems({ items, onLinkClick }: { items: MenuItem[]; onLinkClick: () => void }) {
   return (
-    <ul className="flex flex-col gap-3 pl-3">
+    <ul className="flex flex-col gap-3 ps-3">
       {items.map((item) => (
         <li key={item.id} className="space-y-2">
           <MenuLink
@@ -107,7 +118,7 @@ function NestedItems({ items, onLinkClick }: { items: MenuItem[]; onLinkClick: (
             {item.title}
           </MenuLink>
           {item.items.length > 0 && (
-            <ul className="flex flex-col gap-2 pl-3">
+            <ul className="flex flex-col gap-2 ps-3">
               {item.items.map((leaf) => (
                 <li key={leaf.id}>
                   <MenuLink

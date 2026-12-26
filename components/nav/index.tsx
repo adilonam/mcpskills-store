@@ -2,6 +2,7 @@ import { PredictiveSearchProvider } from "@shopify/hydrogen/react";
 import { Suspense } from "react";
 
 import { SiteLogo } from "@/components/brand/site-logo";
+import { LanguageSwitcher } from "@/components/i18n/language-switcher";
 import { Container } from "@/components/ui/container";
 import { Link } from "@/components/ui/link";
 import { shopConfig } from "@/lib/config";
@@ -32,7 +33,8 @@ export function Nav() {
 
         <QuickLinks items={items} />
 
-        <div className="flex items-center gap-4 ml-auto">
+        <div className="flex items-center gap-2.5 sm:gap-4 ms-auto">
+          <LanguageSwitcher />
           {shopConfig.search.isEnabled && (
             <PredictiveSearchProvider
               debounceInMs={300}

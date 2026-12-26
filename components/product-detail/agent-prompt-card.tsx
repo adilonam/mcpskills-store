@@ -3,13 +3,15 @@
 import { CheckIcon, CopyIcon, TerminalIcon } from "lucide-react";
 import { useState } from "react";
 
+import { useDictionary } from "@/components/i18n/dictionary-provider";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { interpolate } from "@/lib/i18n/dictionaries";
 
 export function CopySnippetButton({
   text,
-  label = "Copy",
-  copiedLabel = "Copied",
+  label,
+  copiedLabel,
   variant = "default",
 }: {
   text: string;
@@ -18,6 +20,9 @@ export function CopySnippetButton({
   variant?: "default" | "outline";
 }) {
   const [copied, setCopied] = useState(false);
+  const { dictionary } = useDictionary();
+  const effectiveLabel = label ?? dictionary.product.copy;
+  const effectiveCopied = copiedLabel ?? dictionary.product.copied;
 
   async function handleCopy() {
     try {
@@ -40,12 +45,12 @@ export function CopySnippetButton({
       {copied ? (
         <>
           <CheckIcon className="size-3.5 text-emerald-500" aria-hidden="true" />
-          <span>{copiedLabel}</span>
+          <span>{effectiveCopied}</span>
         </>
       ) : (
         <>
           <CopyIcon className="size-3.5" aria-hidden="true" />
-          <span>{label}</span>
+          <span>{effectiveLabel}</span>
         </>
       )}
     </Button>
@@ -63,6 +68,8 @@ export function AgentPromptCard({
   compatibility?: string[];
   title: string;
 }) {
+  const { dictionary } = useDictionary();
+
   return (
     <section
       data-slot="agent-prompt-card"
@@ -79,17 +86,21 @@ export function AgentPromptCard({
               id="paste-to-agent-heading"
               className="text-sm font-semibold tracking-tight text-foreground"
             >
-              What to paste to your agent
+              {dictionary.product.pasteHeading}
             </h2>
             <p className="text-xs text-muted-foreground">
-              Copy and paste directly into Cursor, Claude, or Windsurf to install {title}.
+              {interpolate(dictionary.product.pasteSubtitle, { title })}
             </p>
           </div>
         </div>
-        <CopySnippetButton text={prompt} label="Copy prompt" copiedLabel="Copied!" />
+        <CopySnippetButton
+          text={prompt}
+          label={dictionary.product.copyPrompt}
+          copiedLabel={dictionary.product.copied}
+        />
       </div>
 
-      <div className="bg-[#0b0d12] p-4">
+      <div className="bg-[#0b0d12] p-4" dir="ltr">
         <pre className="overflow-x-auto whitespace-pre-wrap break-words font-mono text-xs leading-relaxed text-zinc-100 sm:text-[13px]">
           <code>{prompt}</code>
         </pre>
@@ -97,7 +108,9 @@ export function AgentPromptCard({
 
       {compatibility.length > 0 ? (
         <div className="flex flex-wrap items-center gap-1.5 border-t border-border bg-muted/30 px-4 py-2.5">
-          <span className="mr-1 text-[11px] font-medium text-muted-foreground">Works with:</span>
+          <span className="me-1 text-[11px] font-medium text-muted-foreground">
+            {dictionary.product.worksWith}
+          </span>
           {compatibility.map((client) => (
             <Badge
               key={client}

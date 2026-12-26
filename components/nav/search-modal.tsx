@@ -1,6 +1,8 @@
 "use client";
 
+import { useDictionary } from "@/components/i18n/dictionary-provider";
 import { FreeBadge } from "@/components/product/free-badge";
+import { interpolate } from "@/lib/i18n/dictionaries";
 import { isFreeAmount } from "@/lib/product/monogram";
 
 import { ProductMonogram } from "@/components/product/product-monogram";
@@ -53,6 +55,7 @@ export function SearchModal() {
 }
 
 function SearchTrigger() {
+  const { dictionary } = useDictionary();
   return (
     <DialogTrigger
       render={
@@ -61,7 +64,7 @@ function SearchTrigger() {
           className="flex items-center justify-center text-foreground hover:text-foreground/80 transition-colors"
         >
           <Search className="size-5" />
-          <span className="sr-only">Search</span>
+          <span className="sr-only">{dictionary.search.triggerLabel}</span>
         </button>
       }
     />
@@ -69,6 +72,7 @@ function SearchTrigger() {
 }
 
 function SearchDialogContent({ onClose, open }: { onClose: () => void; open: boolean }) {
+  const { dictionary } = useDictionary();
   const inputRef = useRef<HTMLInputElement>(null);
   const router = useRouter();
   const { query, setQuery, results, isLoading, activeIndex, setActiveIndex, reset } =
@@ -150,7 +154,7 @@ function SearchDialogContent({ onClose, open }: { onClose: () => void; open: boo
         }}
       >
         <div className="w-full max-w-xl h-fit">
-          <DialogTitle className="sr-only">Search</DialogTitle>
+          <DialogTitle className="sr-only">{dictionary.search.dialogTitle}</DialogTitle>
           <div className="bg-background rounded-xl shadow-lg overflow-hidden duration-200">
             <form onSubmit={handleSubmit} className="flex items-center gap-3 px-4 py-3">
               <Search className="size-4 shrink-0 text-foreground/40" />
@@ -159,7 +163,7 @@ function SearchDialogContent({ onClose, open }: { onClose: () => void; open: boo
                 type="text"
                 name="q"
                 role="combobox"
-                placeholder="Search products"
+                placeholder={dictionary.search.placeholder}
                 maxLength={SEARCH_TERM_MAX_LENGTH}
                 onChange={(e) => setQuery(e.target.value)}
                 onKeyDown={handleKeyDown}
@@ -188,7 +192,7 @@ function SearchDialogContent({ onClose, open }: { onClose: () => void; open: boo
               )}
               <DialogPrimitive.Close className="shrink-0 flex items-center justify-center rounded-full text-foreground/40 hover:text-foreground transition-colors">
                 <X className="size-4" />
-                <span className="sr-only">Close</span>
+                <span className="sr-only">{dictionary.search.closeLabel}</span>
               </DialogPrimitive.Close>
             </form>
 
@@ -222,7 +226,7 @@ function SearchDialogContent({ onClose, open }: { onClose: () => void; open: boo
                     {collections.length > 0 && (
                       <div>
                         <div className="px-4 pt-3 pb-1.5 text-xs font-medium text-foreground/50 uppercase tracking-wider">
-                          Collections
+                          {dictionary.search.collections}
                         </div>
                         {collections.map((collection, i) => (
                           <CollectionResult
@@ -240,7 +244,7 @@ function SearchDialogContent({ onClose, open }: { onClose: () => void; open: boo
                       <div>
                         <div className="flex items-center justify-between gap-2 px-4 pt-3 pb-1.5">
                           <span className="text-xs font-medium text-foreground/50 uppercase tracking-wider">
-                            {hasQuery ? "Products" : "Recently viewed"}
+                            {hasQuery ? dictionary.search.products : dictionary.search.recentlyViewed}
                           </span>
                           {!hasQuery && (
                             <button
@@ -271,7 +275,7 @@ function SearchDialogContent({ onClose, open }: { onClose: () => void; open: boo
 
                     {hasQuery && visibleItems === 0 && (
                       <div className="px-4 py-6 text-center text-sm text-foreground/50">
-                        {`No results for "${query}"`}
+                        {interpolate(dictionary.search.noResultsFor, { query })}
                       </div>
                     )}
 
@@ -284,7 +288,7 @@ function SearchDialogContent({ onClose, open }: { onClose: () => void; open: boo
                           }
                           className="inline-flex items-center justify-center rounded-lg bg-primary text-primary-foreground text-sm font-medium h-9 px-5 hover:bg-primary/90 transition-colors"
                         >
-                          View All
+                          {dictionary.search.viewAllResults}
                         </button>
                       </div>
                     )}

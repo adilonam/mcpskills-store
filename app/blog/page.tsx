@@ -1,6 +1,7 @@
 import { ArrowRightIcon, BookOpenIcon } from "lucide-react";
 import type { Metadata } from "next";
 
+import { T } from "@/components/i18n/dictionary-provider";
 import { BreadcrumbSchema } from "@/components/schema/breadcrumb-schema";
 import { Badge } from "@/components/ui/badge";
 import { Container } from "@/components/ui/container";
@@ -48,14 +49,15 @@ export default function BlogIndexPage() {
           <div className="max-w-2xl space-y-3">
             <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
               <BookOpenIcon className="size-3.5" aria-hidden="true" />
-              <span>Guides &amp; Engineering Playbooks</span>
+              <span>
+                <T section="blog" k="eyebrow" />
+              </span>
             </div>
             <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-              MCP &amp; Agent Skills Blog
+              <T section="blog" k="heading" />
             </h1>
             <p className="text-base leading-relaxed text-muted-foreground">
-              Practical architecture guides, setup tutorials, and tool roundups for developers
-              building with Model Context Protocol (MCP) and Agent Skills.
+              <T section="blog" k="subtitle" />
             </p>
           </div>
         </Container>
@@ -102,9 +104,11 @@ export default function BlogIndexPage() {
               </div>
 
               <div className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-foreground">
-                <span>Read article</span>
+                <span>
+                  <T section="blog" k="readArticle" />
+                </span>
                 <ArrowRightIcon
-                  className="size-4 transition-transform group-hover:translate-x-0.5"
+                  className="size-4 transition-transform group-hover:translate-x-0.5 rtl:rotate-180"
                   aria-hidden="true"
                 />
               </div>

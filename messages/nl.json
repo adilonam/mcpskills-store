@@ -1,0 +1,98 @@
+{
+  "nav": {
+    "skipToContent": "Ga naar inhoud",
+    "store": "Store",
+    "blog": "Blog",
+    "menu": "Menu",
+    "chooseLanguage": "Kies taal",
+    "showAll": "Alles tonen in {title}"
+  },
+  "search": {
+    "triggerLabel": "Zoeken",
+    "dialogTitle": "Zoeken",
+    "placeholder": "Zoek MCP-servers, skills of collecties...",
+    "clearLabel": "Zoekopdracht wissen",
+    "closeLabel": "Zoeken sluiten",
+    "collections": "Collecties",
+    "products": "Producten",
+    "recentlyViewed": "Recent bekeken",
+    "viewAllResults": "Alle resultaten bekijken",
+    "noResults": "Geen resultaten gevonden",
+    "noResultsFor": "Geen resultaten voor \"{query}\"",
+    "searchFor": "Zoeken naar \"{query}\""
+  },
+  "home": {
+    "badge": "Open-Source Directory · 100% Gratis voor Coding Agents",
+    "title": "MCP-servers & Agent Skills, klaar om in je AI-IDE te plakken.",
+    "subtitleBeforeCode": "Gecureerde open-source Model Context Protocol (MCP)-servers en",
+    "subtitleAfterCode": "playbooks. Elke vermelding opent met een 1-klik-prompt voor Cursor, Claude Code, Claude Desktop of Windsurf.",
+    "browseCatalog": "Catalogus bekijken",
+    "readGuides": "Lees MCP- & Skills-gidsen",
+    "feature1Title": "1-Klik Agent-prompts",
+    "feature1Body": "Plak één prompt en laat je agent de server automatisch configureren en verifiëren.",
+    "feature2Title": "Geverifieerd Open Source",
+    "feature2Body": "Officiële servers van GitHub, Microsoft, Upstash, Supabase en Anthropic.",
+    "feature3Title": "Werkt Overal",
+    "feature3Body": "Compatibel met Cursor, Claude Code, Claude Desktop, Windsurf en VS Code.",
+    "directoryTitle": "MCP & Skills Directory",
+    "blogEyebrow": "Gidsen & Tutorials",
+    "blogHeading": "Van de {siteName} Blog",
+    "viewAllArticles": "Alle artikelen bekijken",
+    "readArticle": "Artikel lezen"
+  },
+  "catalog": {
+    "viewAll": "Alles bekijken",
+    "all": "Alle",
+    "mcp": "MCP",
+    "skills": "Skills",
+    "free": "Gratis",
+    "outOfStock": "Niet beschikbaar",
+    "choose": "Kiezen",
+    "filterByType": "Filteren op type",
+    "noProducts": "Geen producten gevonden",
+    "noSearchResults": "Geen resultaten voor \"{query}\". Probeer een andere zoekterm of wis de filters.",
+    "noCategoryProducts": "Pas je filters aan of bekijk alle tools.",
+    "clearFilters": "Filters wissen",
+    "paginationLabel": "Cataloguspaginering",
+    "showingItems": "{from}–{to} van {total} items weergegeven",
+    "previous": "Vorige",
+    "next": "Volgende",
+    "goToPrevious": "Ga naar vorige pagina",
+    "goToNext": "Ga naar volgende pagina",
+    "goToPage": "Ga naar pagina {page}"
+  },
+  "product": {
+    "pasteHeading": "Wat je naar je agent plakt",
+    "pasteSubtitle": "Kopieer en plak direct in Cursor, Claude of Windsurf om {title} te installeren.",
+    "copyPrompt": "Prompt kopiëren",
+    "copied": "Gekopieerd!",
+    "copy": "Kopiëren",
+    "worksWith": "Werkt met:",
+    "thisTool": "deze tool"
+  },
+  "blog": {
+    "eyebrow": "Gidsen & Engineering Playbooks",
+    "heading": "MCP & Agent Skills Blog",
+    "subtitle": "Praktische architectuurgidsen, installatietutorials en tooloverzichten voor ontwikkelaars die bouwen met MCP en Agent Skills.",
+    "readArticle": "Artikel lezen",
+    "backToBlog": "Terug naar Blog",
+    "keyTakeaways": "Belangrijkste Punten",
+    "relatedHeading": "Gerelateerde MCP-servers & Skills",
+    "browseAll": "Alles bekijken"
+  },
+  "footer": {
+    "tagline": "Gratis open-source Model Context Protocol (MCP)-servers en AI Agent Skills met kant-en-klare prompts voor Cursor, Claude en Windsurf.",
+    "directoryHeading": "Directory",
+    "resourcesHeading": "Bronnen & Beleid",
+    "sitemap": "Sitemap",
+    "copyright": "© 2026 {siteName}. Open-source MCP & Skills directory.",
+    "builtFor": "Gebouwd voor coding agents · Voor altijd gratis"
+  },
+  "cart": {
+    "title": "Winkelwagen",
+    "emptyTitle": "Je winkelwagen is leeg",
+    "continueShopping": "Verder bladeren",
+    "subtotal": "Subtotaal",
+    "checkout": "Afrekenen"
+  }
+}

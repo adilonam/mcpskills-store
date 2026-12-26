@@ -1,0 +1,98 @@
+{
+  "nav": {
+    "skipToContent": "الانتقال إلى المحتوى",
+    "store": "المتجر",
+    "blog": "المدونة",
+    "menu": "القائمة",
+    "chooseLanguage": "اختر اللغة",
+    "showAll": "عرض كل {title}"
+  },
+  "search": {
+    "triggerLabel": "بحث",
+    "dialogTitle": "بحث",
+    "placeholder": "ابحث عن خوادم MCP أو المهارات أو المجموعات...",
+    "clearLabel": "مسح البحث",
+    "closeLabel": "إغلاق البحث",
+    "collections": "المجموعات",
+    "products": "الأدوات",
+    "recentlyViewed": "شوهدت مؤخراً",
+    "viewAllResults": "عرض جميع النتائج",
+    "noResults": "لم يتم العثور على نتائج",
+    "noResultsFor": "لا توجد نتائج لـ «{query}»",
+    "searchFor": "ابحث عن «{query}»"
+  },
+  "home": {
+    "badge": "دليل مفتوح المصدر · مجاني 100% لوكلاء البرمجة",
+    "title": "خوادم MCP ومهارات الوكلاء جاهزة للصق في بيئة التطوير بالذكاء الاصطناعي.",
+    "subtitleBeforeCode": "خوادم Model Context Protocol (MCP) مفتوحة المصدر وأدلة",
+    "subtitleAfterCode": "مختارة بعناية. كل صفحة تبدأ بأمر جاهز للنسخ بنقرة واحدة لتلصقه مباشرة في Cursor أو Claude Code أو Claude Desktop أو Windsurf.",
+    "browseCatalog": "تصفح الدليل",
+    "readGuides": "اقرأ أدلة MCP والمهارات",
+    "feature1Title": "أوامر جاهزة بنقرة واحدة",
+    "feature1Body": "الصق أمراً واحداً ودع وكيلك يثبّت الخادم ويتحقق منه تلقائياً.",
+    "feature2Title": "مفتوح المصدر وموثوق",
+    "feature2Body": "خوادم رسمية من GitHub وMicrosoft وUpstash وSupabase وAnthropic.",
+    "feature3Title": "يعمل في كل مكان",
+    "feature3Body": "متوافق مع Cursor وClaude Code وClaude Desktop وWindsurf وVS Code.",
+    "directoryTitle": "دليل MCP والمهارات",
+    "blogEyebrow": "أدلة وشروحات",
+    "blogHeading": "من مدونة {siteName}",
+    "viewAllArticles": "عرض جميع المقالات",
+    "readArticle": "اقرأ المقال"
+  },
+  "catalog": {
+    "viewAll": "عرض الكل",
+    "all": "الكل",
+    "mcp": "MCP",
+    "skills": "المهارات",
+    "free": "مجاني",
+    "outOfStock": "غير متوفر",
+    "choose": "اختر",
+    "filterByType": "تصفية حسب النوع",
+    "noProducts": "لم يتم العثور على عناصر",
+    "noSearchResults": "لا توجد نتائج لـ «{query}». جرّب عبارة أخرى أو امسح عوامل التصفية.",
+    "noCategoryProducts": "جرّب تعديل عوامل التصفية أو تصفح جميع الأدوات.",
+    "clearFilters": "مسح التصفية",
+    "paginationLabel": "ترقيم صفحات الدليل",
+    "showingItems": "عرض {from}–{to} من أصل {total}",
+    "previous": "السابق",
+    "next": "التالي",
+    "goToPrevious": "الصفحة السابقة",
+    "goToNext": "الصفحة التالية",
+    "goToPage": "الانتقال إلى الصفحة {page}"
+  },
+  "product": {
+    "pasteHeading": "ما الذي تلصقه لوكيلك",
+    "pasteSubtitle": "انسخ والصق مباشرة في Cursor أو Claude أو Windsurf لتثبيت {title}.",
+    "copyPrompt": "نسخ الأمر",
+    "copied": "تم النسخ!",
+    "copy": "نسخ",
+    "worksWith": "يعمل مع:",
+    "thisTool": "هذه الأداة"
+  },
+  "blog": {
+    "eyebrow": "أدلة ومناهج هندسية",
+    "heading": "مدونة MCP ومهارات الوكلاء",
+    "subtitle": "أدلة عملية للهندسة المعمارية، وشروحات إعداد، ومختارات أدوات للمطورين العاملين مع Model Context Protocol (MCP) ومهارات الوكلاء.",
+    "readArticle": "اقرأ المقال",
+    "backToBlog": "العودة إلى المدونة",
+    "keyTakeaways": "أبرز النقاط",
+    "relatedHeading": "خوادم MCP ومهارات ذات صلة",
+    "browseAll": "تصفح الكل"
+  },
+  "footer": {
+    "tagline": "خوادم Model Context Protocol (MCP) ومهارات وكلاء الذكاء الاصطناعي مجانية ومفتوحة المصدر مع أوامر إعداد جاهزة لـ Cursor وClaude وWindsurf.",
+    "directoryHeading": "الدليل",
+    "resourcesHeading": "الموارد والسياسات",
+    "sitemap": "خريطة الموقع",
+    "copyright": "© 2026 {siteName}. دليل مفتوح المصدر لخوادم MCP والمهارات.",
+    "builtFor": "مصمم لوكلاء البرمجة · مجاني للأبد"
+  },
+  "cart": {
+    "title": "السلة",
+    "emptyTitle": "سلتك فارغة",
+    "continueShopping": "متابعة التصفح",
+    "subtotal": "المجموع الفرعي",
+    "checkout": "إتمام الطلب"
+  }
+}

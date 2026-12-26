@@ -1,6 +1,11 @@
+"use client";
+
 import { cn } from "cn";
 
+import { useDictionary } from "@/components/i18n/dictionary-provider";
+
 export function FreeBadge({ className }: { className?: string }) {
+  const { dictionary } = useDictionary();
   return (
     <span
       data-slot="free-badge"
@@ -9,7 +14,7 @@ export function FreeBadge({ className }: { className?: string }) {
         className,
       )}
     >
-      Free
+      {dictionary.catalog.free}
     </span>
   );
 }

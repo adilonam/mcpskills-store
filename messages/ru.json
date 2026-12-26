@@ -1,0 +1,98 @@
+{
+  "nav": {
+    "skipToContent": "Перейти к содержимому",
+    "store": "Каталог",
+    "blog": "Блог",
+    "menu": "Меню",
+    "chooseLanguage": "Выбрать язык",
+    "showAll": "Показать все: {title}"
+  },
+  "search": {
+    "triggerLabel": "Поиск",
+    "dialogTitle": "Поиск",
+    "placeholder": "Поиск MCP-серверов, навыков или коллекций...",
+    "clearLabel": "Очистить поиск",
+    "closeLabel": "Закрыть поиск",
+    "collections": "Коллекции",
+    "products": "Инструменты",
+    "recentlyViewed": "Недавно просмотренные",
+    "viewAllResults": "Показать все результаты",
+    "noResults": "Ничего не найдено",
+    "noResultsFor": "Нет результатов по запросу «{query}»",
+    "searchFor": "Искать «{query}»"
+  },
+  "home": {
+    "badge": "Открытый каталог · 100% бесплатно для ИИ-агентов",
+    "title": "MCP-серверы и Agent Skills — готовы к вставке в вашу ИИ-IDE.",
+    "subtitleBeforeCode": "Подборка open-source серверов Model Context Protocol (MCP) и инструкций",
+    "subtitleAfterCode": ". Каждая карточка начинается с промпта в 1 клик для Cursor, Claude Code, Claude Desktop и Windsurf.",
+    "browseCatalog": "Открыть каталог",
+    "readGuides": "Читать руководства MCP и Skills",
+    "feature1Title": "Промпты в 1 клик",
+    "feature1Body": "Вставьте один промпт, и ваш агент сам настроит и проверит сервер.",
+    "feature2Title": "Проверенный Open Source",
+    "feature2Body": "Официальные серверы от GitHub, Microsoft, Upstash, Supabase и Anthropic.",
+    "feature3Title": "Работает везде",
+    "feature3Body": "Совместимо с Cursor, Claude Code, Claude Desktop, Windsurf и VS Code.",
+    "directoryTitle": "Каталог MCP и Skills",
+    "blogEyebrow": "Руководства и статьи",
+    "blogHeading": "Из блога {siteName}",
+    "viewAllArticles": "Все статьи",
+    "readArticle": "Читать статью"
+  },
+  "catalog": {
+    "viewAll": "Показать все",
+    "all": "Все",
+    "mcp": "MCP",
+    "skills": "Skills",
+    "free": "Бесплатно",
+    "outOfStock": "Недоступно",
+    "choose": "Выбрать",
+    "filterByType": "Фильтр по типу",
+    "noProducts": "Ничего не найдено",
+    "noSearchResults": "По запросу «{query}» ничего не найдено. Попробуйте другой запрос или сбросьте фильтры.",
+    "noCategoryProducts": "Попробуйте изменить фильтры или посмотрите весь каталог.",
+    "clearFilters": "Сбросить фильтры",
+    "paginationLabel": "Навигация по страницам каталога",
+    "showingItems": "Показано {from}–{to} из {total}",
+    "previous": "Назад",
+    "next": "Далее",
+    "goToPrevious": "На предыдущую страницу",
+    "goToNext": "На следующую страницу",
+    "goToPage": "Перейти на страницу {page}"
+  },
+  "product": {
+    "pasteHeading": "Что вставить вашему агенту",
+    "pasteSubtitle": "Скопируйте и вставьте прямо в Cursor, Claude или Windsurf, чтобы установить {title}.",
+    "copyPrompt": "Копировать промпт",
+    "copied": "Скопировано!",
+    "copy": "Копировать",
+    "worksWith": "Совместимо с:",
+    "thisTool": "этот инструмент"
+  },
+  "blog": {
+    "eyebrow": "Руководства и инженерные разборы",
+    "heading": "Блог MCP и Agent Skills",
+    "subtitle": "Практические руководства по архитектуре, инструкции по настройке и подборки инструментов для разработчиков, работающих с MCP и Agent Skills.",
+    "readArticle": "Читать статью",
+    "backToBlog": "Назад в блог",
+    "keyTakeaways": "Главные выводы",
+    "relatedHeading": "Похожие MCP-серверы и Skills",
+    "browseAll": "Смотреть все"
+  },
+  "footer": {
+    "tagline": "Бесплатные open-source серверы Model Context Protocol (MCP) и AI Agent Skills с готовыми промптами установки для Cursor, Claude и Windsurf.",
+    "directoryHeading": "Каталог",
+    "resourcesHeading": "Ресурсы и правила",
+    "sitemap": "Карта сайта",
+    "copyright": "© 2026 {siteName}. Открытый каталог MCP и Skills.",
+    "builtFor": "Создано для ИИ-агентов · Бесплатно навсегда"
+  },
+  "cart": {
+    "title": "Корзина",
+    "emptyTitle": "Корзина пуста",
+    "continueShopping": "Продолжить просмотр",
+    "subtotal": "Итого",
+    "checkout": "Оформить"
+  }
+}

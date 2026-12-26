@@ -1,6 +1,7 @@
 import { ArrowRightIcon, BookOpenIcon, CopyCheckIcon, SparklesIcon, TerminalIcon } from "lucide-react";
 import type { Metadata } from "next";
 
+import { T } from "@/components/i18n/dictionary-provider";
 import { ProductsGrid } from "@/components/product/products-grid";
 import { Badge } from "@/components/ui/badge";
 import { Container } from "@/components/ui/container";
@@ -50,20 +51,19 @@ export default function HomePage({ searchParams }: PageProps<"/">) {
                 className="rounded-full border-border bg-background px-3 py-1 text-xs font-medium text-muted-foreground shadow-2xs"
               >
                 <span className="size-1.5 rounded-full bg-[#FF5A26]" aria-hidden="true" />
-                Open-Source Directory · 100% Free for Coding Agents
+                <T section="home" k="badge" />
               </Badge>
 
               <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-5xl">
-                MCP Servers &amp; Agent Skills, ready to paste into your AI IDE.
+                <T section="home" k="title" />
               </h1>
 
               <p className="max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-                Curated, open-source Model Context Protocol (MCP) servers and{" "}
+                <T section="home" k="subtitleBeforeCode" />{" "}
                 <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-sm text-foreground">
                   SKILL.md
                 </code>{" "}
-                playbooks. Every listing opens with a 1-click prompt you can paste directly into
-                Cursor, Claude Code, Claude Desktop, or Windsurf.
+                <T section="home" k="subtitleAfterCode" />
               </p>
 
               <div className="mt-1 flex flex-wrap items-center justify-center gap-3">
@@ -71,15 +71,19 @@ export default function HomePage({ searchParams }: PageProps<"/">) {
                   href="#catalog"
                   className="inline-flex h-10 items-center gap-2 rounded-lg bg-primary px-5 text-sm font-medium text-primary-foreground shadow-xs transition-colors hover:bg-primary/90"
                 >
-                  <span>Browse Catalog</span>
-                  <ArrowRightIcon className="size-4" aria-hidden="true" />
+                  <span>
+                    <T section="home" k="browseCatalog" />
+                  </span>
+                  <ArrowRightIcon className="size-4 rtl:rotate-180" aria-hidden="true" />
                 </a>
                 <Link
                   href="/blog"
                   className="inline-flex h-10 items-center gap-2 rounded-lg border border-border bg-background px-5 text-sm font-medium text-foreground transition-colors hover:bg-accent"
                 >
                   <BookOpenIcon className="size-4" aria-hidden="true" />
-                  <span>Read MCP &amp; Skills Guides</span>
+                  <span>
+                    <T section="home" k="readGuides" />
+                  </span>
                 </Link>
               </div>
             </div>
@@ -91,9 +95,11 @@ export default function HomePage({ searchParams }: PageProps<"/">) {
                   <CopyCheckIcon className="size-4" aria-hidden="true" />
                 </span>
                 <div>
-                  <h2 className="text-sm font-semibold text-foreground">1-Click Agent Prompts</h2>
+                  <h2 className="text-sm font-semibold text-foreground">
+                    <T section="home" k="feature1Title" />
+                  </h2>
                   <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
-                    Paste one prompt and let your agent configure and verify the server for you.
+                    <T section="home" k="feature1Body" />
                   </p>
                 </div>
               </div>
@@ -102,9 +108,11 @@ export default function HomePage({ searchParams }: PageProps<"/">) {
                   <TerminalIcon className="size-4" aria-hidden="true" />
                 </span>
                 <div>
-                  <h2 className="text-sm font-semibold text-foreground">Verified Open Source</h2>
+                  <h2 className="text-sm font-semibold text-foreground">
+                    <T section="home" k="feature2Title" />
+                  </h2>
                   <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
-                    Official servers from GitHub, Microsoft, Upstash, Supabase, and Anthropic.
+                    <T section="home" k="feature2Body" />
                   </p>
                 </div>
               </div>
@@ -113,9 +121,11 @@ export default function HomePage({ searchParams }: PageProps<"/">) {
                   <SparklesIcon className="size-4" aria-hidden="true" />
                 </span>
                 <div>
-                  <h2 className="text-sm font-semibold text-foreground">Works Everywhere</h2>
+                  <h2 className="text-sm font-semibold text-foreground">
+                    <T section="home" k="feature3Title" />
+                  </h2>
                   <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
-                    Compatible with Cursor, Claude Code, Claude Desktop, Windsurf, and VS Code.
+                    <T section="home" k="feature3Body" />
                   </p>
                 </div>
               </div>
@@ -126,7 +136,7 @@ export default function HomePage({ searchParams }: PageProps<"/">) {
         {/* Catalog */}
         <Container id="catalog">
           <ProductsGrid
-            title="MCP & Skills Directory"
+            title={<T section="home" k="directoryTitle" />}
             eagerCount={4}
             limit={10}
             collectionUrl="/collections/all"
@@ -140,18 +150,20 @@ export default function HomePage({ searchParams }: PageProps<"/">) {
             <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                  Guides &amp; Tutorials
+                  <T section="home" k="blogEyebrow" />
                 </p>
                 <h2 className="mt-1 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
-                  From the {shopConfig.site.name} Blog
+                  <T section="home" k="blogHeading" values={{ siteName: shopConfig.site.name }} />
                 </h2>
               </div>
               <Link
                 href="/blog"
                 className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
               >
-                <span>View all articles</span>
-                <ArrowRightIcon className="size-4" aria-hidden="true" />
+                <span>
+                  <T section="home" k="viewAllArticles" />
+                </span>
+                <ArrowRightIcon className="size-4 rtl:rotate-180" aria-hidden="true" />
               </Link>
             </div>
 
@@ -162,8 +174,8 @@ export default function HomePage({ searchParams }: PageProps<"/">) {
                   className="group relative flex flex-col justify-between rounded-xl border border-border bg-card p-5 transition-all duration-200 hover:border-zinc-400 hover:shadow-sm"
                 >
                   <div className="space-y-3">
-                    <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                      <Badge variant="secondary" className="rounded-md text-[11px] font-semibold">
+                    <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+                      <Badge variant="secondary" className="rounded-md font-semibold">
                         {post.category}
                       </Badge>
                       <span>{post.readingTime}</span>
@@ -175,14 +187,16 @@ export default function HomePage({ searchParams }: PageProps<"/">) {
                         {post.title}
                       </Link>
                     </h3>
-                    <p className="text-sm leading-relaxed text-muted-foreground">
+                    <p className="line-clamp-2 text-sm leading-relaxed text-muted-foreground">
                       {post.description}
                     </p>
                   </div>
-                  <div className="mt-4 inline-flex items-center gap-1 text-xs font-medium text-foreground">
-                    <span>Read guide</span>
+                  <div className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-foreground">
+                    <span>
+                      <T section="home" k="readArticle" />
+                    </span>
                     <ArrowRightIcon
-                      className="size-3.5 transition-transform group-hover:translate-x-0.5"
+                      className="size-4 transition-transform group-hover:translate-x-0.5 rtl:rotate-180"
                       aria-hidden="true"
                     />
                   </div>

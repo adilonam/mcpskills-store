@@ -1,5 +1,7 @@
 import { ArrowUpRightIcon } from "lucide-react";
 
+import { T } from "@/components/i18n/dictionary-provider";
+
 import { Badge } from "@/components/ui/badge";
 import { Link } from "@/components/ui/link";
 import { buildProductUrl } from "@/lib/product";
@@ -30,7 +32,7 @@ export function ProductCard({ loading, outOfStockText, product, quickShopText }:
   const href = buildProductUrl(product.handle, product.defaultVariantSelectedOptions ?? []);
   const catalogType = catalogTypeOf(product);
   const tagline = shopifyDescriptionExcerpt(product.descriptionHtml);
-  const typeLabel = catalogType === "skills" ? "Skills" : catalogType === "mcp" ? "MCP" : null;
+  const typeKey = catalogType === "skills" ? "skills" : catalogType === "mcp" ? "mcp" : null;
 
   // The link is stretched rather than wrapping the card so Quick Shop isn't a button inside an anchor.
   return (
@@ -63,9 +65,9 @@ export function ProductCard({ loading, outOfStockText, product, quickShopText }:
         <ProductCardContent className="gap-2.5 p-4">
           <div className="flex items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-1.5">
-              {typeLabel ? (
+              {typeKey ? (
                 <Badge variant="secondary" className="rounded-md px-2 py-0.5 text-[11px] font-semibold">
-                  {typeLabel}
+                  <T section="catalog" k={typeKey} />
                 </Badge>
               ) : null}
               <ProductCardPrice

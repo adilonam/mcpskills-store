@@ -1,0 +1,98 @@
+{
+  "nav": {
+    "skipToContent": "Zum Inhalt springen",
+    "store": "Store",
+    "blog": "Blog",
+    "menu": "Menü",
+    "chooseLanguage": "Sprache wählen",
+    "showAll": "Alle {title} anzeigen"
+  },
+  "search": {
+    "triggerLabel": "Suchen",
+    "dialogTitle": "Suchen",
+    "placeholder": "MCP-Server, Skills oder Kategorien suchen...",
+    "clearLabel": "Suche leeren",
+    "closeLabel": "Suche schließen",
+    "collections": "Sammlungen",
+    "products": "Produkte",
+    "recentlyViewed": "Zuletzt angesehen",
+    "viewAllResults": "Alle Ergebnisse anzeigen",
+    "noResults": "Keine Ergebnisse gefunden",
+    "noResultsFor": "Keine Ergebnisse für \"{query}\"",
+    "searchFor": "Nach \"{query}\" suchen"
+  },
+  "home": {
+    "badge": "Open-Source-Verzeichnis · 100 % kostenlos für Coding-Agents",
+    "title": "MCP-Server & Agent Skills, direkt zum Einfügen in deine KI-IDE.",
+    "subtitleBeforeCode": "Kuratierte Open-Source-Server für das Model Context Protocol (MCP) und",
+    "subtitleAfterCode": "Playbooks. Jeder Eintrag startet mit einem 1-Klick-Prompt für Cursor, Claude Code, Claude Desktop oder Windsurf.",
+    "browseCatalog": "Katalog durchsuchen",
+    "readGuides": "MCP- & Skills-Guides lesen",
+    "feature1Title": "1-Klick-Agent-Prompts",
+    "feature1Body": "Einen Prompt einfügen und deinen Agent den Server automatisch einrichten und prüfen lassen.",
+    "feature2Title": "Verifiziertes Open Source",
+    "feature2Body": "Offizielle Server von GitHub, Microsoft, Upstash, Supabase und Anthropic.",
+    "feature3Title": "Funktioniert überall",
+    "feature3Body": "Kompatibel mit Cursor, Claude Code, Claude Desktop, Windsurf und VS Code.",
+    "directoryTitle": "MCP- & Skills-Verzeichnis",
+    "blogEyebrow": "Guides & Tutorials",
+    "blogHeading": "Aus dem {siteName} Blog",
+    "viewAllArticles": "Alle Artikel ansehen",
+    "readArticle": "Artikel lesen"
+  },
+  "catalog": {
+    "viewAll": "Alle ansehen",
+    "all": "Alle",
+    "mcp": "MCP",
+    "skills": "Skills",
+    "free": "Kostenlos",
+    "outOfStock": "Nicht verfügbar",
+    "choose": "Auswählen",
+    "filterByType": "Nach Typ filtern",
+    "noProducts": "Keine Produkte gefunden",
+    "noSearchResults": "Keine Ergebnisse für \"{query}\". Versuche einen anderen Suchbegriff oder setze Filter zurück.",
+    "noCategoryProducts": "Passe die Filter an oder durchsuche alle Tools.",
+    "clearFilters": "Filter zurücksetzen",
+    "paginationLabel": "Katalog-Seitennavigation",
+    "showingItems": "Zeige {from}–{to} von {total} Einträgen",
+    "previous": "Zurück",
+    "next": "Weiter",
+    "goToPrevious": "Zur vorherigen Seite",
+    "goToNext": "Zur nächsten Seite",
+    "goToPage": "Zu Seite {page}"
+  },
+  "product": {
+    "pasteHeading": "Was du deinem Agent einfügst",
+    "pasteSubtitle": "Direkt in Cursor, Claude oder Windsurf einfügen, um {title} zu installieren.",
+    "copyPrompt": "Prompt kopieren",
+    "copied": "Kopiert!",
+    "copy": "Kopieren",
+    "worksWith": "Kompatibel mit:",
+    "thisTool": "dieses Tool"
+  },
+  "blog": {
+    "eyebrow": "Guides & Engineering-Playbooks",
+    "heading": "MCP & Agent Skills Blog",
+    "subtitle": "Praxisnahe Architektur-Guides, Setup-Tutorials und Tool-Übersichten für Entwickler mit Model Context Protocol (MCP) und Agent Skills.",
+    "readArticle": "Artikel lesen",
+    "backToBlog": "Zurück zum Blog",
+    "keyTakeaways": "Wichtigste Erkenntnisse",
+    "relatedHeading": "Ähnliche MCP-Server & Skills",
+    "browseAll": "Alle durchsuchen"
+  },
+  "footer": {
+    "tagline": "Kostenlose Open-Source-Server für das Model Context Protocol (MCP) und AI Agent Skills mit fertigen Setup-Prompts für Cursor, Claude und Windsurf.",
+    "directoryHeading": "Verzeichnis",
+    "resourcesHeading": "Ressourcen & Richtlinien",
+    "sitemap": "Sitemap",
+    "copyright": "© 2026 {siteName}. Open-Source MCP- & Skills-Verzeichnis.",
+    "builtFor": "Für Coding-Agents gebaut · Für immer kostenlos"
+  },
+  "cart": {
+    "title": "Warenkorb",
+    "emptyTitle": "Dein Warenkorb ist leer",
+    "continueShopping": "Weiter stöbern",
+    "subtotal": "Zwischensumme",
+    "checkout": "Zur Kasse"
+  }
+}

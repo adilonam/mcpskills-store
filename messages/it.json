@@ -1,0 +1,98 @@
+{
+  "nav": {
+    "skipToContent": "Vai al contenuto",
+    "store": "Catalogo",
+    "blog": "Blog",
+    "menu": "Menu",
+    "chooseLanguage": "Scegli lingua",
+    "showAll": "Mostra tutto {title}"
+  },
+  "search": {
+    "triggerLabel": "Cerca",
+    "dialogTitle": "Cerca",
+    "placeholder": "Cerca server MCP, skill o collezioni...",
+    "clearLabel": "Cancella ricerca",
+    "closeLabel": "Chiudi ricerca",
+    "collections": "Collezioni",
+    "products": "Prodotti",
+    "recentlyViewed": "Visti di recente",
+    "viewAllResults": "Vedi tutti i risultati",
+    "noResults": "Nessun risultato trovato",
+    "noResultsFor": "Nessun risultato per \"{query}\"",
+    "searchFor": "Cerca \"{query}\""
+  },
+  "home": {
+    "badge": "Directory Open-Source · 100% Gratuita per Agenti di Codice",
+    "title": "Server MCP e Agent Skills, pronti da incollare nel tuo IDE AI.",
+    "subtitleBeforeCode": "Server Model Context Protocol (MCP) open-source e playbook",
+    "subtitleAfterCode": "selezionati. Ogni scheda inizia con un prompt in 1 clic da incollare direttamente in Cursor, Claude Code, Claude Desktop o Windsurf.",
+    "browseCatalog": "Esplora Catalogo",
+    "readGuides": "Leggi Guide MCP e Skills",
+    "feature1Title": "Prompt in 1 Clic",
+    "feature1Body": "Incolla un solo prompt e lascia che il tuo agente configuri e verifichi il server.",
+    "feature2Title": "Open Source Verificato",
+    "feature2Body": "Server ufficiali di GitHub, Microsoft, Upstash, Supabase e Anthropic.",
+    "feature3Title": "Funziona Ovunque",
+    "feature3Body": "Compatibile con Cursor, Claude Code, Claude Desktop, Windsurf e VS Code.",
+    "directoryTitle": "Directory MCP e Skills",
+    "blogEyebrow": "Guide e Tutorial",
+    "blogHeading": "Dal Blog di {siteName}",
+    "viewAllArticles": "Vedi tutti gli articoli",
+    "readArticle": "Leggi articolo"
+  },
+  "catalog": {
+    "viewAll": "Vedi Tutto",
+    "all": "Tutti",
+    "mcp": "MCP",
+    "skills": "Skills",
+    "free": "Gratis",
+    "outOfStock": "Non disponibile",
+    "choose": "Scegli",
+    "filterByType": "Filtra per tipo",
+    "noProducts": "Nessun prodotto trovato",
+    "noSearchResults": "Nessun risultato per \"{query}\". Prova un altro termine o rimuovi i filtri.",
+    "noCategoryProducts": "Prova a modificare i filtri o esplora tutti gli strumenti.",
+    "clearFilters": "Cancella filtri",
+    "paginationLabel": "Paginazione catalogo",
+    "showingItems": "Visualizzati {from}–{to} di {total} elementi",
+    "previous": "Precedente",
+    "next": "Successivo",
+    "goToPrevious": "Pagina precedente",
+    "goToNext": "Pagina successiva",
+    "goToPage": "Vai alla pagina {page}"
+  },
+  "product": {
+    "pasteHeading": "Cosa incollare al tuo agente",
+    "pasteSubtitle": "Copia e incolla direttamente in Cursor, Claude o Windsurf per installare {title}.",
+    "copyPrompt": "Copia prompt",
+    "copied": "Copiato!",
+    "copy": "Copia",
+    "worksWith": "Funziona con:",
+    "thisTool": "questo strumento"
+  },
+  "blog": {
+    "eyebrow": "Guide e Playbook di Ingegneria",
+    "heading": "Blog MCP e Agent Skills",
+    "subtitle": "Guide pratiche di architettura, tutorial di configurazione e selezioni di strumenti per sviluppatori che usano MCP e Agent Skills.",
+    "readArticle": "Leggi articolo",
+    "backToBlog": "Torna al Blog",
+    "keyTakeaways": "Punti Chiave",
+    "relatedHeading": "Server MCP e Skills Correlati",
+    "browseAll": "Vedi tutti"
+  },
+  "footer": {
+    "tagline": "Server Model Context Protocol (MCP) gratuiti e open-source e AI Agent Skills con prompt pronti per Cursor, Claude e Windsurf.",
+    "directoryHeading": "Directory",
+    "resourcesHeading": "Risorse e Policy",
+    "sitemap": "Mappa del sito",
+    "copyright": "© 2026 {siteName}. Directory open-source MCP e Skills.",
+    "builtFor": "Creato per agenti di codice · Gratis per sempre"
+  },
+  "cart": {
+    "title": "Carrello",
+    "emptyTitle": "Il tuo carrello è vuoto",
+    "continueShopping": "Continua a esplorare",
+    "subtotal": "Subtotale",
+    "checkout": "Checkout"
+  }
+}

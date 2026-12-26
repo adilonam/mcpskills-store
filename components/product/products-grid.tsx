@@ -1,11 +1,12 @@
 import { cn } from "cn";
-import { Suspense } from "react";
+import { type ReactNode, Suspense } from "react";
 
 import { CatalogPagination } from "@/components/collections/catalog-pagination";
 import { TypeFilter } from "@/components/collections/type-filter";
+import { T } from "@/components/i18n/dictionary-provider";
 import { ProductCard, ProductCardSkeleton } from "@/components/product-card/product-card";
 import { Link } from "@/components/ui/link";
-import { paginateItems, parsePageParam, PAGE_SIZE } from "@/lib/pagination/catalog";
+import { PAGE_SIZE, paginateItems, parsePageParam } from "@/lib/pagination/catalog";
 import { filterProductsByType, parseProductTypeFilter } from "@/lib/product/catalog-type";
 import { getAllSearchIndexProducts } from "@/lib/product/server";
 
@@ -29,13 +30,12 @@ interface ProductsGridProps {
   eagerCount?: number;
   limit: number;
   searchParams?: Promise<Record<string, string | string[] | undefined>>;
-  title: string;
+  title: ReactNode;
 }
 
 export function ProductsGrid({
   collectionUrl,
   eagerCount = 0,
-  limit,
   searchParams,
   title,
 }: ProductsGridProps) {
@@ -48,7 +48,7 @@ export function ProductsGrid({
             href={collectionUrl}
             className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
           >
-            View All
+            <T section="catalog" k="viewAll" />
           </Link>
         )}
       </div>
@@ -87,7 +87,9 @@ async function ProductsGridContent({
         searchParams={params}
       />
       {visible.length === 0 ? (
-        <p className="text-sm text-muted-foreground">No products found</p>
+        <p className="text-sm text-muted-foreground">
+          <T section="catalog" k="noProducts" />
+        </p>
       ) : (
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {paged.items.map((product, index) => (

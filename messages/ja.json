@@ -1,0 +1,98 @@
+{
+  "nav": {
+    "skipToContent": "コンテンツへスキップ",
+    "store": "ストア",
+    "blog": "ブログ",
+    "menu": "メニュー",
+    "chooseLanguage": "言語を選択",
+    "showAll": "{title}をすべて表示"
+  },
+  "search": {
+    "triggerLabel": "検索",
+    "dialogTitle": "検索",
+    "placeholder": "MCPサーバー、スキル、コレクションを検索...",
+    "clearLabel": "検索をクリア",
+    "closeLabel": "検索を閉じる",
+    "collections": "コレクション",
+    "products": "アイテム",
+    "recentlyViewed": "最近閲覧した項目",
+    "viewAllResults": "すべての結果を表示",
+    "noResults": "結果が見つかりません",
+    "noResultsFor": "「{query}」に一致する結果はありません",
+    "searchFor": "「{query}」を検索"
+  },
+  "home": {
+    "badge": "オープンソースディレクトリ · コーディングエージェント向け完全無料",
+    "title": "MCPサーバー＆エージェントスキルをAI IDEへそのまま貼り付け。",
+    "subtitleBeforeCode": "厳選されたオープンソースのModel Context Protocol (MCP)サーバーと",
+    "subtitleAfterCode": "プレイブック。各ページにはCursor、Claude Code、Claude Desktop、Windsurfにすぐ貼れる1クリックプロンプトを用意しています。",
+    "browseCatalog": "カタログを見る",
+    "readGuides": "MCP＆スキルガイドを読む",
+    "feature1Title": "1クリック導入プロンプト",
+    "feature1Body": "プロンプトを1つ貼るだけで、エージェントがサーバーの設定と検証まで自動で完了します。",
+    "feature2Title": "検証済みオープンソース",
+    "feature2Body": "GitHub、Microsoft、Upstash、Supabase、Anthropicなどの公式サーバーを収録。",
+    "feature3Title": "あらゆるIDEで動作",
+    "feature3Body": "Cursor、Claude Code、Claude Desktop、Windsurf、VS Codeに対応。",
+    "directoryTitle": "MCP＆スキルディレクトリ",
+    "blogEyebrow": "ガイド＆チュートリアル",
+    "blogHeading": "{siteName} ブログ最新記事",
+    "viewAllArticles": "すべての記事を見る",
+    "readArticle": "記事を読む"
+  },
+  "catalog": {
+    "viewAll": "すべて見る",
+    "all": "すべて",
+    "mcp": "MCP",
+    "skills": "スキル",
+    "free": "無料",
+    "outOfStock": "在庫なし",
+    "choose": "選択",
+    "filterByType": "タイプで絞り込み",
+    "noProducts": "アイテムが見つかりません",
+    "noSearchResults": "「{query}」の結果がありません。別のキーワードを試すかフィルターを解除してください。",
+    "noCategoryProducts": "フィルターを調整するか、すべてのツールをご覧ください。",
+    "clearFilters": "フィルターを解除",
+    "paginationLabel": "カタログのページ移動",
+    "showingItems": "{total}件中 {from}–{to}件を表示",
+    "previous": "前へ",
+    "next": "次へ",
+    "goToPrevious": "前のページへ",
+    "goToNext": "次のページへ",
+    "goToPage": "{page}ページへ移動"
+  },
+  "product": {
+    "pasteHeading": "エージェントに貼り付ける内容",
+    "pasteSubtitle": "コピーしてCursor、Claude、またはWindsurfに貼り付けるだけで {title} を導入できます。",
+    "copyPrompt": "プロンプトをコピー",
+    "copied": "コピーしました！",
+    "copy": "コピー",
+    "worksWith": "対応環境：",
+    "thisTool": "このツール"
+  },
+  "blog": {
+    "eyebrow": "ガイド＆エンジニアリングプレイブック",
+    "heading": "MCP＆エージェントスキルブログ",
+    "subtitle": "Model Context Protocol (MCP)とエージェントスキルを活用する開発者向けの実践ガイド、導入チュートリアル、ツールまとめ。",
+    "readArticle": "記事を読む",
+    "backToBlog": "ブログに戻る",
+    "keyTakeaways": "主なポイント",
+    "relatedHeading": "関連するMCPサーバー＆スキル",
+    "browseAll": "すべて見る"
+  },
+  "footer": {
+    "tagline": "Cursor、Claude、Windsurf向けの即貼り付けプロンプト付き、無料・オープンソースのMCPサーバー＆AIエージェントスキルディレクトリ。",
+    "directoryHeading": "ディレクトリ",
+    "resourcesHeading": "リソース＆ポリシー",
+    "sitemap": "サイトマップ",
+    "copyright": "© 2026 {siteName}. オープンソースMCP＆スキルディレクトリ。",
+    "builtFor": "コーディングエージェント向け · 永久無料"
+  },
+  "cart": {
+    "title": "カート",
+    "emptyTitle": "カートは空です",
+    "continueShopping": "閲覧を続ける",
+    "subtotal": "小計",
+    "checkout": "チェックアウト"
+  }
+}

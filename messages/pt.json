@@ -1,0 +1,98 @@
+{
+  "nav": {
+    "skipToContent": "Ir para o conteúdo",
+    "store": "Loja",
+    "blog": "Blog",
+    "menu": "Menu",
+    "chooseLanguage": "Escolher idioma",
+    "showAll": "Ver tudo em {title}"
+  },
+  "search": {
+    "triggerLabel": "Pesquisar",
+    "dialogTitle": "Pesquisar",
+    "placeholder": "Pesquisar servidores MCP, skills ou coleções...",
+    "clearLabel": "Limpar pesquisa",
+    "closeLabel": "Fechar pesquisa",
+    "collections": "Coleções",
+    "products": "Produtos",
+    "recentlyViewed": "Vistos recentemente",
+    "viewAllResults": "Ver todos os resultados",
+    "noResults": "Nenhum resultado encontrado",
+    "noResultsFor": "Nenhum resultado para \"{query}\"",
+    "searchFor": "Pesquisar por \"{query}\""
+  },
+  "home": {
+    "badge": "Diretório Open-Source · 100% Grátis para Agentes de Código",
+    "title": "Servidores MCP e Agent Skills, prontos para colar no seu IDE de IA.",
+    "subtitleBeforeCode": "Servidores Model Context Protocol (MCP) de código aberto e guias",
+    "subtitleAfterCode": "selecionados. Cada item traz um prompt de 1 clique para colar diretamente no Cursor, Claude Code, Claude Desktop ou Windsurf.",
+    "browseCatalog": "Explorar Catálogo",
+    "readGuides": "Ler Guias de MCP e Skills",
+    "feature1Title": "Prompts em 1 Clique",
+    "feature1Body": "Cole um prompt e deixe seu agente configurar e verificar o servidor para você.",
+    "feature2Title": "Open Source Verificado",
+    "feature2Body": "Servidores oficiais do GitHub, Microsoft, Upstash, Supabase e Anthropic.",
+    "feature3Title": "Funciona em Todo Lugar",
+    "feature3Body": "Compatível com Cursor, Claude Code, Claude Desktop, Windsurf e VS Code.",
+    "directoryTitle": "Diretório de MCP e Skills",
+    "blogEyebrow": "Guias e Tutoriais",
+    "blogHeading": "Do Blog {siteName}",
+    "viewAllArticles": "Ver todos os artigos",
+    "readArticle": "Ler artigo"
+  },
+  "catalog": {
+    "viewAll": "Ver Tudo",
+    "all": "Todos",
+    "mcp": "MCP",
+    "skills": "Skills",
+    "free": "Grátis",
+    "outOfStock": "Indisponível",
+    "choose": "Escolher",
+    "filterByType": "Filtrar por tipo",
+    "noProducts": "Nenhum produto encontrado",
+    "noSearchResults": "Nenhum resultado para \"{query}\". Tente outro termo ou limpe os filtros.",
+    "noCategoryProducts": "Tente ajustar os filtros ou navegue por todas as ferramentas.",
+    "clearFilters": "Limpar filtros",
+    "paginationLabel": "Paginação do catálogo",
+    "showingItems": "Mostrando {from}–{to} de {total} itens",
+    "previous": "Anterior",
+    "next": "Próximo",
+    "goToPrevious": "Ir para a página anterior",
+    "goToNext": "Ir para a próxima página",
+    "goToPage": "Ir para a página {page}"
+  },
+  "product": {
+    "pasteHeading": "O que colar para o seu agente",
+    "pasteSubtitle": "Copie e cole diretamente no Cursor, Claude ou Windsurf para instalar {title}.",
+    "copyPrompt": "Copiar prompt",
+    "copied": "Copiado!",
+    "copy": "Copiar",
+    "worksWith": "Funciona com:",
+    "thisTool": "esta ferramenta"
+  },
+  "blog": {
+    "eyebrow": "Guias e Playbooks de Engenharia",
+    "heading": "Blog de MCP e Agent Skills",
+    "subtitle": "Guias práticos de arquitetura, tutoriais de configuração e seleções de ferramentas para desenvolvedores usando MCP e Agent Skills.",
+    "readArticle": "Ler artigo",
+    "backToBlog": "Voltar ao Blog",
+    "keyTakeaways": "Principais Pontos",
+    "relatedHeading": "Servidores MCP e Skills Relacionados",
+    "browseAll": "Ver todos"
+  },
+  "footer": {
+    "tagline": "Servidores Model Context Protocol (MCP) gratuitos e open-source e AI Agent Skills com prompts prontos para Cursor, Claude e Windsurf.",
+    "directoryHeading": "Diretório",
+    "resourcesHeading": "Recursos e Políticas",
+    "sitemap": "Mapa do site",
+    "copyright": "© 2026 {siteName}. Diretório open-source de MCP e Skills.",
+    "builtFor": "Feito para agentes de código · Grátis para sempre"
+  },
+  "cart": {
+    "title": "Carrinho",
+    "emptyTitle": "Seu carrinho está vazio",
+    "continueShopping": "Continuar navegando",
+    "subtotal": "Subtotal",
+    "checkout": "Finalizar"
+  }
+}
