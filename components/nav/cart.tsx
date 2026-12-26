@@ -12,7 +12,7 @@ export async function CartIcon() {
 
 export function CartIconFallback() {
   return (
-    <span className="flex items-center justify-center gap-1.5 text-foreground">
+    <span className="hidden size-9 shrink-0 items-center sm:inline-flex justify-center rounded-md text-zinc-600">
       <HandbagIcon className="size-5" />
       <span className="sr-only">Cart</span>
     </span>

@@ -1,11 +1,5 @@
 "use client";
 
-import { useDictionary } from "@/components/i18n/dictionary-provider";
-import { FreeBadge } from "@/components/product/free-badge";
-import { interpolate } from "@/lib/i18n/dictionaries";
-import { isFreeAmount } from "@/lib/product/monogram";
-
-import { ProductMonogram } from "@/components/product/product-monogram";
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
 import { getSearchResultUrl } from "@shopify/hydrogen";
 import { cn } from "cn";
@@ -21,9 +15,14 @@ import {
   useState,
 } from "react";
 
+import { useDictionary } from "@/components/i18n/dictionary-provider";
+import { FreeBadge } from "@/components/product/free-badge";
 import { Price } from "@/components/product/price";
+import { ProductMonogram } from "@/components/product/product-monogram";
 import { Dialog, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { interpolate } from "@/lib/i18n/dictionaries";
 import { useRecentlyViewedProducts } from "@/lib/product/client";
+import { isFreeAmount } from "@/lib/product/monogram";
 import { SEARCH_TERM_MAX_LENGTH } from "@/lib/search";
 import { usePredictiveSearch } from "@/lib/search/client";
 import type {
@@ -61,7 +60,7 @@ function SearchTrigger() {
       render={
         <button
           type="button"
-          className="flex items-center justify-center text-foreground hover:text-foreground/80 transition-colors"
+          className="inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-md text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-zinc-900"
         >
           <Search className="size-5" />
           <span className="sr-only">{dictionary.search.triggerLabel}</span>
@@ -244,7 +243,9 @@ function SearchDialogContent({ onClose, open }: { onClose: () => void; open: boo
                       <div>
                         <div className="flex items-center justify-between gap-2 px-4 pt-3 pb-1.5">
                           <span className="text-xs font-medium text-foreground/50 uppercase tracking-wider">
-                            {hasQuery ? dictionary.search.products : dictionary.search.recentlyViewed}
+                            {hasQuery
+                              ? dictionary.search.products
+                              : dictionary.search.recentlyViewed}
                           </span>
                           {!hasQuery && (
                             <button

@@ -1,6 +1,10 @@
 {
   "nav": {
     "skipToContent": "सामग्री पर जाएं",
+    "home": "होम",
+    "mcpServers": "MCP सर्वर",
+    "agentSkills": "एजेंट स्किल्स",
+    "browse": "देखें",
     "store": "स्टोर",
     "blog": "ब्लॉग",
     "menu": "मेनू",

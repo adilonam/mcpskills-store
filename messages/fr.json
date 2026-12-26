@@ -1,6 +1,10 @@
 {
   "nav": {
     "skipToContent": "Aller au contenu",
+    "home": "Accueil",
+    "mcpServers": "Serveurs MCP",
+    "agentSkills": "Skills d'agents",
+    "browse": "Parcourir",
     "store": "Catalogue",
     "blog": "Blog",
     "menu": "Menu",

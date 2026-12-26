@@ -1,6 +1,10 @@
 {
   "nav": {
     "skipToContent": "الانتقال إلى المحتوى",
+    "home": "الرئيسية",
+    "mcpServers": "خوادم MCP",
+    "agentSkills": "مهارات الوكلاء",
+    "browse": "تصفح",
     "store": "المتجر",
     "blog": "المدونة",
     "menu": "القائمة",

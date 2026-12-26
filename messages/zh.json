@@ -1,6 +1,10 @@
 {
   "nav": {
     "skipToContent": "跳至正文",
+    "home": "首页",
+    "mcpServers": "MCP 服务器",
+    "agentSkills": "智能体技能",
+    "browse": "浏览",
     "store": "商店",
     "blog": "博客",
     "menu": "菜单",

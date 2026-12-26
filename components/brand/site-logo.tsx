@@ -1,9 +1,17 @@
+import { cn } from "cn";
 import Image from "next/image";
 
-import { cn } from "cn";
 import { shopConfig } from "@/lib/config";
 
-export function SiteLogo({ className, size = 36 }: { className?: string; size?: number }) {
+export function SiteLogo({
+  className,
+  iconOnly = false,
+  size = 36,
+}: {
+  className?: string;
+  iconOnly?: boolean;
+  size?: number;
+}) {
   return (
     <span className={cn("inline-flex items-center gap-2.5", className)}>
       <Image
@@ -14,7 +22,7 @@ export function SiteLogo({ className, size = 36 }: { className?: string; size?: 
         className="object-contain"
         priority
       />
-      <span className="text-xl leading-4">{shopConfig.site.name}</span>
+      {!iconOnly && <span className="text-xl leading-4">{shopConfig.site.name}</span>}
     </span>
   );
 }

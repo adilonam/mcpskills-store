@@ -1,6 +1,10 @@
 {
   "nav": {
     "skipToContent": "コンテンツへスキップ",
+    "home": "ホーム",
+    "mcpServers": "MCPサーバー",
+    "agentSkills": "エージェントスキル",
+    "browse": "カタログ",
     "store": "ストア",
     "blog": "ブログ",
     "menu": "メニュー",

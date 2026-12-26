@@ -3,16 +3,24 @@ import type { ReactNode } from "react";
 import { Link } from "@/components/ui/link";
 
 export interface MenuLinkProps {
+  "aria-current"?: "page" | undefined;
   children: ReactNode;
   className?: string;
   onClick?: () => void;
   url: string;
 }
 
-export function MenuLink({ children, className, onClick, url }: MenuLinkProps) {
+export function MenuLink({
+  "aria-current": ariaCurrent,
+  children,
+  className,
+  onClick,
+  url,
+}: MenuLinkProps) {
   if (url.startsWith("http")) {
     return (
       <a
+        aria-current={ariaCurrent}
         className={className}
         href={url}
         onClick={onClick}
@@ -24,7 +32,7 @@ export function MenuLink({ children, className, onClick, url }: MenuLinkProps) {
     );
   }
   return (
-    <Link className={className} href={url} onClick={onClick}>
+    <Link aria-current={ariaCurrent} className={className} href={url} onClick={onClick}>
       {children}
     </Link>
   );

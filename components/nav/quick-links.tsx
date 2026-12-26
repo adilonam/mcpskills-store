@@ -1,99 +1,56 @@
 "use client";
 
 import { cn } from "cn";
-import { ChevronDown } from "lucide-react";
+import { usePathname, useSearchParams } from "next/navigation";
 
 import { useDictionary } from "@/components/i18n/dictionary-provider";
-import type { MenuItem } from "@/lib/menu/types";
 
 import { MenuLink } from "./menu-link";
+import { isNavEntryActive, NAV_ENTRIES } from "./nav-items";
 
-const MAX_COLUMNS = 5;
+const LINK_BASE =
+  "inline-flex items-center whitespace-nowrap rounded-md px-3 py-1.5 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400";
+const LINK_ACTIVE = "bg-zinc-100 font-medium text-zinc-900";
+const LINK_IDLE = "text-zinc-600 hover:bg-zinc-50 hover:text-zinc-900";
 
-function navLabel(item: MenuItem, labels: { store: string; blog: string }) {
-  if (item.id === "default-nav-store") return labels.store;
-  if (item.id === "default-nav-blog") return labels.blog;
-  return item.title;
-}
+export function QuickLinks() {
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const { dictionary } = useDictionary();
+  const type = searchParams.get("type");
 
-export function QuickLinks({ items }: { items: MenuItem[] }) {
   return (
-    <ul className="hidden md:flex items-center gap-5">
-      {items.map((item) => (
-        <NavItem key={item.id} item={item} />
-      ))}
+    <ul className="hidden items-center gap-0.5 lg:flex">
+      {NAV_ENTRIES.map((entry) => {
+        const active = isNavEntryActive(entry.id, pathname, type);
+        return (
+          <li key={entry.id}>
+            <MenuLink
+              url={entry.url}
+              aria-current={active ? "page" : undefined}
+              className={cn(LINK_BASE, active ? LINK_ACTIVE : LINK_IDLE)}
+            >
+              {dictionary.nav[entry.id]}
+            </MenuLink>
+          </li>
+        );
+      })}
     </ul>
   );
 }
 
-const TRIGGER_CLASS = "flex items-center gap-1 text-sm hover:opacity-70 transition-opacity";
-
-function NavItem({ item }: { item: MenuItem }) {
+/** Static fallback (no active pill) used while search params stream in. */
+export function QuickLinksFallback() {
   const { dictionary } = useDictionary();
-  const label = navLabel(item, dictionary.nav);
-
-  if (item.items.length === 0) {
-    return (
-      <li className="flex items-center h-16">
-        <MenuLink url={item.url} className={TRIGGER_CLASS}>
-          {label}
-        </MenuLink>
-      </li>
-    );
-  }
-
-  const columns = item.items.slice(0, MAX_COLUMNS);
-
   return (
-    <li className="group flex items-center h-16">
-      <MenuLink url={item.url} className={TRIGGER_CLASS}>
-        {label}
-        <ChevronDown className="size-3" aria-hidden="true" />
-      </MenuLink>
-      <div
-        className={cn(
-          "absolute inset-x-0 top-full z-40",
-          "invisible opacity-0",
-          "group-hover:visible group-hover:opacity-100",
-          // :focus-visible (not :focus-within) so post-click mouse focus doesn't pin the menu open.
-          "group-has-[:focus-visible]:visible group-has-[:focus-visible]:opacity-100",
-          "transition-opacity duration-150",
-          "bg-background border-b shadow-md",
-        )}
-      >
-        <div className="px-5 lg:px-10 pb-5">
-          <div className="grid grid-cols-5 gap-5">
-            {columns.map((column) => (
-              <div key={column.id}>
-                {column.url ? (
-                  <MenuLink
-                    url={column.url}
-                    className="block text-sm font-semibold mb-3 hover:opacity-70 transition-opacity"
-                  >
-                    {column.title}
-                  </MenuLink>
-                ) : (
-                  <h3 className="text-sm font-semibold mb-3">{column.title}</h3>
-                )}
-                {column.items.length > 0 && (
-                  <ul className="space-y-2">
-                    {column.items.map((leaf) => (
-                      <li key={leaf.id}>
-                        <MenuLink
-                          url={leaf.url}
-                          className="block text-sm text-muted-foreground hover:text-foreground transition-colors"
-                        >
-                          {leaf.title}
-                        </MenuLink>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </li>
+    <ul className="hidden items-center gap-0.5 lg:flex">
+      {NAV_ENTRIES.map((entry) => (
+        <li key={entry.id}>
+          <MenuLink url={entry.url} className={cn(LINK_BASE, LINK_IDLE)}>
+            {dictionary.nav[entry.id]}
+          </MenuLink>
+        </li>
+      ))}
+    </ul>
   );
 }

@@ -21,7 +21,7 @@ export function CartIconClient({ cartLabel, initialCart }: CartIconClientProps) 
   return (
     <button
       onClick={openOverlay}
-      className="flex cursor-pointer items-center justify-center gap-1.5 text-foreground hover:text-foreground/80 transition-colors"
+      className="hidden size-9 shrink-0 cursor-pointer sm:inline-flex items-center justify-center rounded-md text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-zinc-900"
       type="button"
     >
       <span className="relative">

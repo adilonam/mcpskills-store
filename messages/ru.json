@@ -1,6 +1,10 @@
 {
   "nav": {
     "skipToContent": "Перейти к содержимому",
+    "home": "Главная",
+    "mcpServers": "MCP-серверы",
+    "agentSkills": "Навыки агентов",
+    "browse": "Каталог",
     "store": "Каталог",
     "blog": "Блог",
     "menu": "Меню",
