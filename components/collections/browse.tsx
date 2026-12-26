@@ -5,11 +5,13 @@ import { ProductsGridSkeleton } from "@/components/product/products-grid";
 import { PRODUCTS_PER_PAGE } from "@/lib/collections";
 import type { BrowseResults, BrowseState, SortValue } from "@/lib/collections/types";
 
+import { CatalogPagination } from "./catalog-pagination";
 import { TypeFilter } from "./type-filter";
 import {
   filterProductsByType,
   parseProductTypeFilter,
 } from "@/lib/product/catalog-type";
+import { paginateItems, parsePageParam } from "@/lib/pagination/catalog";
 import { CollectionBrowseProvider } from "./collection-browse-provider";
 import { CollectionFilters } from "./filters";
 import { ClearFiltersLink } from "./filters-client";
@@ -93,6 +95,37 @@ function BrowseResultsGrid({
           label="Clear all filters"
         />
       </div>
+      </div>
+    );
+  }
+  // Numbered pagination for the full /collections/all catalog. Cursor-backed
+  // filtered/sorted views (hasNextPage) keep infinite scroll so later products stay reachable.
+  const paginateCatalog = path === "/collections/all" && !pageInfo.hasNextPage;
+  if (paginateCatalog) {
+    const paged = paginateItems(products, parsePageParam(searchParams.page));
+    return (
+      <div className="grid gap-5">
+        {typeFilter}
+        <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+          {paged.items.map((product, index) => (
+            <ProductCard
+              key={product.id}
+              loading={index < 5 ? "eager" : "lazy"}
+              product={product}
+              outOfStockText="Out of Stock"
+              quickShopText="Choose"
+            />
+          ))}
+        </div>
+        <CatalogPagination
+          from={paged.from}
+          page={paged.page}
+          pathname={path}
+          searchParams={searchParams}
+          to={paged.to}
+          total={paged.total}
+          totalPages={paged.totalPages}
+        />
       </div>
     );
   }

@@ -62,7 +62,7 @@ export function typeFilterHref(
 ): string {
   const params = new URLSearchParams();
   for (const [key, value] of Object.entries(searchParams)) {
-    if (key === "type" || value == null) continue;
+    if (key === "type" || key === "page" || value == null) continue;
     if (Array.isArray(value)) {
       for (const item of value) params.append(key, item);
     } else {
