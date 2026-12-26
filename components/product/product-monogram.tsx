@@ -42,7 +42,7 @@ export function ProductMonogram({
           aria-hidden="true"
           decoding="async"
           className={cn(
-            "h-auto max-h-full w-auto max-w-full object-contain dark:invert",
+            "h-auto max-h-full w-auto max-w-full object-contain",
             isSkill ? "w-[82%]" : "h-[76%]",
           )}
         />
