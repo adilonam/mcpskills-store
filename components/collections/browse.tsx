@@ -14,7 +14,6 @@ import {
 } from "@/lib/product/catalog-type";
 import { paginateItems, parsePageParam } from "@/lib/pagination/catalog";
 import { CollectionBrowseProvider } from "./collection-browse-provider";
-import { CollectionFilters } from "./filters";
 import { ClearFiltersLink } from "./filters-client";
 import { InfiniteProductGrid } from "./infinite-product-grid";
 import { BrowseToolbar } from "./toolbar";
@@ -36,11 +35,7 @@ interface BrowseResultsGridProps {
 export function Browse({ path, resultCount, results, searchParams, sortExclude, state, storeKey }: BrowseProps) {
   return (
     <CollectionBrowseProvider handle={storeKey} path={path} state={state}>
-      <BrowseToolbar
-        filters={<CollectionFilters facets={results.then(({ facets }) => facets)} />}
-        resultCount={resultCount}
-        sortExclude={sortExclude}
-      />
+      <BrowseToolbar resultCount={resultCount} sortExclude={sortExclude} />
       <Suspense fallback={<BrowseResultsFallback />}>
         <StreamedResultsGrid path={path} results={results} searchParams={searchParams} />
       </Suspense>
