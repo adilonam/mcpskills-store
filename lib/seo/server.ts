@@ -43,7 +43,7 @@ function tagSitemapResources(type: ShopifySitemapType, resources: SitemapResourc
 
 export async function getShopifySitemapPagesCount(type: ShopifySitemapType): Promise<number> {
   "use cache: remote";
-  cacheLife("max");
+  cacheLife("hours");
   cacheTag(...sitemapCacheTags(type));
 
   return fetchSitemapPagesCount(type);
@@ -52,7 +52,7 @@ export async function getShopifySitemapPagesCount(type: ShopifySitemapType): Pro
 // Each shard starts from the previous shard's cached cursor, so a shard costs one request once earlier shards are cached.
 async function getArticleSitemapPage(page: number): Promise<ArticleSitemapPage> {
   "use cache: remote";
-  cacheLife("max");
+  cacheLife("hours");
   cacheTag(...sitemapCacheTags("ARTICLE"));
 
   const previous = page > 1 ? await getArticleSitemapPage(page - 1) : null;
@@ -67,7 +67,7 @@ export async function getShopifySitemapPage(
   page: number,
 ): Promise<{ items: SitemapResource[] }> {
   "use cache: remote";
-  cacheLife("max");
+  cacheLife("hours");
   cacheTag(...sitemapCacheTags(type));
 
   const result =

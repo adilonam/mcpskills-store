@@ -113,7 +113,10 @@ export async function getAllSearchIndexProducts(
   params: Omit<SearchIndexProductsParams, "cursor" | "limit"> = {},
 ): Promise<ProductPage> {
   "use cache: remote";
-  cacheLife("max");
+  // Shopify webhooks are disabled for this store, so nothing invalidates the catalog index when
+  // products are added. "max" kept new products out of the home grid, /llms.txt and the sitemap for
+  // up to 30 days; revalidate hourly instead.
+  cacheLife("hours");
   cacheTag(CACHE_TAGS.products, CACHE_TAGS.productsIndex);
 
   const products: ProductCard[] = [];

@@ -13,7 +13,8 @@ export async function GET(): Promise<Response> {
 
   const childIds = [
     "static",
-    ...Array.from({ length: productPages }, (_, i) => `products-${i + 1}`),
+    // Products come from the Storefront product listing (see sitemap/[shard]), which fits in one shard.
+    ...(productPages > 0 ? ["products-1"] : []),
     ...Array.from({ length: collectionPages }, (_, i) => `collections-${i + 1}`),
     ...Array.from({ length: pagePages }, (_, i) => `pages-${i + 1}`),
     ...Array.from({ length: blogPages }, (_, i) => `blogs-${i + 1}`),
