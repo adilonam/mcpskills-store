@@ -60,12 +60,15 @@ function MediaImage({
   idx,
   priority,
   className,
+  objectFit = "contain",
 }: {
   item: Extract<MediaItem, { type: "image" }>;
   title: string;
   idx: number;
   priority: boolean;
   className?: string;
+  /** Prefer contain so square logos and wider product shots sit cleanly in the framed tile. */
+  objectFit?: "contain" | "cover";
 }) {
   return (
     <Image
@@ -73,8 +76,12 @@ function MediaImage({
       alt={item.image.altText || `${title} image ${idx + 1}`}
       height={item.image.height}
       width={item.image.width}
-      className={cn("absolute inset-0 size-full object-cover", className)}
-      sizes="100vw"
+      className={cn(
+        "absolute inset-0 size-full",
+        objectFit === "cover" ? "object-cover" : "object-contain p-4",
+        className,
+      )}
+      sizes="(min-width: 1024px) 40vw, 100vw"
       {...(priority ? LCP_IMAGE_PROPS : LAZY_IMAGE_PROPS)}
       draggable={false}
     />
@@ -160,6 +167,20 @@ function MediaVideo({
   );
 }
 
+/** Shared media frame — matches AgentPromptCard: rounded-xl, hairline border, muted surface. */
+const mediaFrameClassName =
+  "relative w-full overflow-hidden rounded-xl border border-border bg-muted/60 shadow-xs aspect-square";
+
+function MediaFrame({
+  children,
+  className,
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
+  return <div className={cn(mediaFrameClassName, className)}>{children}</div>;
+}
+
 function Carousel({
   mediaItems,
   title,
@@ -213,10 +234,10 @@ function Carousel({
     };
   }, [container]);
   return (
-    <div className="grid gap-5">
+    <div className="grid gap-4">
       <div
         ref={setContainer}
-        className="relative overflow-x-auto flex snap-x snap-mandatory overscroll-x-contain scrollbar-hide -mx-5 w-[calc(100%+2.5rem)]"
+        className="relative flex snap-x snap-mandatory overscroll-x-contain scrollbar-hide overflow-x-auto"
         style={{ msOverflowStyle: "none", scrollbarWidth: "none" }}
       >
         {children}
@@ -225,17 +246,30 @@ function Carousel({
           return (
             <div
               key={mediaKey(item)}
-              className="relative shrink-0 w-full snap-start snap-always overflow-hidden aspect-square"
+              className="relative w-full shrink-0 snap-start snap-always pe-0"
             >
-              {item.type === "video" ? (
-                <MediaVideo item={item} priority={priority} />
-              ) : item.type === "externalVideo" ? (
-                <MediaExternalVideo item={item} priority={priority} title={title} logoProduct={logoProduct} />
-              ) : item.type === "placeholder" ? (
-                <ProductMonogram title={title} productType={logoProduct?.productType} tags={logoProduct?.tags} handle={logoProduct?.handle} className="size-full" />
-              ) : (
-                <MediaImage item={item} title={title} idx={idx} priority={priority} />
-              )}
+              <MediaFrame>
+                {item.type === "video" ? (
+                  <MediaVideo item={item} priority={priority} />
+                ) : item.type === "externalVideo" ? (
+                  <MediaExternalVideo
+                    item={item}
+                    priority={priority}
+                    title={title}
+                    logoProduct={logoProduct}
+                  />
+                ) : item.type === "placeholder" ? (
+                  <ProductMonogram
+                    title={title}
+                    productType={logoProduct?.productType}
+                    tags={logoProduct?.tags}
+                    handle={logoProduct?.handle}
+                    className="size-full"
+                  />
+                ) : (
+                  <MediaImage item={item} title={title} idx={idx} priority={priority} />
+                )}
+              </MediaFrame>
             </div>
           );
         })}
@@ -276,19 +310,30 @@ function GridItem({
   priority: boolean;
 }) {
   return (
-    <div className="relative w-full overflow-hidden aspect-square">
+    <MediaFrame>
       {item.type === "video" ? (
         <MediaVideo item={item} priority={priority} />
       ) : item.type === "externalVideo" ? (
-        <MediaExternalVideo item={item} priority={priority} title={title} logoProduct={logoProduct} />
+        <MediaExternalVideo
+          item={item}
+          priority={priority}
+          title={title}
+          logoProduct={logoProduct}
+        />
       ) : item.type === "placeholder" ? (
-        <ProductMonogram title={title} productType={logoProduct?.productType} tags={logoProduct?.tags} handle={logoProduct?.handle} className="size-full" />
+        <ProductMonogram
+          title={title}
+          productType={logoProduct?.productType}
+          tags={logoProduct?.tags}
+          handle={logoProduct?.handle}
+          className="size-full"
+        />
       ) : (
         <LightboxTrigger image={item.image}>
           <MediaImage item={item} title={title} idx={idx} priority={priority} />
         </LightboxTrigger>
       )}
-    </div>
+    </MediaFrame>
   );
 }
 
@@ -322,8 +367,28 @@ function Grid({
     }
   }
 
+  const totalTiles = mediaItems.length + firstTileOffset;
+  // Single media item: one full-width framed card (avoids a half-empty 2-col grid).
+  if (totalTiles <= 1) {
+    return (
+      <div className="w-full">
+        {children}
+        {mediaItems.map((item, idx) => (
+          <GridItem
+            key={mediaKey(item)}
+            item={item}
+            title={title}
+            logoProduct={logoProduct}
+            idx={idx}
+            priority={!hasColorSlot && idx === 0}
+          />
+        ))}
+      </div>
+    );
+  }
+
   return (
-    <div className="grid grid-cols-2 gap-2.5">
+    <div className="grid grid-cols-2 gap-3">
       {children}
       {mediaItems.map((item, idx) => (
         <GridItem
@@ -353,20 +418,19 @@ export function ColorImageGrid({ images, title }: { images: ImageType[]; title: 
 
 export function ColorImageCarouselItems({ images, title }: { images: ImageType[]; title: string }) {
   return images.map((image, idx) => (
-    <div
-      key={image.url}
-      className="relative shrink-0 w-full snap-start snap-always overflow-hidden aspect-square"
-    >
-      <Image
-        src={image.url}
-        alt={image.altText || `${title} image ${idx + 1}`}
-        height={image.height}
-        width={image.width}
-        className="absolute inset-0 size-full object-cover"
-        sizes="100vw"
-        {...(idx === 0 ? LCP_IMAGE_PROPS : LAZY_IMAGE_PROPS)}
-        draggable={false}
-      />
+    <div key={image.url} className="relative w-full shrink-0 snap-start snap-always">
+      <MediaFrame>
+        <Image
+          src={image.url}
+          alt={image.altText || `${title} image ${idx + 1}`}
+          height={image.height}
+          width={image.width}
+          className="absolute inset-0 size-full object-contain p-4"
+          sizes="(min-width: 1024px) 40vw, 100vw"
+          {...(idx === 0 ? LCP_IMAGE_PROPS : LAZY_IMAGE_PROPS)}
+          draggable={false}
+        />
+      </MediaFrame>
     </div>
   ));
 }
@@ -401,7 +465,7 @@ export function ProductMedia({
   const mediaItems: MediaItem[] = isEmpty ? [{ type: "placeholder" }] : sharedMediaItems;
 
   const content = (
-    <div className={className}>
+    <div className={cn("lg:sticky lg:top-24", className)}>
       <div className="lg:hidden">
         <Carousel
           key={mediaItems.map(mediaKey).join(",")}
@@ -414,7 +478,12 @@ export function ProductMedia({
         </Carousel>
       </div>
       <div className="hidden lg:block">
-        <Grid mediaItems={mediaItems} title={title} logoProduct={logoProduct} hasColorSlot={hasColorSlot}>
+        <Grid
+          mediaItems={mediaItems}
+          title={title}
+          logoProduct={logoProduct}
+          hasColorSlot={hasColorSlot}
+        >
           {desktopSlot}
         </Grid>
       </div>

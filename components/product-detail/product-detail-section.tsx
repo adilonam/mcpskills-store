@@ -137,7 +137,11 @@ function ProductMediaArea({
       className="lg:col-span-5"
       desktopSlot={
         // Color image is the LCP slot; a pulsing skeleton flashes harder than an empty image canvas.
-        <Suspense fallback={<div className="aspect-square w-full" />}>
+        <Suspense
+          fallback={
+            <div className="aspect-square w-full overflow-hidden rounded-xl border border-border bg-muted/60" />
+          }
+        >
           <ResolvedColorImageGrid
             product={product}
             selectedOptionsPromise={selectedOptionsPromise}
@@ -147,7 +151,9 @@ function ProductMediaArea({
       mobileSlot={
         <Suspense
           fallback={
-            <div className="relative shrink-0 w-full snap-start snap-always overflow-hidden aspect-square" />
+            <div className="relative w-full shrink-0 snap-start snap-always">
+              <div className="aspect-square w-full overflow-hidden rounded-xl border border-border bg-muted/60" />
+            </div>
           }
         >
           <ResolvedColorImageCarousel
@@ -497,25 +503,22 @@ function BuyButtonsFallback({
 
 export function ProductDetailSkeleton() {
   return (
-    <div aria-busy="true" className="grid gap-10 lg:grid-cols-10 lg:items-start lg:gap-5">
-      <div className="lg:col-span-5">
+    <div aria-busy="true" className="grid gap-8 lg:grid-cols-12 lg:items-start lg:gap-10">
+      <div className="lg:sticky lg:top-24 lg:col-span-5">
         {/* Media blocks stay static; a pulsing skeleton in the LCP slot flashes harder than an empty image canvas. */}
-        <div className="grid gap-5 lg:hidden">
-          <div className="-mx-5 aspect-square w-[calc(100%+2.5rem)] bg-accent" />
+        <div className="grid gap-4 lg:hidden">
+          <div className="aspect-square w-full rounded-xl border border-border bg-muted/60" />
           <div aria-hidden="true" className="h-1.5" />
         </div>
-        <div className="hidden grid-cols-2 gap-2.5 lg:grid">
-          <div className="aspect-square w-full bg-accent" />
-          <div className="aspect-square w-full bg-accent" />
-          <div className="aspect-square w-full bg-accent" />
-          <div className="aspect-square w-full bg-accent" />
+        <div className="hidden w-full lg:block">
+          <div className="aspect-square w-full rounded-xl border border-border bg-muted/60" />
         </div>
       </div>
-      <div className="grid gap-10 lg:sticky lg:top-20 lg:col-span-4">
+      <div className="grid gap-6 lg:col-span-7">
         <div className="grid gap-10">
           <div>
             <Skeleton className="h-9 w-3/4" />
-            <Skeleton className="h-7 w-24" />
+            <Skeleton className="mt-2.5 h-7 w-24" />
           </div>
           <div className="grid gap-10">
             <div className="grid gap-5">
