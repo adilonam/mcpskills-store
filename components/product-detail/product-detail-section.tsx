@@ -11,6 +11,7 @@ import {
 import { BuyWithShopLogo } from "@/components/product-detail/buy-with-shop-logo";
 import { ComplementaryProducts } from "@/components/product-detail/complementary-products";
 import { GiftCardPurchaseForm } from "@/components/product-detail/gift-card-purchase-form";
+import { HowToUse, ProductLongDescription } from "@/components/product-detail/how-to-use";
 import { ProductOpenGraph } from "@/components/product-detail/open-graph";
 import {
   ProductForm,
@@ -27,13 +28,10 @@ import {
   ColorImageGrid,
   ProductMedia,
 } from "@/components/product-detail/product-media";
-import { HowToUse, ProductLongDescription } from "@/components/product-detail/how-to-use";
-import { Badge } from "@/components/ui/badge";
-import { catalogTypeOf } from "@/lib/product/catalog-type";
 import { ProductPrice } from "@/components/product-detail/product-price";
-import { isFreeAmount } from "@/lib/product/monogram";
 import { ProductSchema } from "@/components/product-detail/schema";
 import { BreadcrumbSchema } from "@/components/schema/breadcrumb-schema";
+import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -49,6 +47,8 @@ import {
   toProductFormInput,
   toStaticOptionGroups,
 } from "@/lib/product";
+import { catalogTypeOf } from "@/lib/product/catalog-type";
+import { isFreeAmount } from "@/lib/product/monogram";
 import { type SelectedOptions } from "@/lib/product/types";
 import type { ProductDetails, ProductVariant } from "@/lib/product/types";
 
@@ -76,7 +76,9 @@ export function ProductDetailSection({
               ? product.variants.length
               : product.variantsCount,
           priceRange: product.priceRange,
+          productType: product.productType,
           sku: product.defaultVariantSku,
+          tags: product.tags,
           title: product.title,
           vendor: product.vendor,
         }}
@@ -96,7 +98,10 @@ export function ProductDetailSection({
         <ProductInfoArea product={product} variantPromise={variantPromise} />
       </div>
       {isFreeAmount(product.priceRange.minVariantPrice.amount) ? (
-        <ProductLongDescription handle={product.handle} descriptionHtml={product.descriptionHtml ?? ""} />
+        <ProductLongDescription
+          handle={product.handle}
+          descriptionHtml={product.descriptionHtml ?? ""}
+        />
       ) : null}
     </>
   );
@@ -215,8 +220,10 @@ function ProductInfoArea({
               />
             ) : null}
           </div>
-          <h1 className="text-foreground text-3xl font-semibold tracking-tight sm:text-4xl">{product.title}</h1>
-          </div>
+          <h1 className="text-foreground text-3xl font-semibold tracking-tight sm:text-4xl">
+            {product.title}
+          </h1>
+        </div>
 
         {singleVariant ? (
           <ProductInfoContent
@@ -325,7 +332,11 @@ function ProductInfoContent({
         ) : null}
         {hasOptions ? <ProductFormOptions handle={product.handle} /> : null}
         {isFreeAmount(product.priceRange.minVariantPrice.amount) ? (
-          <HowToUse descriptionHtml={product.descriptionHtml} handle={product.handle} title={product.title} />
+          <HowToUse
+            descriptionHtml={product.descriptionHtml}
+            handle={product.handle}
+            title={product.title}
+          />
         ) : product.isGiftCard ? (
           <GiftCardPurchaseForm />
         ) : (
@@ -363,7 +374,11 @@ function ProductInfoFallback({
         <ProductInfoOptions options={toStaticOptionGroups(product)} hideImages />
       ) : null}
       {isFreeAmount(product.priceRange.minVariantPrice.amount) ? (
-        <HowToUse descriptionHtml={product.descriptionHtml} handle={product.handle} title={product.title} />
+        <HowToUse
+          descriptionHtml={product.descriptionHtml}
+          handle={product.handle}
+          title={product.title}
+        />
       ) : product.isGiftCard ? (
         <GiftCardPurchaseFormFallback />
       ) : (
