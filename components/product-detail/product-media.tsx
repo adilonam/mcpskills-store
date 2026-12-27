@@ -169,7 +169,7 @@ function MediaVideo({
 
 /** Shared media frame — matches AgentPromptCard: rounded-xl, hairline border, muted surface. */
 const mediaFrameClassName =
-  "relative w-full overflow-hidden rounded-xl border border-border bg-muted/40 shadow-xs aspect-square";
+  "relative w-full overflow-hidden rounded-xl border border-border bg-muted/60 shadow-xs aspect-square";
 
 function MediaFrame({
   children,
@@ -371,7 +371,7 @@ function Grid({
   // Single media item: one full-width framed card (avoids a half-empty 2-col grid).
   if (totalTiles <= 1) {
     return (
-      <div className="w-full max-w-md">
+      <div className="w-full">
         {children}
         {mediaItems.map((item, idx) => (
           <GridItem

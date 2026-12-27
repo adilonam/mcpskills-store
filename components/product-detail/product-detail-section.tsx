@@ -139,7 +139,7 @@ function ProductMediaArea({
         // Color image is the LCP slot; a pulsing skeleton flashes harder than an empty image canvas.
         <Suspense
           fallback={
-            <div className="aspect-square w-full overflow-hidden rounded-xl border border-border bg-muted/40" />
+            <div className="aspect-square w-full overflow-hidden rounded-xl border border-border bg-muted/60" />
           }
         >
           <ResolvedColorImageGrid
@@ -152,7 +152,7 @@ function ProductMediaArea({
         <Suspense
           fallback={
             <div className="relative w-full shrink-0 snap-start snap-always">
-              <div className="aspect-square w-full overflow-hidden rounded-xl border border-border bg-muted/40" />
+              <div className="aspect-square w-full overflow-hidden rounded-xl border border-border bg-muted/60" />
             </div>
           }
         >
@@ -507,11 +507,11 @@ export function ProductDetailSkeleton() {
       <div className="lg:sticky lg:top-24 lg:col-span-5">
         {/* Media blocks stay static; a pulsing skeleton in the LCP slot flashes harder than an empty image canvas. */}
         <div className="grid gap-4 lg:hidden">
-          <div className="aspect-square w-full rounded-xl border border-border bg-muted/40" />
+          <div className="aspect-square w-full rounded-xl border border-border bg-muted/60" />
           <div aria-hidden="true" className="h-1.5" />
         </div>
-        <div className="hidden w-full max-w-md lg:block">
-          <div className="aspect-square w-full rounded-xl border border-border bg-muted/40" />
+        <div className="hidden w-full lg:block">
+          <div className="aspect-square w-full rounded-xl border border-border bg-muted/60" />
         </div>
       </div>
       <div className="grid gap-6 lg:col-span-7">
