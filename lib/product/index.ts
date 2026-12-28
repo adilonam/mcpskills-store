@@ -247,12 +247,24 @@ export function buildProductUrl(
   selectedOptions: readonly SelectedOption[],
   base?: URLSearchParams,
 ): string {
+  // Shopify's placeholder option for single-variant products carries no information; keeping it
+  // produced internal links like /products/x?Title=Default+Title that Google indexed as duplicates.
+  const meaningfulOptions = selectedOptions.filter((option) => !isDefaultTitleOption(option));
   const searchParams = buildProductSelectionSearchParams({
     base,
     optionNames: base ? [...base.keys()].filter((key) => isOptionParam(key, selectedOptions)) : [],
-    selectedOptions,
+    selectedOptions: meaningfulOptions,
   });
+  for (const key of [...searchParams.keys()]) {
+    if (key.toLowerCase() === "title" && searchParams.get(key)?.toLowerCase() === "default title") {
+      searchParams.delete(key);
+    }
+  }
   return searchParams.size > 0 ? `/products/${handle}?${searchParams}` : `/products/${handle}`;
+}
+
+function isDefaultTitleOption(option: SelectedOption): boolean {
+  return option.name.toLowerCase() === "title" && option.value.toLowerCase() === "default title";
 }
 
 // Inbound URLs may carry lowercased option names; strip them case-insensitively so they don't linger next to the new selection.

@@ -31,6 +31,19 @@ const AUTH_PATHS = new Set<string>([
 
 export async function proxy(request: NextRequest): Promise<Response> {
   const pathname = request.nextUrl.pathname;
+
+  // Consolidate legacy product links that carried Shopify's placeholder option (?Title=Default+Title).
+  if (/^\/(?:md\/)?products\/[^/]+\/?$/.test(pathname)) {
+    const params = request.nextUrl.searchParams;
+    const titleKeys = [...params.keys()].filter(
+      (key) => key.toLowerCase() === "title" && params.get(key)?.toLowerCase() === "default title",
+    );
+    if (titleKeys.length > 0) {
+      const url = request.nextUrl.clone();
+      for (const key of titleKeys) url.searchParams.delete(key);
+      return NextResponse.redirect(url, 308);
+    }
+  }
   const requestContext = createCustomerRequestContext(request);
   const isAuthPath = shopConfig.auth.isEnabled && AUTH_PATHS.has(pathname);
   const customerSession =
