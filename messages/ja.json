@@ -82,7 +82,20 @@
     "backToBlog": "ブログに戻る",
     "keyTakeaways": "主なポイント",
     "relatedHeading": "関連するMCPサーバー＆スキル",
-    "browseAll": "すべて見る"
+    "browseAll": "すべて見る",
+    "metaTitle": "ブログ — MCP & AIエージェントスキルガイド",
+    "metaDescription": "Model Context Protocol（MCP）サーバー、SKILL.md Agent Skills、Cursor / Claude / Windsurf 向け AI コーディングワークフローの詳細ガイド・チュートリアル・比較。",
+    "breadcrumb": "ブログ",
+    "published": "公開",
+    "updated": "更新",
+    "faqHeading": "よくある質問",
+    "relatedSubtitle": "各リストを開くと、エージェントに貼り付けて使えるインストール用プロンプトをコピーできます。",
+    "categories": {
+      "guide": "ガイド",
+      "roundup": "まとめ",
+      "tutorial": "チュートリアル",
+      "architecture": "アーキテクチャ"
+    }
   },
   "footer": {
     "tagline": "Cursor、Claude、Windsurf向けの即貼り付けプロンプト付き、無料・オープンソースのMCPサーバー＆AIエージェントスキルディレクトリ。",

@@ -1,13 +1,6 @@
 "use client";
 
-import {
-  createContext,
-  type ReactNode,
-  useCallback,
-  useContext,
-  useEffect,
-  useState,
-} from "react";
+import { createContext, type ReactNode, useCallback, useContext, useEffect, useState } from "react";
 
 import {
   defaultLocale,
@@ -25,16 +18,16 @@ import {
 } from "@/lib/i18n/dictionaries";
 
 type DictionaryContextValue = {
-  locale: Locale;
-  dir: "ltr" | "rtl";
   dictionary: Dictionary;
+  dir: "ltr" | "rtl";
+  locale: Locale;
   setLocale: (next: Locale) => void;
 };
 
 const DictionaryContext = createContext<DictionaryContextValue>({
-  locale: defaultLocale,
-  dir: "ltr",
   dictionary: defaultDictionary,
+  dir: "ltr",
+  locale: defaultLocale,
   setLocale: () => {},
 });
 
@@ -128,9 +121,9 @@ export function DictionaryProvider({ children }: { children: ReactNode }) {
   return (
     <DictionaryContext.Provider
       value={{
-        locale,
-        dir: getLocaleDirection(locale),
         dictionary,
+        dir: getLocaleDirection(locale),
+        locale,
         setLocale,
       }}
     >

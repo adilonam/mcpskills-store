@@ -2,6 +2,7 @@ import { cn } from "cn";
 
 import { SiteLogo } from "@/components/brand/site-logo";
 import { T } from "@/components/i18n/dictionary-provider";
+import { LocaleBlogLink } from "@/components/i18n/locale-blog-link";
 import { Container } from "@/components/ui/container";
 import { Link } from "@/components/ui/link";
 import { shopConfig } from "@/lib/config";
@@ -54,12 +55,9 @@ export async function Footer() {
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/blog"
-                  className="text-sm text-muted-foreground transition-colors hover:text-foreground"
-                >
+                <LocaleBlogLink className="text-sm text-muted-foreground transition-colors hover:text-foreground">
                   <T section="nav" k="blog" />
-                </Link>
+                </LocaleBlogLink>
               </li>
               <li>
                 <Link

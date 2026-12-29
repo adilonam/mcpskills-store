@@ -82,7 +82,20 @@
     "backToBlog": "Volver al Blog",
     "keyTakeaways": "Puntos Clave",
     "relatedHeading": "Servidores MCP y Skills Relacionados",
-    "browseAll": "Ver todos"
+    "browseAll": "Ver todos",
+    "metaTitle": "Blog — Guías de MCP y Agent Skills",
+    "metaDescription": "Guías, tutoriales y comparativas sobre servidores Model Context Protocol (MCP), Agent Skills SKILL.md y flujos de trabajo de IA para Cursor, Claude y Windsurf.",
+    "breadcrumb": "Blog",
+    "published": "Publicado",
+    "updated": "Actualizado",
+    "faqHeading": "Preguntas frecuentes",
+    "relatedSubtitle": "Abre cualquier ficha para copiar su prompt de instalación listo para pegar en tu agente.",
+    "categories": {
+      "guide": "Guía",
+      "roundup": "Selección",
+      "tutorial": "Tutorial",
+      "architecture": "Arquitectura"
+    }
   },
   "footer": {
     "tagline": "Servidores Model Context Protocol (MCP) gratuitos y de código abierto, y AI Agent Skills con prompts listos para pegar en Cursor, Claude y Windsurf.",

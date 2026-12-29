@@ -1,6 +1,8 @@
 import { notFound } from "next/navigation";
 
 import { getAllBlogPosts } from "@/lib/blog/posts";
+import { locales } from "@/lib/i18n/config";
+import { languageAlternates, localePath } from "@/lib/i18n/paths";
 import { getShopPolicies } from "@/lib/policies/server";
 import { getAllSearchIndexProducts } from "@/lib/product/server";
 import { escapeXml, toAbsoluteUrl } from "@/lib/seo";
@@ -9,10 +11,27 @@ import { type ShopifySitemapType } from "@/lib/shopify/operations/sitemap/types"
 
 function urlsetWrap(body: string): string {
   return `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${body}
 </urlset>
 `;
+}
+
+function xhtmlAlternates(barePath: string): string {
+  return Object.entries(languageAlternates(barePath))
+    .map(
+      ([hreflang, path]) =>
+        `    <xhtml:link rel="alternate" hreflang="${escapeXml(hreflang)}" href="${escapeXml(toAbsoluteUrl(path))}"/>`,
+    )
+    .join("\n");
+}
+
+function localizedUrlEntry(barePath: string, lastmod?: string): string[] {
+  return locales.map((locale) => {
+    const loc = escapeXml(toAbsoluteUrl(localePath(locale, barePath)));
+    const lastmodLine = lastmod ? `\n    <lastmod>${escapeXml(lastmod)}</lastmod>` : "";
+    return `  <url>\n    <loc>${loc}</loc>${lastmodLine}\n${xhtmlAlternates(barePath)}\n  </url>`;
+  });
 }
 
 function xmlResponse(body: string): Response {
@@ -25,23 +44,22 @@ async function renderStatic(): Promise<Response> {
   const policies = await getShopPolicies().catch(() => []);
   const posts = getAllBlogPosts();
 
-  const staticPaths = [
-    "/",
-    "/collections/all",
-    "/blog",
-    ...policies.map(({ handle }) => `/policies/${handle}`),
+  const staticEntries = [
+    `  <url><loc>${escapeXml(toAbsoluteUrl("/"))}</loc></url>`,
+    `  <url><loc>${escapeXml(toAbsoluteUrl("/collections/all"))}</loc></url>`,
+    ...policies.map(
+      ({ handle }) => `  <url><loc>${escapeXml(toAbsoluteUrl(`/policies/${handle}`))}</loc></url>`,
+    ),
   ];
 
-  const staticEntries = staticPaths.map(
-    (pathname) => `  <url><loc>${escapeXml(toAbsoluteUrl(pathname))}</loc></url>`,
+  const blogIndexEntries = localizedUrlEntry("/blog");
+  const blogEntries = posts.flatMap((post) =>
+    localizedUrlEntry(`/blog/${post.slug}`, post.updatedAt),
   );
 
-  const blogEntries = posts.map(
-    (post) =>
-      `  <url>\n    <loc>${escapeXml(toAbsoluteUrl(`/blog/${post.slug}`))}</loc>\n    <lastmod>${escapeXml(post.updatedAt)}</lastmod>\n  </url>`,
+  return xmlResponse(
+    urlsetWrap([...staticEntries, ...blogIndexEntries, ...blogEntries].join("\n")),
   );
-
-  return xmlResponse(urlsetWrap([...staticEntries, ...blogEntries].join("\n")));
 }
 
 async function renderProducts(): Promise<Response> {

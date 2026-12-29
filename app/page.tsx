@@ -1,6 +1,14 @@
-import { ArrowRightIcon, BookOpenIcon, CopyCheckIcon, SparklesIcon, TerminalIcon } from "lucide-react";
+import {
+  ArrowRightIcon,
+  BookOpenIcon,
+  CopyCheckIcon,
+  SparklesIcon,
+  TerminalIcon,
+} from "lucide-react";
 import type { Metadata } from "next";
 
+import { HomeBlogCards } from "@/components/blog/home-blog-cards";
+import { HomeBlogViewAllLink } from "@/components/blog/home-blog-view-all-link";
 import { T } from "@/components/i18n/dictionary-provider";
 import { ProductsGrid } from "@/components/product/products-grid";
 import { Badge } from "@/components/ui/badge";
@@ -8,8 +16,9 @@ import { Container } from "@/components/ui/container";
 import { Link } from "@/components/ui/link";
 import { Page } from "@/components/ui/page";
 import { Sections } from "@/components/ui/sections";
-import { getAllBlogPosts } from "@/lib/blog/posts";
+import { getLocalizedPosts } from "@/lib/blog/localize";
 import { shopConfig } from "@/lib/config";
+import { defaultLocale } from "@/lib/i18n/config";
 import { buildAlternates, buildOpenGraph } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -36,8 +45,8 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default function HomePage({ searchParams }: PageProps<"/">) {
-  const recentPosts = getAllBlogPosts().slice(0, 4);
+export default async function HomePage({ searchParams }: PageProps<"/">) {
+  const recentPosts = (await getLocalizedPosts(defaultLocale)).slice(0, 2);
 
   return (
     <Page className="pt-0">
@@ -156,53 +165,10 @@ export default function HomePage({ searchParams }: PageProps<"/">) {
                   <T section="home" k="blogHeading" values={{ siteName: shopConfig.site.name }} />
                 </h2>
               </div>
-              <Link
-                href="/blog"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-              >
-                <span>
-                  <T section="home" k="viewAllArticles" />
-                </span>
-                <ArrowRightIcon className="size-4 rtl:rotate-180" aria-hidden="true" />
-              </Link>
+              <HomeBlogViewAllLink />
             </div>
 
-            <div className="grid gap-5 md:grid-cols-2">
-              {recentPosts.map((post) => (
-                <article
-                  key={post.slug}
-                  className="group relative flex flex-col justify-between rounded-xl border border-border bg-card p-5 transition-all duration-200 hover:border-zinc-400 hover:shadow-sm"
-                >
-                  <div className="space-y-3">
-                    <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-                      <Badge variant="secondary" className="rounded-md font-semibold">
-                        {post.category}
-                      </Badge>
-                      <span>{post.readingTime}</span>
-                      <span aria-hidden="true">·</span>
-                      <time dateTime={post.publishedAt}>{post.publishedAt}</time>
-                    </div>
-                    <h3 className="text-lg font-semibold tracking-tight text-foreground group-hover:underline underline-offset-4">
-                      <Link href={`/blog/${post.slug}`} className="after:absolute after:inset-0">
-                        {post.title}
-                      </Link>
-                    </h3>
-                    <p className="line-clamp-2 text-sm leading-relaxed text-muted-foreground">
-                      {post.description}
-                    </p>
-                  </div>
-                  <div className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-foreground">
-                    <span>
-                      <T section="home" k="readArticle" />
-                    </span>
-                    <ArrowRightIcon
-                      className="size-4 transition-transform group-hover:translate-x-0.5 rtl:rotate-180"
-                      aria-hidden="true"
-                    />
-                  </div>
-                </article>
-              ))}
-            </div>
+            <HomeBlogCards initialPosts={recentPosts} />
           </section>
         </Container>
       </Sections>

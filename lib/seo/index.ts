@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 
 import { shopConfig } from "@/lib/config";
+import { defaultLocale, type Locale } from "@/lib/i18n/config";
+import { languageAlternates, localeOgTags, localePath } from "@/lib/i18n/paths";
 
 import type { SearchParamsInput } from "./types";
 
@@ -53,41 +55,64 @@ export function toAbsoluteUrl(path: string): string {
 }
 
 export function buildAlternates({
+  includeLanguageAlternates = false,
+  locale = defaultLocale,
   pathname,
   searchParams,
 }: {
+  /** When true, emit hreflang alternates for every UI locale (blog & other localized surfaces). */
+  includeLanguageAlternates?: boolean;
+  locale?: Locale;
   pathname: string;
   searchParams?: SearchParamsInput;
 }): Metadata["alternates"] {
-  return { canonical: buildCanonicalPath(pathname, searchParams) };
+  const barePath = buildCanonicalPath(pathname, searchParams);
+  const canonical = localePath(locale, barePath);
+  if (!includeLanguageAlternates) {
+    return { canonical };
+  }
+
+  const relativeLanguages = languageAlternates(barePath);
+  const languages: Record<string, string> = {};
+  for (const [key, path] of Object.entries(relativeLanguages)) {
+    languages[key] = toAbsoluteUrl(path);
+  }
+
+  return {
+    canonical: toAbsoluteUrl(canonical),
+    languages,
+  };
 }
 
 export function buildOpenGraph({
-  title,
   description,
-  url,
-  type,
   images = ["/og-default.png"],
+  locale = defaultLocale,
+  title,
+  type,
+  url,
 }: {
-  title: string;
   description?: string;
-  url: string;
-  type?: "website" | "article";
   images?: Array<
     | string
     | {
+        alt?: string;
+        height?: number;
         url: string;
         width?: number;
-        height?: number;
-        alt?: string;
       }
   >;
+  locale?: Locale;
+  title: string;
+  type?: "website" | "article";
+  url: string;
 }): Metadata["openGraph"] {
   // Omit type so product pages can emit og:type=product through raw meta tags.
   return {
     ...(type ? { type } : {}),
     description,
     images,
+    locale: localeOgTags[locale],
     siteName: shopConfig.site.name,
     title,
     url,

@@ -1,0 +1,275 @@
+{
+  "fetch-mcp-server-setup-guide": {
+    "title": "Fetch MCP Server：セットアップガイドと Firecrawl / Tavily などとの比較",
+    "description": "無料の Fetch MCP サーバー (uvx mcp-server-fetch) を Cursor、Claude または VS Code にインストールする方法、フェッチできるものとフェッチできないもの、および Firecrawl、Tavily、Exa または Playwright MCP をいつ使用するか代わりに。",
+    "readingTime": "約6分",
+    "keyTakeaways": [
+      "Fetch MCP サーバーは、URL をフェッチし、そのコンテンツを Markdown として返す公式の Model Context Protocol リファレンス サーバーです。これは無料、オープンソースであり、API キーは必要ありません。MCP 構成に \"command\": \"uvx\", \"args\": [\"mcp-server-fetch\"] を追加します。",
+      "Fetch はページ JavaScript を実行せず、モデルによって開始されたリクエストについてはデフォルトで robots.txt に従い、--allow-private-ips を渡さない限りプライベート アドレスとループバック アドレスを拒否します。",
+      "ドキュメント、変更ログ、記事を読むには Fetch を使用します。大規模な検索、クロール、抽出が必要な場合は Firecrawl、Tavily、または Exa を使用し、ページに実際のブラウザが必要な場合は Playwright MCP を使用します。"
+    ],
+    "sections": [
+      {
+        "heading": "Fetch MCPサーバーとは何ですか?",
+        "paragraphs": [
+          "Fetch MCP は、modelcontextprotocol/servers リポジトリ内の公式リファレンス サーバーの 1 つです。これにより、Web ページをダウンロードして HTML を Markdown に変換する単一のフェッチ ツールが AI エージェントに提供されるため、Claude、GPT、または Gemini などのモデルは、古いトレーニング データに依存する代わりに、ライブ ドキュメント、リリース ノート、記事を読み取ることができます。",
+          "これは Python パッケージ (mcp-server-fetch) としてマシン上でローカルに実行され、stdio を介して MCP クライアントによって起動されます。アカウント、API キー、使用料は必要ありません。"
+        ]
+      },
+      {
+        "heading": "Fetch MCP サーバーをインストールするにはどうすればよいですか?",
+        "paragraphs": [
+          "uv (uvx を提供) をインストールし、サーバーをクライアントの MCP 構成ファイル (Cursor の場合は .cursor/mcp.json、Claude Desktop の場合は claude_desktop_config.json)、またはエディターの MCP 設定に追加します。クライアントをリロードし、ツールが利用可能であることを確認するために URL を取得するように依頼します。 pip install mcp-server-fetch を使用してインストールするか、公式 Docker イメージを実行することもできます。"
+        ],
+        "codeBlock": {
+          "label": "mcp.json — uvx 経由の Fetch MCP サーバー"
+        }
+      },
+      {
+        "heading": "取得ツールでは何ができるのでしょうか?",
+        "paragraphs": [
+          "サーバーは 1 つのツール、フェッチ、および対応するフェッチ プロンプトを公開します。ツールの引数は、エージェントが長いページを読み取る方法に直接マッピングされます。"
+        ],
+        "bullets": [
+          "url (必須): 取得するページ。",
+          "max_length: 返される最大文字数。デフォルトでは 5000 文字なので、長いページがコンテキスト ウィンドウに表示されなくなります。",
+          "start_index: 読み取りを継続する場所。これにより、モデルは長いドキュメントをチャンクに分けてページングできます。",
+          "raw: HTML を単純化せずに応答本文を返します。",
+          "timeout_ms: 呼び出しごとの HTTP タイムアウト (設定されていない場合、デフォルトで 30 秒)。"
+        ]
+      },
+      {
+        "heading": "制限と安全性のデフォルトは何ですか?",
+        "paragraphs": [
+          "フェッチは意図的に単純化されています。デフォルトを知っておくと、ページが空になった場合や拒否された場合の混乱を避けることができます。"
+        ],
+        "bullets": [
+          "JavaScript なし: ページの読み込み後にスクリプトによって追加されたコンテンツは表示されません。シングルページ アプリには、Playwright MCP などのブラウザ ツールを使用します。",
+          "robots.txt: ツールを通じてモデルによって行われたリクエストは、デフォルトでサイトの robots.txt に従います。許可されている場合にのみ、引数に --ignore-robots-txt を追加してください。",
+          "プライベート ネットワークのブロック: プライベート、ループバック、リンクローカル、クラウド メタデータ アドレスはデフォルトで拒否され (--allow-private-ips でこれをオフにします)、すべてのリダイレクト ホップがチェックされます。",
+          "許可リスト: --allowed-hosts は、特定のドメイン (docs.python.org など) への取得を制限します。",
+          "サイズの上限: 最大 5 MiB の応答本文が読み取られます。"
+        ]
+      },
+      {
+        "heading": "フェッチ vs Firecrawl vs Tavily vs Exa vs Playwright MCP",
+        "paragraphs": [
+          "5 つすべてが MCP Skills Store に無料でリストされていますが、解決する問題は異なります。 Fetch は 1 つの既知の URL を読み取ります。 Firecrawl (FIRECRAWL_API_KEY または自己ホスト型インスタンス) は、Web 検索、Markdown へのスクレイピング、サイト マッピング、およびクロールを追加します。 Tavily (Tavily API キー) は、調査エージェント向けに調整された検索、抽出、マップ、およびクロール ツールを提供します。 Exa は、ニューラル Web 検索とページ取得のために、https://mcp.exa.ai/mcp でホストされた MCP エンドポイントとして実行されます。 Playwright MCP は実際のブラウザを駆動するため、JavaScript を多用するページ、フォーム、クリックを処理します。",
+          "実際的なルール: 名前を付けられるドキュメントや記事を取得するには、Fetch から始めます。エージェントがサイト全体を検索またはクロールしてページを検出する必要がある場合は、Firecrawl、Tavily、または Exa を追加します。コンテンツが JavaScript の実行後またはインタラクションの後にのみ存在する場合は、Playwright MCP を追加します。ホストされているプロバイダーには独自のアカウントが必要であるため、各プロバイダーに依存する前に、各プロバイダーの価格と制限を確認してください。"
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Fetch MCP サーバーは無料ですか?",
+        "answer": "はい。 Fetch MCP は、Model Context Protocol プロジェクトによるオープンソースのリファレンス サーバーです。 uvx、pip、または Docker を使用してローカルで実行され、API キーやアカウントは必要ありません。"
+      },
+      {
+        "question": "Fetch MCP が空のページまたは部分的なページを返すのはなぜですか?",
+        "answer": "Fetch は JavaScript を実行しないため、クライアント側でレンダリングされたコンテンツは欠落しており、デフォルトで 5000 文字が返されます。 start_index を続行するか、max_length を上げるか、JavaScript を多用するサイトには Playwright MCP を使用するようエージェントに依頼してください。"
+      },
+      {
+        "question": "Fetch MCP はローカルホストまたは内部 URL にアクセスできますか?",
+        "answer": "デフォルトではありません。プライベート、ループバック、リンクローカル、クラウドのメタデータ アドレスは拒否されます。 --allow-private-ips 引数はそのガードを無効にします。これは信頼できるマシンでのみ実行してください。"
+      },
+      {
+        "question": "Fetch MCP は robots.txt を尊重しますか?",
+        "answer": "モデルがツールを通じて行うリクエストの場合は「はい」です。フェッチ プロンプトを通じてユーザーが開始したリクエストはチェックされません。 --ignore-robots-txt 引数はチェックをオフにします。"
+      }
+    ]
+  },
+  "what-is-model-context-protocol-mcp": {
+    "title": "Model Context Protocol (MCP) とは? AI エージェントの完全ガイド",
+    "description": "Model Context Protocol (MCP) が、Cursor、Claude、Windsurf などのコーディング エージェントが GitHub、ブラウザ、データベース、ローカル ツールに接続する方法を標準化する方法を学びましょう。",
+    "readingTime": "約6分",
+    "keyTakeaways": [
+      "Model Context Protocol (MCP) は、AI モデルが 1 つの統一インターフェイスを通じて外部ツール、リソース、およびプロンプトを検出して呼び出すことを可能にするオープンな JSON-RPC 標準です。",
+      "MCP はカスタム N×M グルー コードを排除します。1 つの MCP サーバーを構築すると、Cursor、Claude Code、Claude Desktop、Windsurf、VS Code で動作します。",
+      "サーバーは、stdio (npx、uvx、Docker) を介してローカルで実行されるか、OAuth を使用してストリーミング可能な HTTP を介してリモートで実行されます。"
+    ],
+    "sections": [
+      {
+        "heading": "Model Context Protocol が存在する理由",
+        "paragraphs": [
+          "MCP が登場する前は、すべての AI コーディング アシスタントは、GitHub、Postgres、ブラウザ、問題トラッカー、ローカル ファイルのオーダーメイドの統合を維持する必要がありました。ある IDE またはデスクトップ アシスタントから別の IDE またはデスクトップ アシスタントに切り替えると、カスタム ツール バインディングがすぐに壊れてしまいます。",
+          "Model Context Protocol は、LSP (Language Server Protocol) がエディタ言語サポートを解決したのと同じ方法で、その断片化を解決します。 MCP サーバーは、標準の JSON-RPC スキーマを使用して、構造化ツール、読み取り可能なリソース、およびプロンプト テンプレートを公開します。 MCP 互換クライアント (Cursor、Claude Code、Claude Desktop、Windsurf、または VS Code) は、数秒でそのサーバーに接続できます。"
+        ]
+      },
+      {
+        "heading": "MCP アーキテクチャの仕組み",
+        "paragraphs": [
+          "MCP セットアップは、ホスト (IDE または AI アプリ)、クライアント (ホスト内のプロトコル ハンドラー)、および 1 つ以上の MCP サーバー (実際の機能を公開する軽量プロセスまたはリモート HTTP エンドポイント) の 3 つの単純な部分で構成されます。"
+        ],
+        "bullets": [
+          "ツール: モデルが呼び出すことができる実行可能なアクション - GitHub プル リクエストの作成、Supabase での SQL クエリの実行、Playwright でのボタンのクリックなど。",
+          "リソース: ファイル、データベース スキーマ、ドキュメント チャンクなどの構造化された読み取り専用データ。",
+          "プロンプト: サーバーによって公開される再利用可能なパラメータ化されたプロンプト ワークフロー。"
+        ]
+      },
+      {
+        "heading": "ローカル Stdio サーバーとリモート HTTP MCP サーバーの比較",
+        "paragraphs": [
+          "ほとんどの開発者は、npx または uvx 経由でローカルに起動される stdio サーバーから始めます (Playwright MCP、Filesystem MCP、Memory MCP、Context7 など)。これらはマシン上で実行されるため、ローカル ファイル、localhost 開発サーバー、およびローカル Git リポジトリに直接アクセスできます。",
+          "ホストされた GitHub MCP サーバーや Supabase MCP サーバーなどのリモート HTTP MCP サーバーはクラウドで実行され、OAuth 経由で認証されます。ローカル バイナリを管理したり、個人用アクセス トークンを手動でローテーションしたりすることなく、mcp.json 構成に URL を貼り付けるだけです。"
+        ],
+        "codeBlock": {
+          "label": "リモート HTTP サーバーとローカル stdio サーバーを組み合わせた Exa mcp.json のサンプル"
+        }
+      },
+      {
+        "heading": "MCP サーバーをインストールする際のセキュリティのベスト プラクティス",
+        "paragraphs": [
+          "MCP サーバーは AI エージェントに実際の機能を提供するため、初日から最小権限のデフォルトを適用します。"
+        ],
+        "bullets": [
+          "ローカル パスの範囲を厳密に指定します。Filesystem MCP または Git MCP を構成するときは、特定のプロジェクト ディレクトリのみを渡します。ホーム フォルダーは決して渡さないでください。",
+          "本番データには読み取り専用モードを使用します: Supabase MCP は ?read_only=true および ?project_ref=... をサポートしているため、エージェントはスキーマを安全にデバッグできます。",
+          "公式メンテナーによる検証済みのオープンソース サーバー (GitHub、Microsoft、Upstash、Supabase、Anthropic、および参照モデルコンテキストプロトコル/サーバー リポジトリ) を優先します。"
+        ]
+      }
+    ]
+  },
+  "top-free-mcp-servers-for-cursor-claude-windsurf": {
+    "title": "Cursor、Claude、Windsurf のトップ無料 MCP サーバー (2026)",
+    "description": "フルスタック コーディング、ブラウザ QA、ライブ ドキュメント、Postgres、および永続的なエージェント メモリに最適な無料のオープンソース MCP サーバーを厳選し、実戦テストを経てまとめたものです。",
+    "readingTime": "約7分",
+    "keyTakeaways": [
+      "30 台の MCP サーバーは必要ありません。4 ～ 6 台の高信号サーバーをインストールすると、ツールの肥大化を回避しながら、日々のエンジニアリング ワークフローの 95% をカバーできます。",
+      "Context7 + Playwright MCP + GitHub MCP は、Web 開発者およびフルスタック開発者にとって最も活用度の高いコア スタックを形成します。",
+      "以下にリストされているすべてのサーバーは完全に無料でオープンソースであり、MCP Skills Store に 1 クリックでコピー可能なエージェント プロンプトを表示してインストールする準備ができています。"
+    ],
+    "sections": [
+      {
+        "heading": "1. Context7 — 時代遅れのフレームワーク ドキュメントとの戦いをやめる",
+        "paragraphs": [
+          "Web 開発用に MCP サーバーを 1 つだけインストールする場合は、それを Context7 にします。 Upstash によって構築された Context7 は、スタック内の正確なライブラリ バージョン (Next.js 16、Tailwind CSS v4、React 19、Zod v4、Prisma) を解決し、最新のバージョン正確なコード スニペットをエージェントのコンテキストに直接挿入します。幻覚を起こした非推奨の API はほぼゼロにまで減少します。"
+        ]
+      },
+      {
+        "heading": "2. Playwright MCP — 決定的なブラウザ検証",
+        "paragraphs": [
+          "Microsoft の Playwright MCP を使用すると、コーディング エージェントは、ピクセル推測による遅いスクリーンショットの代わりに、構造化されたアクセシビリティ スナップショットを通じて Chromium を推進できます。エージェントに localhost:3000 を開いてもらい、フォームをテストし、コンソール エラーを検査し、モバイル レイアウトをチェックし、Playwright E2E 仕様を自動的に作成してもらいます。"
+        ]
+      },
+      {
+        "heading": "3. GitHub MCP サーバー — タブ切り替えなしの問題、PR、およびアクション",
+        "paragraphs": [
+          "GitHub の公式 MCP サーバーは、Cursor、Claude、または Windsurf をリポジトリ、プル リクエストの差分、コード スキャン アラート、および失敗した GitHub アクション ログに直接接続します。 https://api.githubcopilot.com/mcp/ でホストされている HTTP エンドポイント経由で接続するか、Docker でローカルで実行します。"
+        ]
+      },
+      {
+        "heading": "4. Supabase MCP サーバー — スキーマ、SQL、RLS アドバイザ",
+        "paragraphs": [
+          "Postgres および Supabase によってサポートされるフルスタック アプリの場合、公式の Supabase MCP サーバーにより、エージェントはライブ テーブルを検査し、Row-Level Security ポリシーをチェックし、Edge Function ログを読み取り、安全性を確保するための組み込みの読み取り専用およびプロジェクト参照スコープを使用して、クリーン マイグレーションの下書きを行うことができます。"
+        ]
+      },
+      {
+        "heading": "5. シーケンシャル思考、メモリ、Git、フェッチ、ファイルシステム",
+        "paragraphs": [
+          "公式 Model Context Protocol リファレンス サーバーは、あらゆる開発者ワークステーションを補完します。"
+        ],
+        "bullets": [
+          "Sequential Thinking MCP: 複雑なデバッグやシステム設計のための、構造化された改訂可能な推論スクラッチパッドをエージェントに提供します。",
+          "Memory MCP: プロジェクトの規約、アーキテクチャの決定、および設定をセッション全体にわたってローカルのナレッジ グラフに保持します。",
+          "Fetch MCP: ライブ Web ページ、変更ログ、および llms.txt ファイルをクリーンな Markdown としてプルします。",
+          "Git と Filesystem MCP: 構造化されたリポジトリとファイル アクセスを必要とする Claude Desktop およびサンドボックス化されたローカル アシスタントに最適です。"
+        ]
+      }
+    ]
+  },
+  "how-to-install-and-use-ai-agent-skills": {
+    "title": "AI Agent Skills を 60 秒でインストールして使用する方法",
+    "description": "AI アシスタントが反復可能なエンジニアリング ワークフローを習得できるように、SKILL.md Agent Skills を Claude Code、Cursor、Windsurf にインストールするためのステップバイステップのチュートリアル。",
+    "readingTime": "約5分",
+    "keyTakeaways": [
+      "Agent Skill は、単に SKILL.md マニフェストとオプションのヘルパー スクリプトおよび参照ファイルを含むフォルダーです。",
+      "スキルは段階的な開示を使用します。エージェントは、一致するタスクがプレイブック全体のロードをトリガーするまで、短いスキルの説明のみを読み取ります。",
+      "スキルをリポジトリの .claude/skills/ または .agents/skills/ にドロップして、Git 経由でチーム全体で共有します。"
+    ],
+    "sections": [
+      {
+        "heading": "Agent Skill の中身は何ですか?",
+        "paragraphs": [
+          "チャット ターンごとに肥大化するモノリシック システム プロンプトとは異なり、Agent Skill はモジュール式のフォルダーです。そのルートには、YAML フロントマター (名前と説明) を含む SKILL.md ファイルがあり、その後に簡潔なステップバイステップの手順、チェックリスト、バンドルされたスクリプトやリファレンス ドキュメントへのリンクが続きます。"
+        ],
+        "codeBlock": {
+          "label": "最小限の SKILL.md フォルダー レイアウト"
+        }
+      },
+      {
+        "heading": "3つのコマンドでAnthropic Agent Skillsをインストール",
+        "paragraphs": [
+          "本番グレードのスキルを試す最も早い方法は、Anthropic のオープンソース スキル リポジトリです。クローンを作成し、必要なスキルを選択し、そのフォルダーをプロジェクトまたはグローバル スキル ディレクトリにコピーします。"
+        ],
+        "codeBlock": {
+          "label": "スキルをプロジェクトにクローンしてコピーします"
+        }
+      },
+      {
+        "heading": "またはエージェントにインストールしてもらいましょう",
+        "paragraphs": [
+          "MCP Skills Store のすべてのリストは、「エージェントに貼り付ける内容」カードで始まります。 Anthropic Agent Skills 製品ページのプロンプトをコピーし、Claude Code または Cursor に貼り付けると、エージェントがリポジトリを複製し、利用可能なスキルをリストし、選択したフォルダーを適切なディレクトリに自動的に配置します。"
+        ]
+      },
+      {
+        "heading": "独自のチームスキルを記述するためのヒント",
+        "paragraphs": [
+          "いくつかのコミュニティ スキルをインストールすると、チームの内部ランブックをスキルに変えるのは簡単です。"
+        ],
+        "bullets": [
+          "スキルをアクティブ化する必要がある正確なユーザーの意図を説明するトリガー明確な説明を YAML フロントマターに記述します。",
+          "SKILL.md は意思決定ルールと検証チェックに集中してください。長い API テーブルをreference/サブフォルダーに移動します。",
+          ".agents/skills/ を AGENTS.md と一緒にコミットして、すべてのチームメイトとクラウド コーディング エージェントがまったく同じ標準を共有できるようにします。"
+        ]
+      }
+    ]
+  },
+  "mcp-vs-agent-skills-when-to-use-each": {
+    "title": "MCP と Agent Skills: コーディング ワークフローでそれぞれを使用する場合",
+    "description": "Model Context Protocol (MCP) サーバーと SKILL.md Agent Skills の実際的な違い、および両方を組み合わせることで信頼性の高い自律エージェントがどのように解放されるかを理解します。",
+    "readingTime": "約5分",
+    "keyTakeaways": [
+      "MCP はエージェントにサービス (ライブ ツール、API、データベース、ブラウザ) を提供します。 Agent Skills は、エージェントに専門知識 (反復可能なプレイブック、品質バー、ドメイン ワークフロー) を提供します。",
+      "エージェントが認証されたライブ データまたはアクションを必要とする場合は、MCP サーバーを使用します。エージェントが構造化された方法論を必要とする場合は、Agent Skill を使用します。",
+      "最強のセットアップは両方を組み合わせたものです。 Playwright MCP + Web アプリのテスト スキル、または GitHub MCP + PR レビュー スキル。"
+    ],
+    "sections": [
+      {
+        "heading": "主な違い: 機能とプレイブック",
+        "paragraphs": [
+          "開発者はよく、Agent Skills が MCP サーバーを置き換えるか、それともその逆かを尋ねます。実際には、これらはエージェント スタックの 2 つのまったく異なる層を解決し、連携して最適に機能します。",
+          "MCP サーバーはランタイム機能レイヤーです。型指定されたツール スキーマを介して、モデルを外部システム (GitHub、Supabase、Chromium、ローカル Git、またはライブ Web ページ) に接続します。 Agent Skill (SKILL.md) は手続き型知識レイヤーです。ツールを調整する方法、避けるべき落とし穴、従うべき出力構造、および自身の作業を検証する方法をモデルに教えます。"
+        ]
+      },
+      {
+        "heading": "MCP サーバーを利用する場合",
+        "paragraphs": [
+          "エージェントがリアルタイムの状態や組み込みサンドボックス外の副作用を必要とする場合は常に、MCP サーバーを選択または構築します。"
+        ],
+        "bullets": [
+          "外部プラットフォーム (GitHub 問題、Supabase スキーマ、Slack、Shopify) の読み取りまたは書き込み。",
+          "実際のブラウザを駆動して UI インタラクションをテストし、ランタイム コンソール ログを読み取ります (Playwright MCP)。",
+          "ライブのバージョン固有のドキュメント (Context7) または Web ページ (Fetch MCP) を取得します。",
+          "チャットセッション全体で構造化された長期記憶を保持します (Memory MCP)。"
+        ]
+      },
+      {
+        "heading": "Agent Skill を取得するタイミング",
+        "paragraphs": [
+          "実行中のサーバー プロセスを維持せずに、一貫した品質、方法論、またはドメイン規則が必要な場合は、いつでも Agent Skill を選択または作成します。"
+        ],
+        "bullets": [
+          "デザイン システム、shadcn/ui コンポーネント ルール、または SEO/GEO 公開チェックリストを成文化します。",
+          "DOCX レポート、PPTX デッキ、PDF 概要などの洗練された成果物を生成します。",
+          "新しい MCP サーバーの構築やエンドツーエンドの QA パスの実行など、複数ステップのエンジニアリング ワークフローをガイドします。"
+        ]
+      },
+      {
+        "heading": "それらがどのように相互に増殖するか",
+        "paragraphs": [
+          "MCP サーバーを対応する Agent Skill とペアリングすると、優れたアシスタントが信頼できるチームメイトに変わります。例: Playwright MCP を Web アプリ テスト スキルと組み合わせて、エージェントがボタンのクリック方法を認識するだけでなく、デスクトップ/モバイル ビューポート、コンソール エラー、およびアクセシビリティ状態を体系的に検証できるようにします。 Supabase MCP を移行安全スキルと組み合わせて、スキーマに触れる前に常に RLS ポリシーを検査し、ブランチでテストするようにします。"
+        ]
+      }
+    ]
+  }
+}

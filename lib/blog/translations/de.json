@@ -1,0 +1,275 @@
+{
+  "fetch-mcp-server-setup-guide": {
+    "title": "Fetch MCP Server: Setup-Guide & Vergleich mit Firecrawl, Tavily und mehr",
+    "description": "Wie man den kostenlosen Fetch MCP-Server (uvx mcp-server-fetch) in Cursor, Claude oder VS Code installiert, was er abrufen kann und was nicht und wann man Firecrawl, Tavily, Exa oder verwendet Stattdessen Playwright MCP.",
+    "readingTime": "6 Min. Lesezeit",
+    "keyTakeaways": [
+      "Der Fetch MCP-Server ist ein offizieller Model Context Protocol-Referenzserver, der eine URL abruft und ihren Inhalt als Markdown zurückgibt. Es ist kostenlos, Open Source und benötigt keinen API-Schlüssel: Fügen Sie „command“: „uvx“, „args“: [“mcp-server-fetch“] zu Ihrer MCP-Konfiguration hinzu.",
+      "Fetch führt kein Seiten-JavaScript aus, befolgt standardmäßig robots.txt für modellinitiierte Anfragen und lehnt private Adressen und Loopback-Adressen ab, es sei denn, Sie übergeben --allow-private-ips.",
+      "Verwenden Sie Fetch zum Lesen von Dokumenten, Änderungsprotokollen und Artikeln. Verwenden Sie Firecrawl, Tavily oder Exa, wenn Sie eine Suche, Crawling oder Extraktion in großem Maßstab benötigen, und Playwright MCP, wenn eine Seite einen echten Browser benötigt."
+    ],
+    "sections": [
+      {
+        "heading": "Was ist der Fetch MCP-Server?",
+        "paragraphs": [
+          "Fetch MCP ist einer der offiziellen Referenzserver im modelcontextprotocol/servers-Repository. Es gibt einem KI-Agenten ein einziges Abruftool an die Hand, das eine Webseite herunterlädt und den HTML-Code in Markdown konvertiert, sodass Modelle wie Claude, GPT oder Gemini Live-Dokumentation, Versionshinweise und Artikel lesen können, anstatt sich auf veraltete Trainingsdaten zu verlassen.",
+          "Es läuft lokal auf Ihrem Computer als Python-Paket (mcp-server-fetch), das von Ihrem MCP-Client über stdio gestartet wird. Es gibt kein Konto, keinen API-Schlüssel und keine Nutzungsgebühr."
+        ]
+      },
+      {
+        "heading": "Wie installiere ich den Fetch MCP-Server?",
+        "paragraphs": [
+          "Installieren Sie uv (das uvx bereitstellt) und fügen Sie dann den Server zur MCP-Konfigurationsdatei Ihres Clients hinzu: .cursor/mcp.json für Cursor, claude_desktop_config.json für Claude Desktop oder die MCP-Einstellungen Ihres Editors. Laden Sie den Client neu und bitten Sie ihn, eine URL abzurufen, um zu bestätigen, dass das Tool verfügbar ist. Sie können es auch mit pip install mcp-server-fetch installieren oder das offizielle Docker-Image ausführen."
+        ],
+        "codeBlock": {
+          "label": "mcp.json – Fetch MCP-Server über uvx"
+        }
+      },
+      {
+        "heading": "Was kann das Abruftool?",
+        "paragraphs": [
+          "Der Server stellt ein Tool, fetch, und eine entsprechende Abrufaufforderung bereit. Die Tool-Argumente wirken sich direkt darauf aus, wie Agenten lange Seiten lesen:"
+        ],
+        "bullets": [
+          "URL (erforderlich): die abzurufende Seite.",
+          "max_length: Maximal zurückgegebene Zeichen, standardmäßig 5000, damit lange Seiten das Kontextfenster nicht überfluten.",
+          "start_index: Wo soll mit dem Lesen fortgefahren werden, wodurch das Modell ein langes Dokument in Abschnitten durchblättern kann.",
+          "raw: Gibt den Antworttext ohne HTML-Vereinfachung zurück.",
+          "timeout_ms: HTTP-Timeout pro Aufruf (standardmäßig 30 Sekunden, sofern nicht konfiguriert)."
+        ]
+      },
+      {
+        "heading": "Welche Grenzwerte und Sicherheitsvorgaben gibt es?",
+        "paragraphs": [
+          "Fetch ist bewusst einfach gehalten. Wenn Sie die Standardeinstellungen kennen, vermeiden Sie Verwirrung, wenn eine Seite leer zurückkommt oder abgelehnt wird:"
+        ],
+        "bullets": [
+          "Kein JavaScript: Inhalte, die ein Skript nach dem Laden der Seite hinzufügt, sind nicht sichtbar. Verwenden Sie ein Browser-Tool wie Playwright MCP für Single-Page-Apps.",
+          "robots.txt: Anfragen, die das Modell über das Tool stellt, befolgen standardmäßig die robots.txt-Datei der Website. Fügen Sie --ignore-robots-txt nur dann zu den Argumenten hinzu, wenn Sie dazu berechtigt sind.",
+          "Private Netzwerke blockiert: Private, Loopback-, Link-Local- und Cloud-Metadatenadressen werden standardmäßig abgelehnt (--allow-private-ips schaltet dies aus) und jeder Weiterleitungs-Hop wird überprüft.",
+          "Zulassungslisten: --allowed-hosts beschränkt den Abruf auf bestimmte Domänen, zum Beispiel docs.python.org.",
+          "Größenbeschränkung: Es werden höchstens 5 MiB eines Antworttextes gelesen."
+        ]
+      },
+      {
+        "heading": "Fetch gegen Firecrawl gegen Tavily gegen Exa gegen Playwright MCP",
+        "paragraphs": [
+          "Alle fünf sind auf MCP Skills Store kostenlos aufgeführt, lösen aber unterschiedliche Probleme. Fetch liest eine bekannte URL. Firecrawl (FIRECRAWL_API_KEY oder eine selbstgehostete Instanz) fügt Websuche, Scraping zu Markdown, Site-Mapping und Crawling hinzu. Tavily (Tavily API-Schlüssel) bietet Such-, Extrahierungs-, Kartierungs- und Crawl-Tools, die auf Forschungsagenten abgestimmt sind. Exa wird als gehosteter MCP-Endpunkt bei https://mcp.exa.ai/mcp für die neuronale Websuche und den Seitenabruf ausgeführt. Playwright MCP steuert einen echten Browser und verarbeitet daher JavaScript-lastige Seiten, Formulare und Klicks.",
+          "Eine praktische Regel: Beginnen Sie mit Fetch für Dokumentationen und Artikel, die Sie benennen können. Fügen Sie Firecrawl, Tavily oder Exa hinzu, wenn der Agent Seiten durch Durchsuchen oder Crawlen einer gesamten Website entdecken muss; Fügen Sie Playwright MCP hinzu, wenn der Inhalt nur nach der Ausführung von JavaScript oder hinter Interaktionen vorhanden ist. Gehostete Anbieter benötigen eigene Konten. Überprüfen Sie daher die Preise und Beschränkungen jedes Anbieters, bevor Sie sich auf ihn verlassen."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Ist der Fetch MCP-Server kostenlos?",
+        "answer": "Ja. Fetch MCP ist ein Open-Source-Referenzserver aus dem Model Context Protocol-Projekt. Es läuft lokal mit uvx, pip oder Docker und benötigt keinen API-Schlüssel oder Konto."
+      },
+      {
+        "question": "Warum gibt Fetch MCP eine leere oder unvollständige Seite zurück?",
+        "answer": "Fetch führt kein JavaScript aus, sodass clientseitig gerenderter Inhalt fehlt und standardmäßig 5000 Zeichen zurückgegeben werden. Bitten Sie den Agenten, mit start_index fortzufahren, max_length zu erhöhen oder Playwright MCP für JavaScript-lastige Websites zu verwenden."
+      },
+      {
+        "question": "Kann Fetch MCP auf Localhost oder interne URLs zugreifen?",
+        "answer": "Nicht standardmäßig. Es lehnt private, Loopback-, Link-Local- und Cloud-Metadatenadressen ab. Das Argument --allow-private-ips deaktiviert diesen Schutz, was Sie nur auf einem vertrauenswürdigen Computer tun sollten."
+      },
+      {
+        "question": "Respektiert Fetch MCP robots.txt?",
+        "answer": "Ja für Anfragen, die das Modell über das Tool stellt. Vom Benutzer initiierte Anforderungen über die Abrufaufforderung werden nicht geprüft. Das Argument --ignore-robots-txt schaltet die Prüfung aus."
+      }
+    ]
+  },
+  "what-is-model-context-protocol-mcp": {
+    "title": "Was ist Model Context Protocol (MCP)? Vollständiger Leitfaden für KI-Agenten",
+    "description": "Erfahren Sie, wie Model Context Protocol (MCP) standardisiert, wie Codierungsagenten wie Cursor, Claude und Windsurf eine Verbindung zu GitHub, Browsern, Datenbanken und lokalen Tools herstellen.",
+    "readingTime": "6 Min. Lesezeit",
+    "keyTakeaways": [
+      "Model Context Protocol (MCP) ist ein offener JSON-RPC-Standard, der es KI-Modellen ermöglicht, externe Tools, Ressourcen und Eingabeaufforderungen über eine einheitliche Schnittstelle zu erkennen und aufzurufen.",
+      "MCP eliminiert benutzerdefinierten N×M-Glue-Code: Erstellen Sie einen MCP-Server und er funktioniert auf Cursor, Claude Code, Claude Desktop, Windsurf und VS Code.",
+      "Server laufen entweder lokal über stdio (npx, uvx, Docker) oder remote über Streamable HTTP mit OAuth."
+    ],
+    "sections": [
+      {
+        "heading": "Warum Model Context Protocol existiert",
+        "paragraphs": [
+          "Vor MCP musste jeder KI-Codierungsassistent maßgeschneiderte Integrationen für GitHub, Postgres, Browser, Issue-Tracker und lokale Dateien pflegen. Wenn Sie von einer IDE oder einem Desktop-Assistenten zu einer anderen wechselten, gingen Ihre benutzerdefinierten Tool-Bindungen sofort kaputt.",
+          "Model Context Protocol löst diese Fragmentierung auf die gleiche Weise, wie LSP (Language Server Protocol) die Editor-Sprachunterstützung gelöst hat. Ein MCP-Server stellt strukturierte Tools, lesbare Ressourcen und Eingabeaufforderungsvorlagen mithilfe eines Standardschemas JSON-RPC bereit. Jeder MCP-kompatible Client – ​​Cursor, Claude Code, Claude Desktop, Windsurf oder VS Code – kann in Sekundenschnelle eine Verbindung zu diesem Server herstellen."
+        ]
+      },
+      {
+        "heading": "So funktioniert die MCP-Architektur",
+        "paragraphs": [
+          "Ein MCP-Setup besteht aus drei einfachen Teilen: dem Host (Ihrer IDE- oder KI-App), dem Client (dem Protokollhandler im Host) und einem oder mehreren MCP-Servern (leichtgewichtige Prozesse oder Remote-HTTP-Endpunkte, die echte Funktionen bereitstellen)."
+        ],
+        "bullets": [
+          "Tools: ausführbare Aktionen, die das Modell aufrufen kann – z. B. das Erstellen einer GitHub-Pull-Anfrage, das Ausführen einer SQL-Abfrage in Supabase oder das Klicken auf eine Schaltfläche in Playwright.",
+          "Ressourcen: strukturierte schreibgeschützte Daten wie Dateien, Datenbankschemata oder Dokumentationsblöcke.",
+          "Eingabeaufforderungen: wiederverwendbare, parametrisierte Eingabeaufforderungsworkflows, die vom Server bereitgestellt werden."
+        ]
+      },
+      {
+        "heading": "Lokaler Standard vs. Remote-HTTP-MCP-Server",
+        "paragraphs": [
+          "Die meisten Entwickler beginnen mit stdio-Servern, die lokal über npx oder uvx gestartet werden – zum Beispiel Playwright MCP, Filesystem MCP, Memory MCP und Context7. Da sie auf Ihrem Computer ausgeführt werden, haben sie direkten Zugriff auf lokale Dateien, Localhost-Entwicklungsserver und lokale Git-Repositorys.",
+          "Remote-HTTP-MCP-Server – wie der gehostete GitHub MCP-Server und der Supabase MCP-Server – werden in der Cloud ausgeführt und über OAuth authentifiziert. Sie fügen einfach eine URL in Ihre mcp.json-Konfiguration ein, ohne lokale Binärdateien zu verwalten oder persönliche Zugriffstoken manuell zu rotieren."
+        ],
+        "codeBlock": {
+          "label": "Example mcp.json kombiniert Remote-HTTP und lokale stdio-Server"
+        }
+      },
+      {
+        "heading": "Best Practices für die Sicherheit bei der Installation von MCP-Servern",
+        "paragraphs": [
+          "Da MCP-Server KI-Agenten echte Fähigkeiten verleihen, wenden Sie vom ersten Tag an die Standardeinstellungen mit den geringsten Rechten an:"
+        ],
+        "bullets": [
+          "Beschränken Sie lokale Pfade streng: Übergeben Sie beim Konfigurieren von Filesystem MCP oder Git MCP nur das spezifische Projektverzeichnis – niemals Ihren Home-Ordner.",
+          "Verwenden Sie schreibgeschützte Modi für Produktionsdaten: Supabase MCP unterstützt ?read_only=true und ?project_ref=..., sodass Agenten Schemata sicher debuggen können.",
+          "Bevorzugen Sie verifizierte Open-Source-Server von offiziellen Betreuern (GitHub, Microsoft, Upstash, Supabase, Anthropic und das Referenz-Repository modelcontextprotocol/servers)."
+        ]
+      }
+    ]
+  },
+  "top-free-mcp-servers-for-cursor-claude-windsurf": {
+    "title": "Die besten kostenlosen MCP-Server für Cursor, Claude und Windsurf (2026)",
+    "description": "Eine kuratierte, kampferprobte Zusammenfassung der besten kostenlosen Open-Source-MCP-Server für Full-Stack-Codierung, Browser-QA, Live-Dokumente, Postgres und persistenten Agentenspeicher.",
+    "readingTime": "7 Min. Lesezeit",
+    "keyTakeaways": [
+      "Sie benötigen keine 30 MCP-Server – die Installation von 4 bis 6 Hochsignalservern vermeidet ein Aufblähen der Tools und deckt gleichzeitig 95 % der täglichen Engineering-Arbeitsabläufe ab.",
+      "Context7 + Playwright MCP + GitHub MCP bilden den Core-Stack mit der höchsten Hebelwirkung für Web- und Full-Stack-Entwickler.",
+      "Jeder unten aufgeführte Server ist 100 % kostenlos, Open Source und kann mit einer kopierbaren Agent-Eingabeaufforderung mit einem Klick auf MCP Skills Store installiert werden."
+    ],
+    "sections": [
+      {
+        "heading": "1. Context7 – Hören Sie auf, gegen veraltete Framework-Dokumente zu kämpfen",
+        "paragraphs": [
+          "Wenn Sie nur einen MCP-Server für die Webentwicklung installieren, machen Sie ihn zu Context7. Gebaut von Upstash, Context7 löst die genaue Bibliotheksversion in Ihrem Stack auf – Next.js 16, Tailwind CSS v4, React 19, Zod v4, Prisma – und fügt frische, versiongenaue Codefragmente direkt in Ihren ein Kontext des Agenten. Halluzinierte veraltete APIs sinken fast auf Null."
+        ]
+      },
+      {
+        "heading": "2. Playwright MCP – Deterministische Browserüberprüfung",
+        "paragraphs": [
+          "Mit Playwright MCP von Microsoft kann Ihr Codierungsagent Chromium über strukturierte Barrierefreiheits-Snapshots statt langsamer Screenshots steuern, die Pixel erraten. Lassen Sie Ihren Agenten localhost:3000 öffnen, Formulare testen, Konsolenfehler überprüfen, mobile Layouts überprüfen und Playwright E2E-Spezifikationen automatisch schreiben."
+        ]
+      },
+      {
+        "heading": "3. GitHub MCP Server – Probleme, PRs und Aktionen ohne Tab-Wechsel",
+        "paragraphs": [
+          "Der offizielle MCP-Server von GitHub verbindet Cursor, Claude oder Windsurf direkt mit Ihren Repositorys, Pull-Request-Diffs, Code-Scan-Warnungen und fehlgeschlagenen GitHub-Aktionsprotokollen. Stellen Sie eine Verbindung über den gehosteten HTTP-Endpunkt unter https://api.githubcopilot.com/mcp/ her oder führen Sie ihn lokal mit Docker aus."
+        ]
+      },
+      {
+        "heading": "4. Supabase MCP Server – Schema-, SQL- und RLS-Berater",
+        "paragraphs": [
+          "Für Full-Stack-Apps, die von Postgres und Supabase unterstützt werden, ermöglicht der offizielle Supabase MCP-Server Agenten, Live-Tabellen zu prüfen, Row-Level Security-Richtlinien zu überprüfen, Edge Function-Protokolle zu lesen und saubere Migrationen zu entwerfen – mit integriertem schreibgeschützten und projektbezogenen Scoping für die Sicherheit."
+        ]
+      },
+      {
+        "heading": "5. Sequentielles Denken, Speicher, Git, Fetch und Dateisystem",
+        "paragraphs": [
+          "Die offiziellen Model Context Protocol-Referenzserver runden jede Entwickler-Workstation ab:"
+        ],
+        "bullets": [
+          "Sequential Thinking MCP: Gibt Ihrem Agenten einen strukturierten, überarbeitbaren Notizblock für komplexe Debugging- und Systemdesigns.",
+          "Memory MCP: Behält Projektkonventionen, Architekturentscheidungen und Präferenzen sitzungsübergreifend in einem lokalen Wissensgraphen bei.",
+          "Fetch MCP: Ruft Live-Webseiten, Änderungsprotokolle und llms.txt-Dateien als sauberen Markdown ab.",
+          "Git & Filesystem MCP: Ideal für Claude Desktop und lokale Sandbox-Assistenten, die einen strukturierten Repository- und Dateizugriff benötigen."
+        ]
+      }
+    ]
+  },
+  "how-to-install-and-use-ai-agent-skills": {
+    "title": "So installieren und verwenden Sie AI Agent Skills in 60 Sekunden",
+    "description": "Schritt-für-Schritt-Anleitung zur Installation von SKILL.md Agent Skills in Claude Code, Cursor und Windsurf, damit Ihr KI-Assistent wiederholbare technische Arbeitsabläufe beherrscht.",
+    "readingTime": "5 Min. Lesezeit",
+    "keyTakeaways": [
+      "Ein Agent Skill ist einfach ein Ordner, der ein SKILL.md-Manifest sowie optionale Hilfsskripte und Referenzdateien enthält.",
+      "Fertigkeiten nutzen progressive Offenlegung: Agenten lesen nur die kurze Fertigkeitsbeschreibung, bis eine passende Aufgabe das Laden des vollständigen Playbooks auslöst.",
+      "Legen Sie Fertigkeiten in .claude/skills/ oder .agents/skills/ in Ihrem Repo ab, um sie über Git mit Ihrem gesamten Team zu teilen."
+    ],
+    "sections": [
+      {
+        "heading": "Was ist in einem Agent Skill enthalten?",
+        "paragraphs": [
+          "Im Gegensatz zu einer monolithischen Systemaufforderung, die jede einzelne Chat-Runde aufbläht, ist ein Agent Skill ein modularer Ordner. Im Stammverzeichnis befindet sich eine SKILL.md-Datei mit YAML-Vorsatz (Name und Beschreibung), gefolgt von prägnanten Schritt-für-Schritt-Anleitungen, Checklisten und Links zu allen gebündelten Skripten oder Referenzdokumenten."
+        ],
+        "codeBlock": {
+          "label": "Minimales SKILL.md-Ordnerlayout"
+        }
+      },
+      {
+        "heading": "Installieren Sie Anthropic Agent Skills in 3 Befehlen",
+        "paragraphs": [
+          "Der schnellste Weg, Fertigkeiten auf Produktionsniveau auszuprobieren, ist das Open-Source-Skills-Repository von Anthropic. Klonen Sie es, wählen Sie die benötigten Fertigkeiten aus und kopieren Sie deren Ordner in Ihr Projekt oder globales Fertigkeitenverzeichnis:"
+        ],
+        "codeBlock": {
+          "label": "Klonen und kopieren Sie einen Skill in Ihr Projekt"
+        }
+      },
+      {
+        "heading": "Oder lassen Sie es von Ihrem Agenten für Sie installieren",
+        "paragraphs": [
+          "Jeder Eintrag auf MCP Skills Store wird mit der Karte „Was Sie in Ihren Agenten einfügen sollen“ geöffnet. Kopieren Sie die Eingabeaufforderung auf der Produktseite Anthropic Agent Skills, fügen Sie sie in Claude Code oder Cursor ein, und Ihr Agent klont das Repository, listet die verfügbaren Fähigkeiten auf und platziert die ausgewählten Ordner automatisch im richtigen Verzeichnis."
+        ]
+      },
+      {
+        "heading": "Tipps zum Schreiben Ihrer eigenen Teamfähigkeiten",
+        "paragraphs": [
+          "Sobald Sie ein paar Community-Fähigkeiten installiert haben, ist es ganz einfach, die internen Runbooks Ihres Teams in Fertigkeiten umzuwandeln:"
+        ],
+        "bullets": [
+          "Schreiben Sie eine auslöserklare Beschreibung im YAML-Frontmatter, in der die genauen Benutzerabsichten erläutert werden, die den Skill aktivieren sollen.",
+          "Konzentrieren Sie sich SKILL.md auf Entscheidungsregeln und Verifizierungsprüfungen; Verschieben Sie lange API-Tabellen in einen Referenz-/Unterordner.",
+          "Setzen Sie .agents/skills/ neben AGENTS.md ein, damit alle Teamkollegen und Cloud-Coding-Agenten genau die gleichen Standards haben."
+        ]
+      }
+    ]
+  },
+  "mcp-vs-agent-skills-when-to-use-each": {
+    "title": "MCP vs. Agent Skills: Wann Sie beide in Ihrem Codierungsworkflow verwenden sollten",
+    "description": "Verstehen Sie den praktischen Unterschied zwischen Model Context Protocol (MCP)-Servern und SKILL.md Agent Skills – und wie die Kombination beider zuverlässige autonome Agenten freischaltet.",
+    "readingTime": "5 Min. Lesezeit",
+    "keyTakeaways": [
+      "MCP gibt Ihrem Agenten die Hände (Live-Tools, APIs, Datenbanken, Browser); Agent Skills Geben Sie Ihrem Agenten Fachwissen (wiederholbare Playbooks, Qualitätsbalken und Domänen-Workflows).",
+      "Verwenden Sie einen MCP-Server, wenn der Agent authentifizierte Live-Daten oder Aktionen benötigt; Verwenden Sie ein Agent Skill, wenn der Agent eine strukturierte Methodik benötigt.",
+      "Die stärksten Setups kombinieren beides: z.B. Playwright MCP + eine Fähigkeit zum Testen von Webanwendungen oder GitHub MCP + eine Fähigkeit zur PR-Überprüfung."
+    ],
+    "sections": [
+      {
+        "heading": "Der Kernunterschied: Fähigkeiten vs. Playbooks",
+        "paragraphs": [
+          "Entwickler fragen oft, ob Agent Skills MCP-Server ersetzen oder umgekehrt. In der Praxis lösen sie zwei völlig unterschiedliche Schichten des Agentenstapels und arbeiten am besten zusammen.",
+          "Ein MCP-Server ist eine Laufzeitfähigkeitsschicht: Er verbindet das Modell über typisierte Toolschemata mit externen Systemen – GitHub, Supabase, Chromium, lokalem Git oder Live-Webseiten. Ein Agent Skill (SKILL.md) ist eine prozedurale Wissensschicht: Sie lehrt das Modell, wie Werkzeuge orchestriert werden, welche Fallstricke vermieden werden müssen, welche Ausgabestruktur zu befolgen ist und wie die eigene Arbeit überprüft werden kann."
+        ]
+      },
+      {
+        "heading": "Wann Sie nach einem MCP-Server greifen sollten",
+        "paragraphs": [
+          "Wählen oder erstellen Sie einen MCP-Server, wann immer Ihr Agent Echtzeitstatus oder Nebenwirkungen außerhalb seiner integrierten Sandbox benötigt:"
+        ],
+        "bullets": [
+          "Lesen oder Schreiben externer Plattformen (GitHub-Probleme, Supabase-Schemata, Slack, Shopify).",
+          "Fahren eines echten Browsers zum Testen von UI-Interaktionen und zum Lesen von Laufzeitkonsolenprotokollen (Playwright MCP).",
+          "Live-Versionsspezifische Dokumentation (Context7) oder Webseiten (Fetch MCP) abrufen.",
+          "Anhaltendes strukturiertes Langzeitgedächtnis über Chat-Sitzungen hinweg (Memory MCP)."
+        ]
+      },
+      {
+        "heading": "Wann Sie zu einem Agent Skill greifen sollten",
+        "paragraphs": [
+          "Wählen oder schreiben Sie ein Agent Skill, wann immer Sie eine konsistente Qualität, Methodik oder Domänenkonventionen wünschen, ohne einen laufenden Serverprozess aufrechtzuerhalten:"
+        ],
+        "bullets": [
+          "Kodierung Ihres Designsystems, der Shadcn/UI-Komponentenregeln oder SEO/GEO-Veröffentlichungschecklisten.",
+          "Generieren ausgefeilter Ergebnisse wie DOCX-Berichte, PPTX-Decks oder PDF-Zusammenfassungen.",
+          "Anleitung für mehrstufige Engineering-Workflows wie den Aufbau eines neuen MCP-Servers oder die Durchführung eines End-to-End-QA-Durchgangs."
+        ]
+      },
+      {
+        "heading": "Wie sie sich gegenseitig vermehren",
+        "paragraphs": [
+          "Die Kombination eines MCP-Servers mit einem passenden Agent Skill macht aus einem guten Assistenten einen zuverlässigen Teamkollegen. Beispiel: Koppeln Sie Playwright MCP mit einem Webapp-Testing-Skill, damit der Agent nicht nur weiß, wie er auf Schaltflächen klickt, sondern auch Desktop-/Mobil-Ansichtsfenster, Konsolenfehler und Barrierefreiheitsstatus systematisch überprüft. Koppeln Sie Supabase MCP mit einem Migrationssicherheits-Skill, damit er immer RLS-Richtlinien und Tests in einem Zweig überprüft, bevor er Schemata berührt."
+        ]
+      }
+    ]
+  }
+}

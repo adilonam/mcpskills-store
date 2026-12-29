@@ -6,18 +6,18 @@ export type Dictionary = typeof en;
 export const defaultDictionary: Dictionary = en;
 
 const dictionaryLoaders: Record<Locale, () => Promise<{ default: unknown }>> = {
+  ar: () => import("@/messages/ar.json"),
+  de: () => import("@/messages/de.json"),
   en: () => import("@/messages/en.json"),
   es: () => import("@/messages/es.json"),
-  de: () => import("@/messages/de.json"),
-  ja: () => import("@/messages/ja.json"),
   fr: () => import("@/messages/fr.json"),
+  hi: () => import("@/messages/hi.json"),
+  it: () => import("@/messages/it.json"),
+  ja: () => import("@/messages/ja.json"),
+  nl: () => import("@/messages/nl.json"),
   pt: () => import("@/messages/pt.json"),
   ru: () => import("@/messages/ru.json"),
-  it: () => import("@/messages/it.json"),
   zh: () => import("@/messages/zh.json"),
-  nl: () => import("@/messages/nl.json"),
-  ar: () => import("@/messages/ar.json"),
-  hi: () => import("@/messages/hi.json"),
 };
 
 function deepMerge<T>(base: T, override: unknown): T {
@@ -63,10 +63,7 @@ export async function getDictionary(locale: Locale): Promise<Dictionary> {
   }
 }
 
-export function interpolate(
-  template: string,
-  values?: Record<string, string | number>,
-): string {
+export function interpolate(template: string, values?: Record<string, string | number>): string {
   if (!values) return template;
   return template.replace(/\{(\w+)\}/g, (_, key: string) =>
     key in values ? String(values[key]) : `{${key}}`,

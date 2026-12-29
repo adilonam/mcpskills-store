@@ -82,7 +82,20 @@
     "backToBlog": "ब्लॉग पर वापस जाएं",
     "keyTakeaways": "मुख्य बिंदु",
     "relatedHeading": "संबंधित MCP सर्वर और स्किल्स",
-    "browseAll": "सभी देखें"
+    "browseAll": "सभी देखें",
+    "metaTitle": "ब्लॉग — MCP और AI Agent Skills गाइड",
+    "metaDescription": "Model Context Protocol (MCP) सर्वर, SKILL.md Agent Skills, और Cursor, Claude व Windsurf के लिए AI कोडिंग वर्कफ़्लो पर गहन गाइड, ट्यूटोरियल और तुलनाएँ।",
+    "breadcrumb": "ब्लॉग",
+    "published": "प्रकाशित",
+    "updated": "अपडेटेड",
+    "faqHeading": "अक्सर पूछे जाने वाले प्रश्न",
+    "relatedSubtitle": "किसी भी लिस्टिंग को खोलकर अपने एजेंट में चिपकाने योग्य इंस्टॉल प्रॉम्प्ट कॉपी करें।",
+    "categories": {
+      "guide": "गाइड",
+      "roundup": "राउंडअप",
+      "tutorial": "ट्यूटोरियल",
+      "architecture": "आर्किटेक्चर"
+    }
   },
   "footer": {
     "tagline": "Cursor, Claude और Windsurf के लिए तैयार सेटअप प्रॉम्प्ट के साथ मुफ़्त, ओपन-सोर्स MCP सर्वर और AI Agent Skills।",

@@ -82,7 +82,20 @@
     "backToBlog": "العودة إلى المدونة",
     "keyTakeaways": "أبرز النقاط",
     "relatedHeading": "خوادم MCP ومهارات ذات صلة",
-    "browseAll": "تصفح الكل"
+    "browseAll": "تصفح الكل",
+    "metaTitle": "المدونة — أدلة MCP وAgent Skills",
+    "metaDescription": "أدلة ودروس ومقارنات معمّقة حول خوادم Model Context Protocol (MCP) وAgent Skills بصيغة SKILL.md وسير عمل البرمجة بالذكاء الاصطناعي لـ Cursor وClaude وWindsurf.",
+    "breadcrumb": "المدونة",
+    "published": "نُشر",
+    "updated": "حُدّث",
+    "faqHeading": "الأسئلة الشائعة",
+    "relatedSubtitle": "افتح أي منتج لنسخ موجه التثبيت الجاهز للصقه في وكيلك.",
+    "categories": {
+      "guide": "دليل",
+      "roundup": "مختارات",
+      "tutorial": "درس",
+      "architecture": "هندسة"
+    }
   },
   "footer": {
     "tagline": "خوادم Model Context Protocol (MCP) ومهارات وكلاء الذكاء الاصطناعي مجانية ومفتوحة المصدر مع أوامر إعداد جاهزة لـ Cursor وClaude وWindsurf.",

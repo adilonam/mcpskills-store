@@ -23,18 +23,18 @@ export const LOCALE_STORAGE_KEY = "mcpskills_locale";
 export const LOCALE_COOKIE_NAME = "mcpskills_locale";
 
 export const localeNames: Record<Locale, string> = {
+  ar: "العربية",
+  de: "Deutsch",
   en: "English",
   es: "Español",
-  de: "Deutsch",
-  ja: "日本語",
   fr: "Français",
+  hi: "हिन्दी",
+  it: "Italiano",
+  ja: "日本語",
+  nl: "Nederlands",
   pt: "Português",
   ru: "Русский",
-  it: "Italiano",
   zh: "中文",
-  nl: "Nederlands",
-  ar: "العربية",
-  hi: "हिन्दी",
 };
 
 export function isLocale(value: string): value is Locale {

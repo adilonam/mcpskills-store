@@ -82,7 +82,20 @@
     "backToBlog": "Назад в блог",
     "keyTakeaways": "Главные выводы",
     "relatedHeading": "Похожие MCP-серверы и Skills",
-    "browseAll": "Смотреть все"
+    "browseAll": "Смотреть все",
+    "metaTitle": "Блог — гайды по MCP и Agent Skills",
+    "metaDescription": "Подробные гайды, туториалы и сравнения серверов Model Context Protocol (MCP), Agent Skills SKILL.md и AI-воркфлоу для Cursor, Claude и Windsurf.",
+    "breadcrumb": "Блог",
+    "published": "Опубликовано",
+    "updated": "Обновлено",
+    "faqHeading": "Частые вопросы",
+    "relatedSubtitle": "Откройте любую карточку, чтобы скопировать готовый prompt установки для вашего агента.",
+    "categories": {
+      "guide": "Гайд",
+      "roundup": "Обзор",
+      "tutorial": "Туториал",
+      "architecture": "Архитектура"
+    }
   },
   "footer": {
     "tagline": "Бесплатные open-source серверы Model Context Protocol (MCP) и AI Agent Skills с готовыми промптами установки для Cursor, Claude и Windsurf.",

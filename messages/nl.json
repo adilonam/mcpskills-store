@@ -82,7 +82,20 @@
     "backToBlog": "Terug naar Blog",
     "keyTakeaways": "Belangrijkste Punten",
     "relatedHeading": "Gerelateerde MCP-servers & Skills",
-    "browseAll": "Alles bekijken"
+    "browseAll": "Alles bekijken",
+    "metaTitle": "Blog — MCP- & AI Agent Skills-gidsen",
+    "metaDescription": "Diepgaande gidsen, tutorials en vergelijkingen over Model Context Protocol (MCP)-servers, SKILL.md Agent Skills en AI-codingworkflows voor Cursor, Claude en Windsurf.",
+    "breadcrumb": "Blog",
+    "published": "Gepubliceerd",
+    "updated": "Bijgewerkt",
+    "faqHeading": "Veelgestelde vragen",
+    "relatedSubtitle": "Open een listing om de kant-en-klare installatieprompt voor je agent te kopiëren.",
+    "categories": {
+      "guide": "Gids",
+      "roundup": "Overzicht",
+      "tutorial": "Tutorial",
+      "architecture": "Architectuur"
+    }
   },
   "footer": {
     "tagline": "Gratis open-source Model Context Protocol (MCP)-servers en AI Agent Skills met kant-en-klare prompts voor Cursor, Claude en Windsurf.",

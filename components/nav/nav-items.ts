@@ -16,21 +16,22 @@ export const NAV_ENTRIES: NavEntry[] = [
 
 export function isNavEntryActive(id: NavKey, pathname: string, type: string | null): boolean {
   const filter = (type ?? "").trim().toLowerCase();
+  const barePath = pathname.replace(/^\/(es|de|ja|fr|pt|ru|it|zh|nl|ar|hi)(?=\/|$)/, "") || "/";
   switch (id) {
     case "home":
-      return pathname === "/" && filter !== "mcp" && filter !== "skills";
+      return barePath === "/" && filter !== "mcp" && filter !== "skills";
     case "mcpServers":
-      return pathname === "/" && filter === "mcp";
+      return barePath === "/" && filter === "mcp";
     case "agentSkills":
-      return pathname === "/" && filter === "skills";
+      return barePath === "/" && filter === "skills";
     case "store":
-      return pathname === "/collections" || pathname.startsWith("/collections/");
+      return barePath === "/collections" || barePath.startsWith("/collections/");
     case "blog":
       return (
-        pathname === "/blog" ||
-        pathname.startsWith("/blog/") ||
-        pathname === "/blogs" ||
-        pathname.startsWith("/blogs/")
+        barePath === "/blog" ||
+        barePath.startsWith("/blog/") ||
+        barePath === "/blogs" ||
+        barePath.startsWith("/blogs/")
       );
     default:
       return false;

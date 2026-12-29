@@ -13,8 +13,16 @@
       }
     },
     {
-      "files": ["agent/tools/**", "components/ui/**"],
+      "files": [
+        "agent/tools/**",
+        "components/ui/**",
+        "lib/blog/posts.ts",
+        "lib/blog/translations/**",
+        "lib/shopify/transforms/**",
+        "scripts/**"
+      ],
       "rules": {
+        "no-underscore-dangle": "off",
         "sort-keys": "off"
       }
     },

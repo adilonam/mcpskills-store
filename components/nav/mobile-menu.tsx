@@ -7,6 +7,7 @@ import { useState } from "react";
 
 import { useDictionary } from "@/components/i18n/dictionary-provider";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { localePath } from "@/lib/i18n/paths";
 
 import { MenuLink } from "./menu-link";
 import { isNavEntryActive, NAV_ENTRIES } from "./nav-items";
@@ -50,7 +51,7 @@ export function MobileMenuFallback() {
 }
 
 function MobileMenuList({ onLinkClick }: { onLinkClick: () => void }) {
-  const { dictionary } = useDictionary();
+  const { dictionary, locale } = useDictionary();
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const type = searchParams.get("type");
@@ -59,10 +60,11 @@ function MobileMenuList({ onLinkClick }: { onLinkClick: () => void }) {
     <ul className="flex flex-col gap-1">
       {NAV_ENTRIES.map((entry) => {
         const active = isNavEntryActive(entry.id, pathname, type);
+        const url = entry.id === "blog" ? localePath(locale, "/blog") : entry.url;
         return (
           <li key={entry.id}>
             <MenuLink
-              url={entry.url}
+              url={url}
               onClick={onLinkClick}
               aria-current={active ? "page" : undefined}
               className={cn(

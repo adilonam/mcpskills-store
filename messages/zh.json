@@ -82,7 +82,20 @@
     "backToBlog": "返回博客",
     "keyTakeaways": "核心要点",
     "relatedHeading": "相关 MCP 服务器与技能",
-    "browseAll": "浏览全部"
+    "browseAll": "浏览全部",
+    "metaTitle": "博客 — MCP 与 AI Agent Skills 指南",
+    "metaDescription": "关于 Model Context Protocol（MCP）服务器、SKILL.md Agent Skills，以及面向 Cursor、Claude、Windsurf 的 AI 编程工作流的深度指南、教程与对比。",
+    "breadcrumb": "博客",
+    "published": "发布于",
+    "updated": "更新于",
+    "faqHeading": "常见问题",
+    "relatedSubtitle": "打开任意产品页，即可复制可粘贴到智能体的安装提示词。",
+    "categories": {
+      "guide": "指南",
+      "roundup": "精选",
+      "tutorial": "教程",
+      "architecture": "架构"
+    }
   },
   "footer": {
     "tagline": "免费、开源的 Model Context Protocol (MCP) 服务器与 AI Agent Skills，内置可直接粘贴到 Cursor、Claude 和 Windsurf 的配置提示词。",

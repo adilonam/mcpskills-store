@@ -1,0 +1,269 @@
+{
+  "fetch-mcp-server-setup-guide": {
+    "title": "Fetch MCP Server：安装指南及与 Firecrawl、Tavily 等的对比",
+    "description": "如何在 Cursor、Claude 或 VS Code 安装免费的 Fetch MCP 服务器 (uvx mcp-server-fetch)，它可以和不能获取什么，以及何时使用 Firecrawl、Tavily、Exa 或 Playwright MCP相反。",
+    "readingTime": "阅读约 6 分钟",
+    "keyTakeaways": [
+      "Fetch MCP 服务器是官方的 Model Context Protocol 参考服务器，它获取 URL 并将其内容作为 Markdown 返回。它是免费、开源的，不需要 API 密钥：将 \"command\": \"uvx\", \"args\": [\"mcp-server-fetch\"] 添加到您的 MCP 配置中。",
+      "Fetch 不运行页面 JavaScript，默认情况下遵循 robots.txt 进行模型发起的请求，并且拒绝私有地址和环回地址，除非您传递 --allow-private-ips。",
+      "使用 Fetch 阅读文档、变更日志和文章；当您需要大规模搜索、爬行或提取时，请使用Firecrawl、Tavily或Exa，当页面需要真正的浏览器时，请使用Playwright MCP。"
+    ],
+    "sections": [
+      {
+        "heading": "什么是Fetch MCP服务器？",
+        "paragraphs": [
+          "Fetch MCP 是 modelcontextprotocol/servers 存储库中的官方参考服务器之一。它为 AI 代理提供了一个单一的获取工具，可以下载网页并将 HTML 转换为 Markdown，因此Claude、GPT 或 Gemini 等模型可以读取实时文档、发行说明和文章，而不必依赖过时的训练数据。",
+          "它作为 Python 包 (mcp-server-fetch) 在您的计算机上本地运行，由 MCP 客户端通过 stdio 启动。没有账户，没有 API 密钥，也没有使用费。"
+        ]
+      },
+      {
+        "heading": "如何安装Fetch MCP服务器？",
+        "paragraphs": [
+          "安装 uv（提供 uvx），然后将服务器添加到客户端的 MCP 配置文件：Cursor 为 .cursor/mcp.json，Claude Desktop 为 claude_desktop_config.json，或者编辑器的 MCP 设置。重新加载客户端并要求其获取 URL 以确认该工具可用。您还可以使用 pip install mcp-server-fetch 安装它或运行官方 Docker 映像。"
+        ],
+        "codeBlock": {
+          "label": "mcp.json — 通过 uvx Fetch MCP 服务器"
+        }
+      },
+      {
+        "heading": "抓取工具能做什么？",
+        "paragraphs": [
+          "服务器公开一种工具，即 fetch 和匹配的 fetch 提示。工具参数直接映射到代理如何读取长页面："
+        ],
+        "bullets": [
+          "url（必填）：要获取的页面。",
+          "max_length：返回的最大字符数，默认为 5000，因此长页面不会淹没上下文窗口。",
+          "start_index：从哪里继续阅读，它允许模型分页浏览长文档。",
+          "raw：返回不经过 HTML 简化的响应正文。",
+          "timeout_ms：每次调用 HTTP 超时（除非配置，否则默认为 30 秒）。"
+        ]
+      },
+      {
+        "heading": "限制和安全默认值是什么？",
+        "paragraphs": ["获取是故意简单的。了解其默认值可以避免页面返回为空或被拒绝时出现混乱："],
+        "bullets": [
+          "无 JavaScript：页面加载后脚本添加的内容不可见。对于单页应用程序，请使用Playwright MCP等浏览器工具。",
+          "robots.txt：模型通过工具发出的请求默认遵循站点的robots.txt；仅当允许时才将 --ignore-robots-txt 添加到参数中。",
+          "私有网络被阻止：默认情况下拒绝私有、环回、链路本地和云元数据地址（--allow-private-ips关闭此功能），并且检查每个重定向跃点。",
+          "允许列表：--allowed-hosts 限制获取特定域，例如 docs.python.org。",
+          "大小上限：最多读取 5 MiB 的响应正文。"
+        ]
+      },
+      {
+        "heading": "获取 vs Firecrawl vs Tavily vs Exa vs Playwright MCP",
+        "paragraphs": [
+          "这五个都在MCP Skills Store上免费列出，但它们解决了不同的问题。 Fetch 读取一个已知的 URL。 Firecrawl（FIRECRAWL_API_KEY 或自托管实例）添加了 Web 搜索、抓取到 Markdown、站点映射和爬行。 Tavily（Tavily API 密钥）提供针对研究代理进行调整的搜索、提取、地图和爬行工具。 Exa 作为托管 MCP 端点在 https://mcp.exa.ai/mcp 运行，用于神经网络搜索和页面获取。 Playwright MCP 驱动真正的浏览器，因此它可以处理大量 JavaScript 页面、表单和点击。",
+          "实用规则：从 Fetch 开始获取您可以命名的文档和文章；当代理必须通过搜索或抓取整个站点来发现页面时，添加Firecrawl、Tavily或Exa；当内容仅在 JavaScript 运行后或交互后才存在时，添加 Playwright MCP。托管提供商需要自己的帐户，因此在依赖它们之前请检查每个提供商的定价和限制。"
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Fetch MCP服务器是免费的吗？",
+        "answer": "是的。 Fetch MCP 是Model Context Protocol 项目的开源参考服务器。它使用 uvx、pip 或 Docker 在本地运行，不需要 API 密钥或帐户。"
+      },
+      {
+        "question": "为什么Fetch MCP返回空页面或部分页面？",
+        "answer": "Fetch 不执行 JavaScript，因此客户端渲染的内容丢失，并且默认返回 5000 个字符。要求代理继续使用 start_index，提高 max_length，或对 JavaScript 较多的站点使用 Playwright MCP。"
+      },
+      {
+        "question": "Fetch MCP 可以访问本地主机或内部 URL 吗？",
+        "answer": "默认情况下不是。它拒绝私有、环回、本地链接和云元数据地址。 --allow-private-ips 参数禁用该防护，您应该只在受信任的计算机上执行此操作。"
+      },
+      {
+        "question": "Fetch MCP 尊重 robots.txt 吗？",
+        "answer": "对于模型通过该工具提出的请求，是的。不检查用户通过获取提示发起的请求。 --ignore-robots-txt 参数关闭检查。"
+      }
+    ]
+  },
+  "what-is-model-context-protocol-mcp": {
+    "title": "什么是Model Context Protocol（MCP）？ AI 代理完整指南",
+    "description": "了解 Model Context Protocol (MCP) 如何标准化Cursor、Claude 和 Windsurf 等编码代理连接到 GitHub、浏览器、数据库和本地工具的方式。",
+    "readingTime": "阅读约 6 分钟",
+    "keyTakeaways": [
+      "Model Context Protocol（MCP）是一种开放的JSON-RPC标准，让AI模型通过一个统一的接口发现和调用外部工具、资源和提示。",
+      "MCP 消除了自定义 N×M 粘合代码：构建一台 MCP 服务器，它可以跨 Cursor、Claude Code、Claude Desktop、Windsurf 和 VS Code 工作。",
+      "服务器可以通过 stdio（npx、uvx、Docker）本地运行，也可以使用 OAuth 通过 Streamable HTTP 远程运行。"
+    ],
+    "sections": [
+      {
+        "heading": "为什么Model Context Protocol存在",
+        "paragraphs": [
+          "在 MCP 之前，每个 AI 编码助手都必须维护GitHub、Postgres、浏览器、问题跟踪器和本地文件的定制集成。如果您从一种 IDE 或桌面助手切换到另一种，您的自定义工具绑定会立即中断。",
+          "Model Context Protocol 解决碎片问题的方式与 LSP（语言服务器协议）解决编辑器语言支持的方式相同。 MCP 服务器使用标准 JSON-RPC 模式公开结构化工具、可读资源和提示模板。任何与 MCP 兼容的客户端（Cursor、Claude Code、Claude Desktop、Windsurf 或 VS Code）都可以在几秒钟内连接到该服务器。"
+        ]
+      },
+      {
+        "heading": "MCP 架构的工作原理",
+        "paragraphs": [
+          "MCP 设置由三个简单部分组成：主机（您的 IDE 或 AI 应用程序）、客户端（主机内的协议处理程序）和一个或多个 MCP 服务器（公开实际功能的轻量级进程或远程 HTTP 端点）。"
+        ],
+        "bullets": [
+          "工具：模型可以调用的可执行操作，例如创建 GitHub 拉取请求、在 Supabase 中运行 SQL 查询，或单击 Playwright 中的按钮。",
+          "资源：结构化只读数据，例如文件、数据库模式或文档块。",
+          "提示：服务器公开的可重用、参数化的提示工作流程。"
+        ]
+      },
+      {
+        "heading": "本地 Stdio 与远程 HTTP MCP 服务器",
+        "paragraphs": [
+          "大多数开发人员从通过 npx 或 uvx 在本地启动的 stdio 服务器开始，例如 Playwright MCP、Filesystem MCP、Memory MCP 和 Context7。因为它们在您的计算机上运行，​​所以它们可以直接访问本地文件、本地主机开发服务器和本地 Git 存储库。",
+          "远程 HTTP MCP 服务器（例如托管的 GitHub MCP 服务器和 Supabase MCP 服务器）在云中运行并通过 OAuth 进行身份验证。您只需将 URL 粘贴到 mcp.json 配置中，无需管理本地二进制文件或手动轮换个人访问令牌。"
+        ],
+        "codeBlock": {
+          "label": "Example mcp.json 结合远程 HTTP 和本地 stdio 服务器"
+        }
+      },
+      {
+        "heading": "安装 MCP 服务器时的安全最佳实践",
+        "paragraphs": [
+          "由于 MCP 服务器为 AI 代理提供了真正的功能，因此从第一天起就应用最低权限默认值："
+        ],
+        "bullets": [
+          "严格限制本地路径范围：配置 Filesystem MCP 或 Git MCP 时，仅传递特定的项目目录，而不是您的主文件夹。",
+          "对生产数据使用只读模式：Supabase MCP 支持 ?read_only=true 和 ?project_ref=...，以便代理可以安全地调试模式。",
+          "首选来自官方维护者的经过验证的开源服务器（GitHub、Microsoft、Upstash、Supabase、Anthropic以及参考模型contextprotocol/servers存储库）。"
+        ]
+      }
+    ]
+  },
+  "top-free-mcp-servers-for-cursor-claude-windsurf": {
+    "title": "Cursor、Claude 和 Windsurf 的顶级免费 MCP 服务器 (2026)",
+    "description": "精心策划、经过实战考验的最佳免费开源 MCP 服务器的综述，用于全栈编码、浏览器 QA、实时文档、Postgres 和持久代理内存。",
+    "readingTime": "阅读约 7 分钟",
+    "keyTakeaways": [
+      "您不需要 30 台 MCP 服务器 - 安装 4 到 6 台高信号服务器可以避免工具膨胀，同时覆盖 95% 的日常工程工作流程。",
+      "Context7 + Playwright MCP + GitHub MCP 构成了 Web 和全栈开发人员的最高杠杆核心堆栈。",
+      "下面列出的每台服务器都是 100% 免费、开源的，并且可以通过 MCP Skills Store 上的一键复制代理提示进行安装。"
+    ],
+    "sections": [
+      {
+        "heading": "1. Context7 — 停止与过时的框架文档作斗争",
+        "paragraphs": [
+          "如果您只安装一台 MCP 服务器用于 Web 开发，请将其设为Context7。由 Upstash 构建，Context7 解析堆栈中的确切库版本 — Next.js 16、Tailwind CSS v4、React 19、Zod v4、Prisma — 并将新的、版本准确的代码片段直接注入到代理的上下文中。幻觉中已弃用的 API 几乎降至零。"
+        ]
+      },
+      {
+        "heading": "2. Playwright MCP — 确定性浏览器验证",
+        "paragraphs": [
+          "Microsoft 的 Playwright MCP 让您的编码代理通过结构化可访问性快照而不是缓慢的像素猜测屏幕截图来驱动 Chromium。让您的代理打开 localhost:3000、测试表单、检查控制台错误、检查移动布局并自动编写 Playwright E2E 规范。"
+        ]
+      },
+      {
+        "heading": "3. GitHub MCP 服务器 — 无需选项卡切换的问题、PR 和操作",
+        "paragraphs": [
+          "GitHub 的官方 MCP 服务器将 Cursor、Claude 或 Windsurf 直接连接到您的存储库、拉取请求差异、代码扫描警报以及失败的 GitHub 操作日志。通过 https://api.githubcopilot.com/mcp/ 处的托管 HTTP 端点连接或使用 Docker 在本地运行。"
+        ]
+      },
+      {
+        "heading": "4. Supabase MCP 服务器 — 架构、SQL 和 RLS 顾问",
+        "paragraphs": [
+          "对于由 Postgres 和 Supabase 支持的全栈应用程序，官方 Supabase MCP 服务器允许代理检查实时表、检查 Row-Level Security 策略、读取 Edge Function 日志并起草干净的迁移 — 使用内置只读和项目引用范围来确保安全。"
+        ]
+      },
+      {
+        "heading": "5. 顺序思维、内存、Git、Fetch 和文件系统",
+        "paragraphs": ["官方 Model Context Protocol 参考服务器完善了任何开发人员工作站："],
+        "bullets": [
+          "Sequential Thinking MCP：为您的代理提供结构化、可修改的推理便笺本，用于复杂的调试和系统设计。",
+          "Memory MCP：跨会话在本地知识图中保留项目约定、架构决策和偏好。",
+          "Fetch MCP：将实时网页、变更日志和 llms.txt 文件提取为干净的 Markdown。",
+          "Git 和 Filesystem MCP：非常适合需要结构化存储库和文件访问的 Claude Desktop 和沙盒本地助手。"
+        ]
+      }
+    ]
+  },
+  "how-to-install-and-use-ai-agent-skills": {
+    "title": "如何在 60 秒内安装并使用 AI Agent Skills",
+    "description": "有关在 Claude Code、Cursor 和 Windsurf 中安装 SKILL.md Agent Skills 的分步教程，以便您的 AI 助手掌握可重复的工程工作流程。",
+    "readingTime": "阅读约 5 分钟",
+    "keyTakeaways": [
+      "Agent Skill 只是一个包含 SKILL.md 清单以及可选帮助程序脚本和参考文件的文件夹。",
+      "技能使用渐进式披露：代理仅读取简短的技能描述，直到匹配的任务触发加载完整的剧本。",
+      "将技能放入存储库中的 .claude/skills/ 或 .agents/skills/ 中，以便通过 Git 在整个团队中共享它们。"
+    ],
+    "sections": [
+      {
+        "heading": "Agent Skill里面有什么？",
+        "paragraphs": [
+          "与每次聊天都会膨胀的整体系统提示不同，Agent Skill是一个模块化文件夹。其根目录下有一个 SKILL.md 文件，其中包含 YAML frontmatter（名称和描述），后面是简洁的分步说明、清单以及指向任何捆绑脚本或参考文档的链接。"
+        ],
+        "codeBlock": {
+          "label": "最小 SKILL.md 文件夹布局"
+        }
+      },
+      {
+        "heading": "用 3 个命令安装 Anthropic Agent Skills",
+        "paragraphs": [
+          "尝试生产级技能的最快方法是Anthropic的开源技能存储库。克隆它，选择您需要的技能，并将其文件夹复制到您的项目或全局技能目录中："
+        ],
+        "codeBlock": {
+          "label": "将技能克隆并复制到您的项目中"
+        }
+      },
+      {
+        "heading": "或者让您的代理为您安装",
+        "paragraphs": [
+          "MCP Skills Store 上的每个列表都会以“粘贴到代理的内容”卡打开。复制AnthropicAgent Skills产品页面上的提示，将其粘贴到Claude Code或Cursor，您的代理将克隆存储库，列出可用的技能，并将所选文件夹自动放置在正确的目录中。"
+        ]
+      },
+      {
+        "heading": "编写自己的团队技能的技巧",
+        "paragraphs": ["一旦您安装了一些社区技能，将团队的内部操作手册转变为技能就很简单："],
+        "bullets": [
+          "在 YAML frontmatter 中编写清晰的触发描述，解释应激活该技能的确切用户意图。",
+          "让SKILL.md专注于决策规则和验证检查；将长 API 表移至引用/子文件夹中。",
+          "与 AGENTS.md 一起提交 .agents/skills/ ，以便每个队友和云编码代理共享完全相同的标准。"
+        ]
+      }
+    ]
+  },
+  "mcp-vs-agent-skills-when-to-use-each": {
+    "title": "MCP 与 Agent Skills：何时在编码工作流程中使用它们",
+    "description": "了解 Model Context Protocol (MCP) 服务器和 SKILL.md Agent Skills 之间的实际差异，以及如何将两者结合起来解锁可靠的自治代理。",
+    "readingTime": "阅读约 5 分钟",
+    "keyTakeaways": [
+      "MCP 为您的代理提供帮助（实时工具、API、数据库、浏览器）； Agent Skills 为您的代理提供专业知识（可重复的剧本、质量栏和域工作流程）。",
+      "当代理需要经过身份验证的实时数据或操作时，使用 MCP 服务器；当代理需要结构化方法时，使用Agent Skill。",
+      "最强大的设置结合了两者：例如Playwright MCP + 网络应用程序测试技能，或 GitHub MCP + PR 审核技能。"
+    ],
+    "sections": [
+      {
+        "heading": "核心区别：能力与剧本",
+        "paragraphs": [
+          "开发人员经常询问Agent Skills是否替换MCP服务器，反之亦然。在实践中，它们解决了代理堆栈的两个完全不同的层并且可以最好地协同工作。",
+          "MCP 服务器是一个运行时功能层：它通过类型化工具模式将模型连接到外部系统 - GitHub、Supabase、Chromium、本地 Git 或实时网页。 Agent Skill (SKILL.md) 是一个程序知识层：它教导模型如何编排工具、要避免哪些陷阱、要遵循什么输出结构以及如何验证自己的工作。"
+        ]
+      },
+      {
+        "heading": "何时访问 MCP 服务器",
+        "paragraphs": [
+          "每当您的代理需要内置沙箱之外的实时状态或副作用时，请选择或构建 MCP 服务器："
+        ],
+        "bullets": [
+          "读取或写入外部平台（GitHub问题、Supabase架构、Slack、Shopify）。",
+          "驱动真实的浏览器来测试 UI 交互并读取运行时控制台日志 (Playwright MCP)。",
+          "获取实时的、特定于版本的文档 (Context7) 或网页 (Fetch MCP)。",
+          "在聊天会话中保留结构化长期记忆 (Memory MCP)。"
+        ]
+      },
+      {
+        "heading": "何时达到 Agent Skill",
+        "paragraphs": [
+          "每当您需要一致的质量、方法或域约定而不维护正在运行的服务器进程时，请选择或编写Agent Skill："
+        ],
+        "bullets": [
+          "编写您的设计系统、shadcn/ui 组件规则或 SEO/GEO 发布清单。",
+          "生成精美的交付成果，例如 DOCX 报告、PPTX 演示文稿或 PDF 摘要。",
+          "指导多步骤工程工作流程，例如构建新的 MCP 服务器或运行端到端 QA 通行证。"
+        ]
+      },
+      {
+        "heading": "它们如何相乘",
+        "paragraphs": [
+          "将 MCP 服务器与匹配的 Agent Skill 配对，可以将一个好助手变成一个可靠的队友。例如：将 Playwright MCP 与 web 应用程序测试技能配对，这样代理不仅知道如何单击按钮，而且还系统地验证桌面/移动视口、控制台错误和可访问性状态。将 Supabase MCP 与迁移安全技能配对，以便它始终在接触架构之前检查分支上的 RLS 策略和测试。"
+        ]
+      }
+    ]
+  }
+}

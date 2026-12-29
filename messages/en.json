@@ -78,11 +78,24 @@
     "eyebrow": "Guides & Engineering Playbooks",
     "heading": "MCP & Agent Skills Blog",
     "subtitle": "Practical architecture guides, setup tutorials, and tool roundups for developers building with Model Context Protocol (MCP) and Agent Skills.",
+    "metaTitle": "Blog — MCP & AI Agent Skills Guides",
+    "metaDescription": "In-depth guides, tutorials, and comparisons on Model Context Protocol (MCP) servers, SKILL.md Agent Skills, and AI coding workflows for Cursor, Claude, and Windsurf.",
+    "breadcrumb": "Blog",
     "readArticle": "Read article",
     "backToBlog": "Back to Blog",
     "keyTakeaways": "Key Takeaways",
+    "published": "Published",
+    "updated": "Updated",
+    "faqHeading": "Frequently Asked Questions",
     "relatedHeading": "Related MCP Servers & Skills",
-    "browseAll": "Browse all"
+    "relatedSubtitle": "Open any listing to copy its ready-to-paste agent installation prompt.",
+    "browseAll": "Browse all",
+    "categories": {
+      "guide": "Guide",
+      "roundup": "Roundup",
+      "tutorial": "Tutorial",
+      "architecture": "Architecture"
+    }
   },
   "footer": {
     "tagline": "Free, open-source Model Context Protocol (MCP) servers and AI Agent Skills with ready-to-paste setup prompts for Cursor, Claude, and Windsurf.",

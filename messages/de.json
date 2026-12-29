@@ -82,7 +82,20 @@
     "backToBlog": "Zurück zum Blog",
     "keyTakeaways": "Wichtigste Erkenntnisse",
     "relatedHeading": "Ähnliche MCP-Server & Skills",
-    "browseAll": "Alle durchsuchen"
+    "browseAll": "Alle durchsuchen",
+    "metaTitle": "Blog — MCP- & AI-Agent-Skills-Leitfäden",
+    "metaDescription": "Ausführliche Leitfäden, Tutorials und Vergleiche zu Model Context Protocol (MCP)-Servern, SKILL.md Agent Skills und KI-Coding-Workflows für Cursor, Claude und Windsurf.",
+    "breadcrumb": "Blog",
+    "published": "Veröffentlicht",
+    "updated": "Aktualisiert",
+    "faqHeading": "Häufig gestellte Fragen",
+    "relatedSubtitle": "Öffne einen Eintrag, um den fertigen Installations-Prompt für deinen Agenten zu kopieren.",
+    "categories": {
+      "guide": "Leitfaden",
+      "roundup": "Überblick",
+      "tutorial": "Tutorial",
+      "architecture": "Architektur"
+    }
   },
   "footer": {
     "tagline": "Kostenlose Open-Source-Server für das Model Context Protocol (MCP) und AI Agent Skills mit fertigen Setup-Prompts für Cursor, Claude und Windsurf.",

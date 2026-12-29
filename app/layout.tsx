@@ -44,7 +44,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         {shopConfig.botid.isEnabled && <BotIdClient protect={botIdProtectedRoutes} />}
         <CartStandardActionsScript />
-        <link rel="alternate" type="application/rss+xml" title="MCP Skills Store Blog" href="/rss.xml" />
+        <link
+          rel="alternate"
+          type="application/rss+xml"
+          title="MCP Skills Store Blog"
+          href="/rss.xml"
+        />
         <GoogleTags />
       </head>
       <body
@@ -81,13 +86,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 
 export const generateMetadata = async (): Promise<Metadata> => {
   return {
-    description: shopConfig.site.description,
-    generator: shopConfig.site.name,
     alternates: {
       types: {
         "application/rss+xml": "/rss.xml",
       },
     },
+    description: shopConfig.site.description,
+    generator: shopConfig.site.name,
     metadataBase: new URL(shopConfig.site.url),
     openGraph: {
       images: [{ height: 628, url: "/og-default.png", width: 1200 }],
