@@ -1,6 +1,5 @@
 import { ArrowLeftIcon, ArrowUpRightIcon, CheckCircle2Icon } from "lucide-react";
 
-import { T } from "@/components/i18n/dictionary-provider";
 import { FreeBadge } from "@/components/product/free-badge";
 import { BreadcrumbSchema } from "@/components/schema/breadcrumb-schema";
 import { Badge } from "@/components/ui/badge";
@@ -9,9 +8,9 @@ import { Link } from "@/components/ui/link";
 import { Page } from "@/components/ui/page";
 import type { BlogPost } from "@/lib/blog/posts";
 import { shopConfig } from "@/lib/config";
-import type { Locale } from "@/lib/i18n/config";
+import { getLocaleDirection, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
-import { localePath } from "@/lib/i18n/paths";
+import { localeHtmlLang, localePath } from "@/lib/i18n/paths";
 import { catalogTypeOf } from "@/lib/product/catalog-type";
 import { shopifyDescriptionExcerpt } from "@/lib/product/parse-shopify-description";
 import { getAllSearchIndexProducts } from "@/lib/product/server";
@@ -90,7 +89,7 @@ export async function LocalizedBlogArticle({ post, locale }: { post: BlogPost; l
         ]}
       />
 
-      <article>
+      <article lang={localeHtmlLang[locale]} dir={getLocaleDirection(locale)}>
         <header className="border-b border-border bg-muted/30">
           <Container className="py-10 sm:py-14">
             <div className="mx-auto max-w-3xl space-y-4">
@@ -99,9 +98,7 @@ export async function LocalizedBlogArticle({ post, locale }: { post: BlogPost; l
                 className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
               >
                 <ArrowLeftIcon className="size-4 rtl:rotate-180" aria-hidden="true" />
-                <span>
-                  <T section="blog" k="backToBlog" />
-                </span>
+                <span>{dictionary.blog.backToBlog}</span>
               </Link>
 
               <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
@@ -140,7 +137,7 @@ export async function LocalizedBlogArticle({ post, locale }: { post: BlogPost; l
           <div className="mx-auto max-w-3xl space-y-10">
             <aside className="rounded-xl border border-border bg-muted/40 p-5 sm:p-6">
               <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                <T section="blog" k="keyTakeaways" />
+                {dictionary.blog.keyTakeaways}
               </h2>
               <ul className="mt-3 space-y-2.5">
                 {post.keyTakeaways.map((point) => (
@@ -207,7 +204,7 @@ export async function LocalizedBlogArticle({ post, locale }: { post: BlogPost; l
             {post.faqs && post.faqs.length > 0 ? (
               <section className="space-y-5 border-t border-border pt-10">
                 <h2 className="text-2xl font-semibold tracking-tight text-foreground">
-                  <T section="blog" k="faqHeading" />
+                  {dictionary.blog.faqHeading}
                 </h2>
                 <div className="space-y-4">
                   {post.faqs.map((faq) => (
@@ -224,10 +221,10 @@ export async function LocalizedBlogArticle({ post, locale }: { post: BlogPost; l
               <section className="space-y-5 border-t border-border pt-10">
                 <div>
                   <h2 className="text-xl font-semibold tracking-tight text-foreground">
-                    <T section="blog" k="relatedHeading" />
+                    {dictionary.blog.relatedHeading}
                   </h2>
                   <p className="mt-1 text-sm text-muted-foreground">
-                    <T section="blog" k="relatedSubtitle" />
+                    {dictionary.blog.relatedSubtitle}
                   </p>
                 </div>
 
@@ -245,10 +242,9 @@ export async function LocalizedBlogArticle({ post, locale }: { post: BlogPost; l
                               variant="secondary"
                               className="rounded-md text-[11px] font-semibold"
                             >
-                              <T
-                                section="catalog"
-                                k={catalogTypeOf(item) === "skills" ? "skills" : "mcp"}
-                              />
+                              {catalogTypeOf(item) === "skills"
+                                ? dictionary.catalog.skills
+                                : dictionary.catalog.mcp}
                             </Badge>
                             <FreeBadge />
                           </div>

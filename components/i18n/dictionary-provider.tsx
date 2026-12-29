@@ -16,6 +16,7 @@ import {
   getDictionary,
   interpolate,
 } from "@/lib/i18n/dictionaries";
+import { localeHtmlLang } from "@/lib/i18n/paths";
 
 type DictionaryContextValue = {
   dictionary: Dictionary;
@@ -82,9 +83,17 @@ function persistLocale(locale: Locale) {
   }
 }
 
-export function DictionaryProvider({ children }: { children: ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>(defaultLocale);
-  const [dictionary, setDictionary] = useState<Dictionary>(defaultDictionary);
+export function DictionaryProvider({
+  children,
+  initialDictionary = defaultDictionary,
+  initialLocale = defaultLocale,
+}: {
+  children: ReactNode;
+  initialDictionary?: Dictionary;
+  initialLocale?: Locale;
+}) {
+  const [locale, setLocaleState] = useState<Locale>(initialLocale);
+  const [dictionary, setDictionary] = useState<Dictionary>(initialDictionary);
 
   const applyLocale = useCallback((next: Locale, shouldPersist: boolean) => {
     setLocaleState(next);
@@ -92,7 +101,7 @@ export function DictionaryProvider({ children }: { children: ReactNode }) {
       persistLocale(next);
     }
     if (typeof document !== "undefined") {
-      document.documentElement.lang = next;
+      document.documentElement.lang = localeHtmlLang[next];
       document.documentElement.dir = getLocaleDirection(next);
     }
     void getDictionary(next).then((loaded) => {
@@ -101,14 +110,25 @@ export function DictionaryProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
+    // Prefer the route locale (SSR) over a stale cookie when they differ.
+    if (initialLocale !== defaultLocale) {
+      if (locale !== initialLocale) {
+        applyLocale(initialLocale, true);
+      } else if (typeof document !== "undefined") {
+        document.documentElement.lang = localeHtmlLang[initialLocale];
+        document.documentElement.dir = getLocaleDirection(initialLocale);
+      }
+      return;
+    }
+
     const saved = readSavedLocale();
     if (saved && saved !== defaultLocale) {
       applyLocale(saved, true);
     } else if (typeof document !== "undefined") {
-      document.documentElement.lang = defaultLocale;
+      document.documentElement.lang = localeHtmlLang[defaultLocale];
       document.documentElement.dir = getLocaleDirection(defaultLocale);
     }
-  }, [applyLocale]);
+  }, [applyLocale, initialLocale, locale]);
 
   const setLocale = useCallback(
     (next: Locale) => {
