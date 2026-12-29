@@ -21,9 +21,122 @@ export interface BlogPost {
   keyTakeaways: string[];
   sections: BlogSection[];
   relatedProductHandles: string[];
+  /** Optional visible FAQ; rendered on the page and as FAQPage JSON-LD. */
+  faqs?: BlogFaq[];
+}
+
+export interface BlogFaq {
+  question: string;
+  answer: string;
 }
 
 export const BLOG_POSTS: BlogPost[] = [
+  {
+    slug: "fetch-mcp-server-setup-guide",
+    title: "Fetch MCP Server: Setup Guide & Fetch vs Firecrawl vs Tavily",
+    description:
+      "How to install the free Fetch MCP server (uvx mcp-server-fetch) in Cursor, Claude or VS Code, what it can and cannot fetch, and when to use Firecrawl, Tavily, Exa or Playwright MCP instead.",
+    publishedAt: "2026-12-29",
+    updatedAt: "2026-12-29",
+    readingTime: "6 min read",
+    category: "Tutorial",
+    tags: ["MCP", "Fetch MCP", "Web Scraping", "Cursor", "Claude"],
+    author: "MCP Skills Store Editorial",
+    keyTakeaways: [
+      "The Fetch MCP server is an official Model Context Protocol reference server that fetches a URL and returns its content as Markdown. It is free, open source and needs no API key: add \"command\": \"uvx\", \"args\": [\"mcp-server-fetch\"] to your MCP config.",
+      "Fetch does not run page JavaScript, obeys robots.txt for model-initiated requests by default, and refuses private and loopback addresses unless you pass --allow-private-ips.",
+      "Use Fetch for reading docs, changelogs and articles; use Firecrawl, Tavily or Exa when you need search, crawling or extraction at scale, and Playwright MCP when a page needs a real browser.",
+    ],
+    sections: [
+      {
+        heading: "What is the Fetch MCP server?",
+        paragraphs: [
+          "Fetch MCP is one of the official reference servers in the modelcontextprotocol/servers repository. It gives an AI agent a single fetch tool that downloads a web page and converts the HTML to Markdown, so models such as Claude, GPT or Gemini can read live documentation, release notes and articles instead of relying on stale training data.",
+          "It runs locally on your machine as a Python package (mcp-server-fetch), launched by your MCP client over stdio. There is no account, no API key and no usage fee.",
+        ],
+      },
+      {
+        heading: "How do I install the Fetch MCP server?",
+        paragraphs: [
+          "Install uv (which provides uvx), then add the server to your client's MCP configuration file: .cursor/mcp.json for Cursor, claude_desktop_config.json for Claude Desktop, or your editor's MCP settings. Reload the client and ask it to fetch a URL to confirm the tool is available. You can also install it with pip install mcp-server-fetch or run the official Docker image.",
+        ],
+        codeBlock: {
+          label: "mcp.json — Fetch MCP server via uvx",
+          code: `{
+  "mcpServers": {
+    "fetch": {
+      "command": "uvx",
+      "args": ["mcp-server-fetch"]
+    }
+  }
+}`,
+        },
+      },
+      {
+        heading: "What can the fetch tool do?",
+        paragraphs: [
+          "The server exposes one tool, fetch, and a matching fetch prompt. The tool arguments map directly to how agents read long pages:",
+        ],
+        bullets: [
+          "url (required): the page to fetch.",
+          "max_length: maximum characters returned, 5000 by default, so long pages do not flood the context window.",
+          "start_index: where to continue reading, which lets the model page through a long document in chunks.",
+          "raw: return the response body without HTML simplification.",
+          "timeout_ms: per-call HTTP timeout (30 seconds by default unless configured).",
+        ],
+      },
+      {
+        heading: "What are the limits and safety defaults?",
+        paragraphs: [
+          "Fetch is deliberately simple. Knowing its defaults avoids confusion when a page comes back empty or refused:",
+        ],
+        bullets: [
+          "No JavaScript: content that a script adds after page load is not visible. Use a browser tool such as Playwright MCP for single-page apps.",
+          "robots.txt: requests made by the model through the tool obey the site's robots.txt by default; add --ignore-robots-txt to the args only when you are allowed to.",
+          "Private networks blocked: private, loopback, link-local and cloud metadata addresses are refused by default (--allow-private-ips turns this off), and every redirect hop is checked.",
+          "Allow-lists: --allowed-hosts restricts fetching to specific domains, for example docs.python.org.",
+          "Size cap: at most 5 MiB of a response body is read.",
+        ],
+      },
+      {
+        heading: "Fetch vs Firecrawl vs Tavily vs Exa vs Playwright MCP",
+        paragraphs: [
+          "All five are listed free on MCP Skills Store, but they solve different problems. Fetch reads one known URL. Firecrawl (FIRECRAWL_API_KEY or a self-hosted instance) adds web search, scraping to Markdown, site mapping and crawling. Tavily (Tavily API key) offers search, extract, map and crawl tools tuned for research agents. Exa runs as a hosted MCP endpoint at https://mcp.exa.ai/mcp for neural web search and page fetching. Playwright MCP drives a real browser, so it handles JavaScript-heavy pages, forms and clicks.",
+          "A practical rule: start with Fetch for documentation and articles you can name; add Firecrawl, Tavily or Exa when the agent must discover pages by searching or crawl a whole site; add Playwright MCP when the content only exists after JavaScript runs or behind interactions. Hosted providers need their own accounts, so check each provider's pricing and limits before relying on them.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Is the Fetch MCP server free?",
+        answer:
+          "Yes. Fetch MCP is an open-source reference server from the Model Context Protocol project. It runs locally with uvx, pip or Docker and needs no API key or account.",
+      },
+      {
+        question: "Why does Fetch MCP return an empty or partial page?",
+        answer:
+          "Fetch does not execute JavaScript, so content rendered client-side is missing, and it returns 5000 characters by default. Ask the agent to continue with start_index, raise max_length, or use Playwright MCP for JavaScript-heavy sites.",
+      },
+      {
+        question: "Can Fetch MCP access localhost or internal URLs?",
+        answer:
+          "Not by default. It refuses private, loopback, link-local and cloud metadata addresses. The --allow-private-ips argument disables that guard, which you should only do on a trusted machine.",
+      },
+      {
+        question: "Does Fetch MCP respect robots.txt?",
+        answer:
+          "Yes for requests the model makes through the tool. User-initiated requests through the fetch prompt are not checked. The --ignore-robots-txt argument turns the check off.",
+      },
+    ],
+    relatedProductHandles: [
+      "fetch-mcp-server",
+      "firecrawl-mcp-server",
+      "tavily-mcp-server",
+      "exa-mcp-server",
+      "playwright-mcp",
+      "apify-mcp-server",
+    ],
+  },
   {
     slug: "what-is-model-context-protocol-mcp",
     title: "What Is Model Context Protocol (MCP)? Complete Guide for AI Agents",

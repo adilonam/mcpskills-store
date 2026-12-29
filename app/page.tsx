@@ -13,9 +13,9 @@ import { shopConfig } from "@/lib/config";
 import { buildAlternates, buildOpenGraph } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const title = "MCP Skills Store — Free MCP Servers & AI Agent Skills";
+  const title = "MCP Skills Store: Free MCP Server Store & AI Agent Skills";
   const description =
-    "Browse free, open-source Model Context Protocol (MCP) servers and AI Agent Skills with ready-to-paste setup prompts for Cursor, Claude, and Windsurf.";
+    "Free MCP store: browse open-source Model Context Protocol (MCP) servers and AI Agent Skills with ready-to-paste setup prompts for Cursor, Claude Code and Windsurf.";
   return {
     alternates: buildAlternates({ pathname: "/" }),
     description,

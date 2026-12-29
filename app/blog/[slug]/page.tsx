@@ -89,9 +89,25 @@ export default async function BlogArticlePage({
     },
   };
 
+  const faqSchema =
+    post.faqs && post.faqs.length > 0
+      ? {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: post.faqs.map((faq) => ({
+            "@type": "Question",
+            acceptedAnswer: { "@type": "Answer", text: faq.answer },
+            name: faq.question,
+          })),
+        }
+      : null;
+
   return (
     <Page className="pt-0">
       <script type="application/ld+json">{JSON.stringify(articleSchema)}</script>
+      {faqSchema ? (
+        <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
+      ) : null}
       <BreadcrumbSchema
         items={[
           { name: shopConfig.site.name, path: "/" },
@@ -119,6 +135,12 @@ export default async function BlogArticlePage({
                 <span>{post.readingTime}</span>
                 <span aria-hidden="true">·</span>
                 <time dateTime={post.publishedAt}>Published {post.publishedAt}</time>
+                {post.updatedAt !== post.publishedAt ? (
+                  <>
+                    <span aria-hidden="true">·</span>
+                    <time dateTime={post.updatedAt}>Updated {post.updatedAt}</time>
+                  </>
+                ) : null}
                 <span aria-hidden="true">·</span>
                 <span>{post.author}</span>
               </div>
@@ -206,6 +228,30 @@ export default async function BlogArticlePage({
                 </section>
               ))}
             </div>
+
+            {/* FAQ (visible; mirrored in FAQPage JSON-LD) */}
+            {post.faqs && post.faqs.length > 0 ? (
+              <section className="space-y-5 border-t border-border pt-10">
+                <h2 className="text-2xl font-semibold tracking-tight text-foreground">
+                  Frequently Asked Questions
+                </h2>
+                <div className="space-y-4">
+                  {post.faqs.map((faq) => (
+                    <div
+                      key={faq.question}
+                      className="rounded-xl border border-border bg-card p-5"
+                    >
+                      <h3 className="text-base font-semibold text-foreground">
+                        {faq.question}
+                      </h3>
+                      <p className="mt-2 text-base leading-relaxed text-zinc-700">
+                        {faq.answer}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            ) : null}
 
             {/* Related MCPs & Skills */}
             {relatedProducts.length > 0 ? (
