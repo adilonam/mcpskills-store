@@ -52,6 +52,19 @@ export function productMetaDescription(
     .replace(/\s+/g, " ")
     .trim();
 
+  // Older imported SEO descriptions were cut at 155 characters, often mid-word.
+  if (seo.length === 155 && !/[.!?…]$/.test(seo)) {
+    const excerpt = shopifyDescriptionExcerpt(product.descriptionHtml, 1000)
+      .replace(/^[^\p{L}\p{N}]+\s+-\s+/u, "")
+      .trim();
+    if (excerpt.length > text.length && excerpt.startsWith(text.slice(0, 30))) {
+      text = excerpt;
+    } else {
+      const lastSpace = text.lastIndexOf(" ");
+      if (lastSpace > 0) text = text.slice(0, lastSpace).replace(/[\s,;:.-]+$/, "") + "…";
+    }
+  }
+
   const type = catalogTypeOf(product);
   if (text.length < 100 && type !== "other") {
     if (text && !/[.!?…]$/.test(text)) text += ".";
@@ -63,9 +76,15 @@ export function productMetaDescription(
         ? `${product.title} (MCP server)`
         : `${product.title} (Agent Skill)`;
     const lead = `${free ? "Free " : ""}${name}`;
-    const prefixed = text.toLowerCase().includes(product.title.toLowerCase())
-      ? text
-      : `${lead}: ${text}`;
+    const shortTitle = product.title
+      .replace(/\s+(?:MCP Server|Skill)$/i, "")
+      .replace(/^Anthropic\s+/i, "")
+      .toLowerCase();
+    const prefixed =
+      text.toLowerCase().includes(product.title.toLowerCase()) ||
+      (shortTitle.length >= 4 && text.toLowerCase().startsWith(shortTitle))
+        ? text
+        : `${lead}: ${text}`;
     text = prefixed;
     const suffix = ` Setup instructions for this ${kind}.`;
     const standard = " Includes a copy-paste setup prompt for your AI agent.";
