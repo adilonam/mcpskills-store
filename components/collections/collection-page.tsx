@@ -11,6 +11,7 @@ import { Link } from "@/components/ui/link";
 import { Page } from "@/components/ui/page";
 import { Sections } from "@/components/ui/sections";
 import { Skeleton } from "@/components/ui/skeleton";
+import { getAllBlogPosts } from "@/lib/blog/posts";
 import type { BrowseResults, BrowseState, Collection, SortValue } from "@/lib/collections/types";
 
 interface CollectionDetailPageProps {
@@ -50,6 +51,30 @@ export function CollectionDetailPage({
               />
             </Suspense>
           </Container>
+          {handle === "all" ? (
+            <Container>
+              <section
+                className="mt-5 border-t border-border pt-6"
+                aria-labelledby="catalog-guides"
+              >
+                <h2 id="catalog-guides" className="text-xl font-semibold tracking-tight">
+                  Guides to MCP Servers and AI Agent Skills
+                </h2>
+                <ul className="mt-3 grid gap-2 text-sm text-muted-foreground sm:grid-cols-2">
+                  {getAllBlogPosts().map((post) => (
+                    <li key={post.slug}>
+                      <Link
+                        className="underline-offset-4 hover:text-foreground hover:underline"
+                        href={`/blog/${post.slug}`}
+                      >
+                        {post.title}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            </Container>
+          ) : null}
         </Sections>
       </Page>
     </>

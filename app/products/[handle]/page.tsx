@@ -23,31 +23,13 @@ import {
   parseSelectedOptions,
   toSelectedOptionList,
 } from "@/lib/product";
-import { shopifyDescriptionExcerpt } from "@/lib/product/parse-shopify-description";
 import { getProduct, getSearchIndexProducts } from "@/lib/product/server";
 import { type SelectedOptions } from "@/lib/product/types";
 import type { ProductVariant } from "@/lib/product/types";
 import { buildAlternates, buildOpenGraph } from "@/lib/seo";
+import { productMetaDescription, productMetaTitle } from "@/lib/seo/product-metadata";
 import { fetchProductVariant } from "@/lib/shopify/operations/products/server";
 import { PLACEHOLDER_HANDLE } from "@/lib/static-params";
-
-/**
- * Meta description for a product page. Shopify falls back to the full product description when no
- * SEO description is set, and our descriptions start with the copy-paste agent prompt, which produced
- * 4,000+ character meta descriptions full of JSON config. Prefer the Shopify SEO description, and
- * otherwise use the first body paragraph with the agent prompt block removed.
- */
-function productMetaDescription(product: {
-  description: string;
-  descriptionHtml: string;
-  seo: { description: string };
-}): string {
-  const seo = product.seo.description?.trim() ?? "";
-  const plain = product.description.replace(/\s+/g, " ").trim();
-  const isFallback = !seo || seo === plain || seo.length > 320;
-  if (!isFallback) return seo;
-  return shopifyDescriptionExcerpt(product.descriptionHtml, 160) || seo.slice(0, 160);
-}
 
 async function buildProductMetadata(
   handle: string,
@@ -59,6 +41,7 @@ async function buildProductMetadata(
   if (!product) notFound();
   const canonicalPath = `/products/${handle}`;
   const metaDescription = productMetaDescription(product);
+  const metaTitle = productMetaTitle(product);
   const color = getSelectedColor(product, parseSelectedOptions(product.options, searchParams));
   const image = color?.image ?? product.featuredImage;
   const images = image
@@ -80,15 +63,15 @@ async function buildProductMetadata(
     openGraph: buildOpenGraph({
       description: metaDescription,
       images,
-      title: product.seo.title,
+      title: metaTitle,
       url: color ? buildProductUrl(handle, [color.option]) : canonicalPath,
     }),
-    title: product.seo.title,
+    title: metaTitle,
     twitter: {
       card: "summary_large_image",
       description: metaDescription,
       images,
-      title: product.seo.title,
+      title: metaTitle,
     },
   };
 }

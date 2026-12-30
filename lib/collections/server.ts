@@ -170,8 +170,9 @@ export async function fetchCollectionResults({
 }
 
 export async function getAllProductsCollection(): Promise<Collection> {
-  const title = "Products";
-  const description = "";
+  const title = "Free MCP Servers & AI Agent Skills";
+  const description =
+    "Browse free, open-source Model Context Protocol (MCP) servers and AI Agent Skills. Open any item to copy a ready-to-paste setup prompt for Cursor, Claude Code, Windsurf, VS Code, or another compatible agent. MCP servers connect your agent to tools and data; Agent Skills give it reusable instructions for specific tasks.";
   return {
     description,
     handle: ALL_PRODUCTS_HANDLE,
@@ -210,7 +211,7 @@ export async function getCollectionMetadata(handle: string): Promise<Metadata> {
 export async function getAllProductsMetadata(): Promise<Metadata> {
   return browseMetadata(
     ALL_PRODUCTS_HANDLE,
-    "Products",
-    describeCollection(await getAllProductsCollection()),
+    "Free MCP Servers & AI Agent Skills Directory",
+    "Browse free, open-source MCP servers and AI Agent Skills for Cursor, Claude Code, Windsurf and VS Code, with copy-paste setup instructions.",
   );
 }

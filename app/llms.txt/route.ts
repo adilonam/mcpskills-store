@@ -1,6 +1,8 @@
 import { getAllBlogPosts } from "@/lib/blog/posts";
 import { shopConfig } from "@/lib/config";
 import { summarizeText } from "@/lib/content";
+import { localeNames } from "@/lib/i18n/config";
+import { localePath, prefixedLocales } from "@/lib/i18n/paths";
 import { escapeMarkdown } from "@/lib/markdown";
 import { catalogTypeOf } from "@/lib/product/catalog-type";
 import { shopifyDescriptionExcerpt } from "@/lib/product/parse-shopify-description";
@@ -46,6 +48,13 @@ export async function GET(): Promise<Response> {
     `- [All Blog Articles](${url}/blog): Guides on MCP architecture, top free servers, and SKILL.md workflows.`,
     ...blogLines,
     "",
+    "## Translated Blog Guides",
+    "",
+    ...prefixedLocales.map(
+      (locale) =>
+        `- [${escapeMarkdown(localeNames[locale])}](${url}${localePath(locale, "/blog")}): Translated MCP and AI Agent Skills guides (${locale}).`,
+    ),
+    "",
     "## Browse & Discovery",
     "",
     `- [Home](${url}/): Full directory with All / MCP / Skills filter tabs (?type=mcp, ?type=skills).`,
@@ -58,7 +67,7 @@ export async function GET(): Promise<Response> {
 
   return new Response(body, {
     headers: {
-      "Cache-Control": "public, max-age=86400, stale-while-revalidate=604800",
+      "Cache-Control": "public, max-age=300, s-maxage=3600, stale-while-revalidate=3600",
       "Content-Type": "text/plain; charset=utf-8",
     },
   });
