@@ -12,6 +12,7 @@ import type {
 import { getNumericShopifyId } from "@/lib/shopify/id/server";
 import {
   fetchBundleRelationships,
+  fetchFullCatalogProducts,
   fetchProduct,
   fetchProductRecommendations,
   fetchSearchIndexProducts,
@@ -128,11 +129,18 @@ export async function getAllSearchIndexProducts(
     startCursor: null,
   };
   for (let page = 0; page < MAX_CATALOG_PAGES; page++) {
-    const result = await fetchSearchIndexProducts({
-      ...params,
-      cursor,
-      limit: CATALOG_PAGE_SIZE,
-    });
+    const useSearch = Boolean(params.query?.trim() || params.filters?.length || params.sortKey);
+    const result = useSearch
+      ? await fetchSearchIndexProducts({
+          ...params,
+          cursor,
+          limit: CATALOG_PAGE_SIZE,
+        })
+      : await fetchFullCatalogProducts({
+          cursor,
+          limit: CATALOG_PAGE_SIZE,
+          locale: params.locale,
+        });
     products.push(...result.products);
     pageInfo = result.pageInfo;
     if (!result.pageInfo.hasNextPage || !result.pageInfo.endCursor) break;

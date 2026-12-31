@@ -431,6 +431,42 @@ export async function fetchSearchIndexProducts(
   };
 }
 
+const FULL_CATALOG_QUERY = gql(
+  `#graphql
+  query fullCatalog($first: Int!, $after: String, $country: CountryCode, $language: LanguageCode) @inContext(country: $country, language: $language) {
+    products(first: $first, after: $after, sortKey: ID) {
+      nodes {
+        ...FilterableProductCardFields
+      }
+      pageInfo {
+        hasNextPage
+        hasPreviousPage
+        startCursor
+        endCursor
+      }
+    }
+  }
+`,
+  [FILTERABLE_PRODUCT_CARD_FRAGMENT],
+);
+
+/** Read the catalog directly so newly published products do not depend on search indexing. */
+export async function fetchFullCatalogProducts(
+  params: Pick<SearchIndexProductsParams, "cursor" | "limit" | "locale">,
+): Promise<ProductPage> {
+  const response = await storefront.request(FULL_CATALOG_QUERY, {
+    locale: params.locale ?? shopConfig.localization,
+    variables: { after: params.cursor, first: params.limit ?? 50 },
+  });
+  assertStorefrontOk(response, "fullCatalog");
+  const { data } = response;
+  if (!data) throw new Error("Shopify did not return the product catalog.");
+  return {
+    pageInfo: data.products.pageInfo,
+    products: data.products.nodes.map((product) => transformFilteredShopifyProductCard(product)),
+  };
+}
+
 const SEARCH_FACETS_QUERY = gql(
   `#graphql
   query searchFacets($query: String!, $productFilters: [ProductFilter!], $country: CountryCode, $language: LanguageCode) @inContext(country: $country, language: $language) {
