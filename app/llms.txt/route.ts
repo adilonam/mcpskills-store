@@ -7,6 +7,7 @@ import { escapeMarkdown } from "@/lib/markdown";
 import { catalogTypeOf } from "@/lib/product/catalog-type";
 import { shopifyDescriptionExcerpt } from "@/lib/product/parse-shopify-description";
 import { getAllSearchIndexProducts } from "@/lib/product/server";
+import { HOME_FAQS } from "@/lib/seo/home-faq";
 
 export async function GET(): Promise<Response> {
   const { description, name, url } = shopConfig.site;
@@ -55,6 +56,9 @@ export async function GET(): Promise<Response> {
         `- [${escapeMarkdown(localeNames[locale])}](${url}${localePath(locale, "/blog")}): Translated MCP and AI Agent Skills guides (${locale}).`,
     ),
     "",
+    "## Frequently Asked Questions",
+    "",
+    ...HOME_FAQS.flatMap((faq) => [`### ${faq.question}`, "", faq.answer, ""]),
     "## Browse & Discovery",
     "",
     `- [Home](${url}/): Full directory with All / MCP / Skills filter tabs (?type=mcp, ?type=skills).`,

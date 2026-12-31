@@ -7,6 +7,7 @@ import {
   ProductDetailSection,
   ProductDetailSkeleton,
 } from "@/components/product-detail/product-detail-section";
+import { ProductGuides } from "@/components/product-detail/product-guides";
 import { RecentlyViewedRecorder } from "@/components/product-detail/recently-viewed";
 import { RelatedProductsSection } from "@/components/product/related-products-section";
 import { Container } from "@/components/ui/container";
@@ -174,6 +175,7 @@ async function ProductPageContent({
         selectedOptionsPromise={selectedOptionsPromise}
         variantPromise={variantPromise}
       />
+      <ProductGuides product={product} />
       {shopConfig.pdp.relatedProducts.isEnabled ? (
         <RelatedProductsSection handle={handle} limit={4} productId={product.id} />
       ) : null}

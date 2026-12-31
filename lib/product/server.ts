@@ -101,9 +101,9 @@ export async function getProductRecommendations({
   return products;
 }
 
-/** Storefront API maximum page size for product connections. */
-const STOREFRONT_MAX_PAGE_SIZE = 250;
-const MAX_CATALOG_PAGES = 20;
+/** Smaller pages keep responses with long product descriptions from being truncated. */
+const CATALOG_PAGE_SIZE = 50;
+const MAX_CATALOG_PAGES = 100;
 
 /**
  * Loads the whole catalog (following cursors past 250 products) so the directory and
@@ -131,7 +131,7 @@ export async function getAllSearchIndexProducts(
     const result = await fetchSearchIndexProducts({
       ...params,
       cursor,
-      limit: STOREFRONT_MAX_PAGE_SIZE,
+      limit: CATALOG_PAGE_SIZE,
     });
     products.push(...result.products);
     pageInfo = result.pageInfo;

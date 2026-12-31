@@ -211,5 +211,5 @@ Install and configure the official Example MCP Server for my AI client.
 
 ### Catalog size
 
-- The home directory and `/collections/all` load the full catalog through `getAllSearchIndexProducts()` (`lib/product/server.ts`), which pages through the Storefront API 250 products at a time, so 200+ MCPs and Skills all appear with correct All / MCP / Skills counts.
+- The home directory and `/collections/all` load the full catalog through `getAllSearchIndexProducts()` (`lib/product/server.ts`), which pages through the Storefront API 50 products at a time, so 200+ MCPs and Skills all appear with correct All / MCP / Skills counts.
 - Catalog pagination: home (`/`) and `/collections/all` show 24 products per page (`PAGE_SIZE` in `lib/pagination/catalog.ts`) via `?page=N` (default 1, clamped to the available pages). Page links keep `?type=mcp` / `?type=skills`. Switching All / MCP / Skills drops `page` so the view returns to page 1. Tab counts stay the full catalog counts. The bar under the grid shows "Showing X–Y of Z", Previous, compact page numbers with `...`, and Next.

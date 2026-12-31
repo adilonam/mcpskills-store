@@ -22,9 +22,27 @@ function categoryLabel(
 export async function LocalizedBlogIndex({ posts, locale }: { posts: BlogPost[]; locale: Locale }) {
   const dictionary = await getDictionary(locale);
   const blogPath = localePath(locale, "/blog");
+  const blogSchema = {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    blogPost: posts.map((post) => ({
+      "@type": "BlogPosting",
+      dateModified: post.updatedAt,
+      datePublished: post.publishedAt,
+      description: post.description,
+      headline: post.title,
+      url: `${shopConfig.site.url}${localePath(locale, `/blog/${post.slug}`)}`,
+    })),
+    description: dictionary.blog.subtitle,
+    inLanguage: localeHtmlLang[locale],
+    name: dictionary.blog.heading,
+    publisher: { "@type": "Organization", name: shopConfig.site.name },
+    url: `${shopConfig.site.url}${blogPath}`,
+  };
 
   return (
     <Page className="pt-0">
+      <script type="application/ld+json">{JSON.stringify(blogSchema)}</script>
       <BreadcrumbSchema
         items={[
           { name: shopConfig.site.name, path: localePath(locale, "/") },

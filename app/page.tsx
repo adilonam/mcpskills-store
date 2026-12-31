@@ -9,6 +9,7 @@ import type { Metadata } from "next";
 
 import { HomeBlogCards } from "@/components/blog/home-blog-cards";
 import { HomeBlogViewAllLink } from "@/components/blog/home-blog-view-all-link";
+import { HomeFaq } from "@/components/blog/home-faq";
 import { T } from "@/components/i18n/dictionary-provider";
 import { ProductsGrid } from "@/components/product/products-grid";
 import { Badge } from "@/components/ui/badge";
@@ -152,6 +153,8 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
             searchParams={searchParams}
           />
         </Container>
+
+        <HomeFaq />
 
         {/* Blog section */}
         <Container>
