@@ -3,7 +3,7 @@
 import { useDictionary } from "@/components/i18n/dictionary-provider";
 import { Link } from "@/components/ui/link";
 import {
-  countProductsByType,
+  type countProductsByType,
   type ProductTypeFilter,
   typeFilterHref,
 } from "@/lib/product/catalog-type";
@@ -12,22 +12,16 @@ const OPTION_IDS: ProductTypeFilter[] = ["all", "mcp", "skills"];
 
 export function TypeFilter({
   active,
+  counts,
   pathname,
-  products,
   searchParams,
 }: {
   active: ProductTypeFilter;
+  counts: ReturnType<typeof countProductsByType>;
   pathname: string;
-  products: {
-    handle?: string;
-    productType?: string;
-    tags?: string[];
-    title: string;
-  }[];
   searchParams: Record<string, string | string[] | undefined>;
 }) {
   const { dictionary } = useDictionary();
-  const counts = countProductsByType(products);
   const labels: Record<ProductTypeFilter, string> = {
     all: dictionary.catalog.all,
     mcp: dictionary.catalog.mcp,

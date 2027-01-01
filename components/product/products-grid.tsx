@@ -7,7 +7,11 @@ import { T } from "@/components/i18n/dictionary-provider";
 import { ProductCard, ProductCardSkeleton } from "@/components/product-card/product-card";
 import { Link } from "@/components/ui/link";
 import { PAGE_SIZE, paginateItems, parsePageParam } from "@/lib/pagination/catalog";
-import { filterProductsByType, parseProductTypeFilter } from "@/lib/product/catalog-type";
+import {
+  countProductsByType,
+  filterProductsByType,
+  parseProductTypeFilter,
+} from "@/lib/product/catalog-type";
 import { getAllSearchIndexProducts } from "@/lib/product/server";
 
 interface ProductsGridSkeletonProps {
@@ -82,8 +86,8 @@ async function ProductsGridContent({
     <div className="grid gap-4">
       <TypeFilter
         active={typeFilter}
+        counts={countProductsByType(products)}
         pathname="/"
-        products={products}
         searchParams={params}
       />
       {visible.length === 0 ? (

@@ -63,6 +63,8 @@ export async function GET(): Promise<Response> {
     "",
     `- [Home](${url}/): Full directory with All / MCP / Skills filter tabs (?type=mcp, ?type=skills).`,
     `- [All Products](${url}/collections/all): Complete catalog view.`,
+    `- [MCP Servers Directory](${url}/collections/all?type=mcp): Browse MCP servers only.`,
+    `- [AI Agent Skills Directory](${url}/collections/all?type=skills): Browse AI Agent Skills only.`,
     `- [Sitemap](${url}/sitemap.xml): XML sitemap index of all product, collection, and blog URLs.`,
     `- [RSS Feed](${url}/rss.xml): RSS 2.0 feed of blog articles.`,
     `- [Robots](${url}/robots.txt): Crawl policy.`,

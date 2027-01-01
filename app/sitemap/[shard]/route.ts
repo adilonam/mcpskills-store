@@ -47,6 +47,8 @@ async function renderStatic(): Promise<Response> {
   const staticEntries = [
     `  <url><loc>${escapeXml(toAbsoluteUrl("/"))}</loc></url>`,
     `  <url><loc>${escapeXml(toAbsoluteUrl("/collections/all"))}</loc></url>`,
+    `  <url><loc>${escapeXml(toAbsoluteUrl("/collections/all?type=mcp"))}</loc></url>`,
+    `  <url><loc>${escapeXml(toAbsoluteUrl("/collections/all?type=skills"))}</loc></url>`,
     ...policies.map(
       ({ handle }) => `  <url><loc>${escapeXml(toAbsoluteUrl(`/policies/${handle}`))}</loc></url>`,
     ),

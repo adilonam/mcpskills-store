@@ -1,7 +1,9 @@
 import { Suspense } from "react";
 
 import { ProductCard, ProductCardSkeleton } from "@/components/product-card/product-card";
-import { getProductRecommendations } from "@/lib/product/server";
+import { catalogTypeOf } from "@/lib/product/catalog-type";
+import { getAllSearchIndexProducts, getProductRecommendations } from "@/lib/product/server";
+import type { ProductCard as ProductCardType } from "@/lib/product/types";
 
 function RelatedProductsSectionSkeleton({ limit }: { limit: number }) {
   return (
@@ -23,7 +25,33 @@ interface RelatedProductsSectionProps {
 }
 
 async function Render({ handle, limit, productId }: RelatedProductsSectionProps) {
-  const related = await getProductRecommendations({ handle, intent: "RELATED", productId });
+  let related: ProductCardType[] = [];
+  try {
+    related = (await getProductRecommendations({ handle, intent: "RELATED", productId })).filter(
+      (product) => product.handle !== handle,
+    );
+  } catch {
+    // Fall back to the published catalog if Shopify recommendations are unavailable.
+  }
+  if (related.length === 0) {
+    try {
+      const { products } = await getAllSearchIndexProducts();
+      const current = products.find((product) => product.handle === handle);
+      if (current) {
+        const type = catalogTypeOf(current);
+        const peers = products.filter((product) => catalogTypeOf(product) === type);
+        const index = peers.findIndex((product) => product.handle === handle);
+        // A circular sequence gives every product incoming links from other products of its type.
+        const count = Math.min(limit, Math.max(0, peers.length - 1));
+        for (let i = 1; i <= count; i++) {
+          const peer = peers[(index + i) % peers.length];
+          if (peer) related.push(peer);
+        }
+      }
+    } catch {
+      return null;
+    }
+  }
   if (related.length === 0) return null;
   return (
     <div className="grid gap-4">

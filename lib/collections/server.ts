@@ -11,6 +11,8 @@ import type {
 } from "@/lib/collections/types";
 import { shopConfig } from "@/lib/config";
 import type { CommerceLocale } from "@/lib/config/types";
+import { catalogPageHref, paginateItems, parsePageParam } from "@/lib/pagination/catalog";
+import { filterProductsByType, parseProductTypeFilter } from "@/lib/product/catalog-type";
 import { getAllSearchIndexProducts, tagProductCards } from "@/lib/product/server";
 import { buildAlternates, buildOpenGraph } from "@/lib/seo";
 import { getNumericShopifyId } from "@/lib/shopify/id/server";
@@ -208,10 +210,43 @@ export async function getCollectionMetadata(handle: string): Promise<Metadata> {
   return browseMetadata(collection.handle, collection.seo.title, describeCollection(collection));
 }
 
-export async function getAllProductsMetadata(): Promise<Metadata> {
-  return browseMetadata(
-    ALL_PRODUCTS_HANDLE,
-    "Free MCP Servers & AI Agent Skills Directory",
-    "Browse free, open-source MCP servers and AI Agent Skills for Cursor, Claude Code, Windsurf and VS Code, with copy-paste setup instructions.",
-  );
+export async function getAllProductsMetadata(
+  params: Record<string, string | string[] | undefined> = {},
+): Promise<Metadata> {
+  let title = "Free MCP Servers & AI Agent Skills Directory";
+  let description =
+    "Browse free, open-source MCP servers and AI Agent Skills for Cursor, Claude Code, Windsurf and VS Code, with copy-paste setup instructions.";
+
+  // Search, sorting and other filters retain the default canonical catalog URL.
+  if (resolveBrowseParams(recordToSearchParams(params)).dataSearch) {
+    return browseMetadata(ALL_PRODUCTS_HANDLE, title, description);
+  }
+
+  const type = parseProductTypeFilter(params.type);
+  if (type === "mcp") {
+    title = "Free MCP Servers Directory";
+    description =
+      "Browse free, open-source Model Context Protocol servers for Cursor, Claude Code and other AI agents, with copy-paste installation and setup prompts.";
+  } else if (type === "skills") {
+    title = "Free AI Agent Skills Directory";
+    description =
+      "Browse free, open-source AI Agent Skills for coding agents. Find reusable SKILL.md instructions and copy-paste setup prompts for your workflow.";
+  }
+
+  let page = parsePageParam(params.page);
+  if (page > 1) {
+    const { products } = await getAllSearchIndexProducts();
+    page = paginateItems(filterProductsByType(products, type), page).page;
+  }
+
+  const canonicalParams: Record<string, string> = {};
+  if (type !== "all") canonicalParams.type = type;
+  if (page > 1) title = title + " — Page " + page;
+
+  const url = catalogPageHref("/collections/" + ALL_PRODUCTS_HANDLE, canonicalParams, page);
+  return {
+    ...browseMetadata(ALL_PRODUCTS_HANDLE, title, description),
+    alternates: buildAlternates({ pathname: url }),
+    openGraph: buildOpenGraph({ description, title, type: "website", url }),
+  };
 }

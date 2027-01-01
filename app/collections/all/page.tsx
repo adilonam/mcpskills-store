@@ -11,8 +11,10 @@ import {
 } from "@/lib/collections/server";
 import { fetchSearchResults } from "@/lib/search/server";
 
-export async function generateMetadata(): Promise<Metadata> {
-  return getAllProductsMetadata();
+export async function generateMetadata({
+  searchParams,
+}: PageProps<"/collections/all">): Promise<Metadata> {
+  return getAllProductsMetadata((await searchParams) ?? {});
 }
 
 export default async function AllProductsPage({ searchParams }: PageProps<"/collections/all">) {

@@ -1,22 +1,23 @@
 import { type ReactNode, Suspense } from "react";
 
+import { T } from "@/components/i18n/dictionary-provider";
 import { ProductCard } from "@/components/product-card/product-card";
 import { ProductsGridSkeleton } from "@/components/product/products-grid";
 import { PRODUCTS_PER_PAGE } from "@/lib/collections";
 import type { BrowseResults, BrowseState, SortValue } from "@/lib/collections/types";
-
-import { CatalogPagination } from "./catalog-pagination";
-import { T } from "@/components/i18n/dictionary-provider";
-import { TypeFilter } from "./type-filter";
+import { paginateItems, parsePageParam } from "@/lib/pagination/catalog";
 import {
+  countProductsByType,
   filterProductsByType,
   parseProductTypeFilter,
 } from "@/lib/product/catalog-type";
-import { paginateItems, parsePageParam } from "@/lib/pagination/catalog";
+
+import { CatalogPagination } from "./catalog-pagination";
 import { CollectionBrowseProvider } from "./collection-browse-provider";
 import { ClearFiltersLink } from "./filters-client";
 import { InfiniteProductGrid } from "./infinite-product-grid";
 import { BrowseToolbar } from "./toolbar";
+import { TypeFilter } from "./type-filter";
 
 interface BrowseProps {
   path: string;
@@ -32,7 +33,15 @@ interface BrowseResultsGridProps {
   results: BrowseResults;
 }
 
-export function Browse({ path, resultCount, results, searchParams, sortExclude, state, storeKey }: BrowseProps) {
+export function Browse({
+  path,
+  resultCount,
+  results,
+  searchParams,
+  sortExclude,
+  state,
+  storeKey,
+}: BrowseProps) {
   return (
     <CollectionBrowseProvider handle={storeKey} path={path} state={state}>
       <BrowseToolbar resultCount={resultCount} sortExclude={sortExclude} />
@@ -52,7 +61,15 @@ export function BrowseResultsFallback() {
   );
 }
 
-async function StreamedResultsGrid({ path, results, searchParams }: { path: string; results: Promise<BrowseResults>; searchParams?: Promise<Record<string, string | string[] | undefined>> }) {
+async function StreamedResultsGrid({
+  path,
+  results,
+  searchParams,
+}: {
+  path: string;
+  results: Promise<BrowseResults>;
+  searchParams?: Promise<Record<string, string | string[] | undefined>>;
+}) {
   const params = searchParams ? await searchParams : {};
   return <BrowseResultsGrid path={path} results={await results} searchParams={params} />;
 }
@@ -71,8 +88,8 @@ function BrowseResultsGrid({
   const typeFilter = (
     <TypeFilter
       active={activeType}
+      counts={countProductsByType(results.products)}
       pathname={path}
-      products={results.products}
       searchParams={searchParams}
     />
   );
@@ -81,16 +98,18 @@ function BrowseResultsGrid({
     return (
       <div>
         <div className="pb-5">{typeFilter}</div>
-      <div className="py-10 text-center">
-        <h2 className="mb-2 text-2xl"><T section="catalog" k="noProducts" /></h2>
-        <p className="text-muted-foreground">
-          {query ? `We couldn't find any products matching "${query}"` : "No products available"}
-        </p>
-        <ClearFiltersLink
-          className="mt-5 inline-flex h-10 items-center justify-center rounded-lg border border-input bg-background px-5 text-sm font-medium text-foreground no-underline hover:bg-accent"
-          label="Clear all filters"
-        />
-      </div>
+        <div className="py-10 text-center">
+          <h2 className="mb-2 text-2xl">
+            <T section="catalog" k="noProducts" />
+          </h2>
+          <p className="text-muted-foreground">
+            {query ? `We couldn't find any products matching "${query}"` : "No products available"}
+          </p>
+          <ClearFiltersLink
+            className="mt-5 inline-flex h-10 items-center justify-center rounded-lg border border-input bg-background px-5 text-sm font-medium text-foreground no-underline hover:bg-accent"
+            label="Clear all filters"
+          />
+        </div>
       </div>
     );
   }
@@ -128,23 +147,23 @@ function BrowseResultsGrid({
   return (
     <div className="grid gap-5">
       {typeFilter}
-    <InfiniteProductGrid
-      key={`${JSON.stringify(source)}?${dataSearch}`}
-      initialPageInfo={pageInfo}
-      initialProductIds={products.map((product) => product.id)}
-      source={source}
-      typeFilter={activeType}
-    >
-      {products.map((product, index) => (
-        <ProductCard
-          key={product.id}
-          loading={index < 5 ? "eager" : "lazy"}
-          product={product}
-          outOfStockText="Out of Stock"
-          quickShopText="Choose"
-        />
-      ))}
-    </InfiniteProductGrid>
+      <InfiniteProductGrid
+        key={`${JSON.stringify(source)}?${dataSearch}`}
+        initialPageInfo={pageInfo}
+        initialProductIds={products.map((product) => product.id)}
+        source={source}
+        typeFilter={activeType}
+      >
+        {products.map((product, index) => (
+          <ProductCard
+            key={product.id}
+            loading={index < 5 ? "eager" : "lazy"}
+            product={product}
+            outOfStockText="Out of Stock"
+            quickShopText="Choose"
+          />
+        ))}
+      </InfiniteProductGrid>
     </div>
   );
 }

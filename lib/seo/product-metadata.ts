@@ -18,6 +18,21 @@ export function productMetaTitle(product: Pick<ProductDetails, "seo" | "title">)
 
 function truncate(text: string, maxLength = 160): string {
   if (text.length <= maxLength) return text;
+  // Prefer complete sentences when the opening sentence is substantial enough.
+  const sentences = text.match(/.*?[.!?](?=\s|$)/g);
+  if (sentences) {
+    let complete = "";
+    for (const sentence of sentences) {
+      const next = (complete + sentence).trimStart();
+      if (next.length > maxLength) break;
+      complete += sentence;
+    }
+    if (complete.trim().length >= 60) {
+      const result = complete.trim();
+      const suffix = " Includes a copy-paste setup prompt for your AI agent.";
+      return result.length + suffix.length <= maxLength ? result + suffix : result;
+    }
+  }
   const cut = text.slice(0, maxLength - 1);
   const lastSpace = cut.lastIndexOf(" ");
   return (
