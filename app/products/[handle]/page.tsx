@@ -57,9 +57,14 @@ async function buildProductMetadata(
       ]
     : ["/og-default.png"];
   return {
-    alternates: buildAlternates({
-      pathname: canonicalPath,
-    }),
+    alternates: {
+      ...buildAlternates({
+        pathname: canonicalPath,
+      }),
+      types: {
+        "text/markdown": shopConfig.site.url + canonicalPath + ".md",
+      },
+    },
     description: metaDescription,
     openGraph: buildOpenGraph({
       description: metaDescription,

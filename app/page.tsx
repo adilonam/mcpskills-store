@@ -27,7 +27,10 @@ export async function generateMetadata(): Promise<Metadata> {
   const description =
     "Free MCP store: browse open-source Model Context Protocol (MCP) servers and AI Agent Skills with ready-to-paste setup prompts for Cursor, Claude Code and Windsurf.";
   return {
-    alternates: buildAlternates({ pathname: "/" }),
+    alternates: {
+      ...buildAlternates({ pathname: "/" }),
+      types: { "text/markdown": shopConfig.site.url + "/index.md" },
+    },
     description,
     openGraph: buildOpenGraph({
       description,

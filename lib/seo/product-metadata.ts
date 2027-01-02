@@ -1,9 +1,30 @@
 import { catalogTypeOf } from "@/lib/product/catalog-type";
-import { shopifyDescriptionExcerpt } from "@/lib/product/parse-shopify-description";
+import {
+  decodeHtmlEntities,
+  shopifyDescriptionExcerpt,
+} from "@/lib/product/parse-shopify-description";
 import type { ProductDetails } from "@/lib/product/types";
 
 /** The root layout appends the site name, so remove a brand suffix already stored in Shopify. */
-export function productMetaTitle(product: Pick<ProductDetails, "seo" | "title">): string {
+export function productMetaTitle(
+  product: Pick<ProductDetails, "seo" | "title"> &
+    Partial<Pick<ProductDetails, "handle" | "price" | "productType" | "tags">>,
+): string {
+  if (!product.seo.title?.trim() && product.productType) {
+    const type = catalogTypeOf(product);
+    const title = product.title.trim();
+    const free = product.price && Number(product.price.amount) === 0;
+    if (type !== "other") {
+      const kind = type === "mcp" ? "MCP Server" : "AI Agent Skill";
+      const hasKind =
+        type === "mcp" ? /mcp|model context protocol/i.test(title) : /skills?/i.test(title);
+      const descriptor = [free ? "Free" : "", hasKind ? "Setup Guide" : kind]
+        .filter(Boolean)
+        .join(" ");
+      const candidate = `${title} — ${descriptor}`;
+      if (candidate.length <= 45) return candidate;
+    }
+  }
   const title = (product.seo.title || product.title).trim();
   const separator = title.lastIndexOf("|");
   if (separator < 0) return title;
@@ -33,6 +54,38 @@ function truncate(text: string, maxLength = 160): string {
       return result.length + suffix.length <= maxLength ? result + suffix : result;
     }
   }
+  // End at a natural clause or list boundary instead of showing a cut-off sentence.
+  const candidates: string[] = [];
+  let depth = 0;
+  for (let i = 0; i < text.length && i < maxLength; i++) {
+    const ch = text[i];
+    if (ch === "(" || ch === "[") depth++;
+    if (ch === ")" || ch === "]") depth = Math.max(0, depth - 1);
+    if (depth !== 0) continue;
+    const rest = text.slice(i);
+    if (
+      /^[,;:—–](?:\s|$)/.test(rest) ||
+      /^[.!?](?=[A-Z])/.test(rest) ||
+      /^\s+(?:and|or|with|plus|via|without|including)\s+/.test(rest)
+    ) {
+      const candidate = text
+        .slice(0, i)
+        .replace(/[\s,;:.—–-]+$/, "")
+        .trim();
+      if (candidate.length >= 40 && candidate.length + 1 <= maxLength) candidates.push(candidate);
+    }
+  }
+  if (candidates.length > 0) {
+    const result = candidates[candidates.length - 1]! + ".";
+    for (const suffix of [
+      " Includes a copy-paste setup prompt for your AI agent.",
+      " Includes an AI agent setup prompt.",
+    ]) {
+      if (result.length + suffix.length <= maxLength) return result + suffix;
+    }
+    return result;
+  }
+
   const cut = text.slice(0, maxLength - 1);
   const lastSpace = cut.lastIndexOf(" ");
   return (
@@ -111,6 +164,30 @@ export function productMetaDescription(
             ? suffix
             : "";
     }
+  }
+  if (text.length > 160 && !seo) {
+    const sentences = shopifyDescriptionExcerpt(product.descriptionHtml, 2000)
+      .match(/.*?[.!?](?=\s|$)/g)
+      ?.map((sentence) => sentence.trim())
+      .filter(Boolean);
+    const first = sentences?.[0] ?? "";
+    const productName = product.title.toLowerCase();
+    const namedLater = sentences
+      ?.slice(1)
+      .find((sentence) => sentence.toLowerCase().startsWith(productName));
+    if (first.length > 160 && !first.toLowerCase().includes(productName) && namedLater) {
+      return truncate(namedLater);
+    }
+  }
+  if (seo.length === 155 && text.endsWith("…")) {
+    const clean = text.slice(0, -1);
+    const anchor = clean.slice(0, 40);
+    const index = plain.indexOf(anchor);
+    if (index >= 0) {
+      const recovered = plain.slice(index, index + 1000);
+      if (recovered.length > clean.length) return truncate(recovered);
+    }
+    return truncate(text.slice(0, -1), text.length - 2);
   }
   return truncate(text);
 }
