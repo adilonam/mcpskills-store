@@ -1,8 +1,5 @@
 import { catalogTypeOf } from "@/lib/product/catalog-type";
-import {
-  decodeHtmlEntities,
-  shopifyDescriptionExcerpt,
-} from "@/lib/product/parse-shopify-description";
+import { shopifyDescriptionExcerpt } from "@/lib/product/parse-shopify-description";
 import type { ProductDetails } from "@/lib/product/types";
 
 /** The root layout appends the site name, so remove a brand suffix already stored in Shopify. */
@@ -10,7 +7,9 @@ export function productMetaTitle(
   product: Pick<ProductDetails, "seo" | "title"> &
     Partial<Pick<ProductDetails, "handle" | "price" | "productType" | "tags">>,
 ): string {
-  if (!product.seo.title?.trim() && product.productType) {
+  // The storefront fills an unset Shopify SEO title or description with the product's own value.
+  const storedTitle = product.seo.title?.trim();
+  if ((!storedTitle || storedTitle === product.title.trim()) && product.productType) {
     const type = catalogTypeOf(product);
     const title = product.title.trim();
     const free = product.price && Number(product.price.amount) === 0;
@@ -165,7 +164,7 @@ export function productMetaDescription(
             : "";
     }
   }
-  if (text.length > 160 && !seo) {
+  if (text.length > 160 && isFallback) {
     const sentences = shopifyDescriptionExcerpt(product.descriptionHtml, 2000)
       .match(/.*?[.!?](?=\s|$)/g)
       ?.map((sentence) => sentence.trim())
